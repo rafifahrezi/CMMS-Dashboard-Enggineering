@@ -1,336 +1,387 @@
-"use client";
-
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { prisma } from "@/lib/prisma";
+import { canAccessBuilding, hasPermission } from "@/lib/authorization/access-control";
+import { requirePageAuth } from "@/lib/auth/page-guard";
+import { ASSET_STATUS_META } from "@/lib/assets/status";
+import {
+  assetFilterWhere,
+  assetFiltersToSearchParams,
+  parseAssetFilters,
+} from "@/lib/assets/where";
 
-type AssetStatus = "Active" | "Out of Service" | "Retired";
+const PAGE_SIZE = 20;
+const numberFormat = new Intl.NumberFormat("id-ID");
 
-type Asset = {
-  id: string;
-  name: string;
-  number: string;
-  building: string;
-  floor: string;
-  room: string;
-  category: string;
-  equipmentType: string;
-  status: AssetStatus;
+const assetSelect = {
+  id: true,
+  assetCode: true,
+  assetName: true,
+  noAsset: true,
+  status: true,
+  building: { select: { buildingName: true } },
+  floor: { select: { floorName: true } },
+  room: { select: { roomName: true } },
+  category: { select: { categoryName: true } },
+  equipmentType: { select: { equipmentTypeName: true } },
+} as const;
+
+type AssetsPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const assets: Asset[] = [
-  {
-    id: "26653",
-    name: "AHU Lantai 5",
-    number: "GU/AHU/05/01",
-    building: "Gedung Utama",
-    floor: "Lantai 5",
-    room: "AHU Room 01",
-    category: "HVAC",
-    equipmentType: "AHU",
-    status: "Active",
-  },
-  {
-    id: "26654",
-    name: "FCU Lantai 5",
-    number: "GU/FCU/05/01",
-    building: "Gedung Utama",
-    floor: "Lantai 5",
-    room: "Ruang 501",
-    category: "HVAC",
-    equipmentType: "FCU",
-    status: "Active",
-  },
-  {
-    id: "26655",
-    name: "Chiller 01",
-    number: "GU/CH/01",
-    building: "Gedung Utama",
-    floor: "Basement",
-    room: "Chiller Room",
-    category: "HVAC",
-    equipmentType: "Chiller",
-    status: "Active",
-  },
-  {
-    id: "26717",
-    name: "Cooling Tower 01",
-    number: "G/CT/01",
-    building: "Gedung G",
-    floor: "Rooftop",
-    room: "Cooling Tower Area",
-    category: "HVAC",
-    equipmentType: "Cooling Tower",
-    status: "Out of Service",
-  },
-  {
-    id: "26718",
-    name: "Trafo 01",
-    number: "G/BS/TF/01",
-    building: "Gedung G",
-    floor: "Basement",
-    room: "Electrical Room",
-    category: "Electrical",
-    equipmentType: "Transformer",
-    status: "Active",
-  },
-  {
-    id: "26719",
-    name: "Jockey Pump 01",
-    number: "G/BS/J/01",
-    building: "Gedung SDA",
-    floor: "Basement",
-    room: "Pump Room",
-    category: "Plumbing",
-    equipmentType: "Jockey Pump",
-    status: "Active",
-  },
-  {
-    id: "26720",
-    name: "Genset 01",
-    number: "G/GEN/01",
-    building: "Gedung GSG",
-    floor: "Basement",
-    room: "Genset Room",
-    category: "Electrical",
-    equipmentType: "Generator Set",
-    status: "Active",
-  },
-  {
-    id: "26721",
-    name: "Smoke Detector 01",
-    number: "SDA/FA/SD/01",
-    building: "Gedung SDA",
-    floor: "Lantai 3",
-    room: "Ruang 301",
-    category: "Fire Safety",
-    equipmentType: "Smoke Detector",
-    status: "Retired",
-  },
-];
+export default async function AssetsPage({ searchParams }: AssetsPageProps) {
+  const auth = await requirePageAuth();
+  const raw = await searchParams;
+  const urlParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(raw ?? {})) {
+    const first = Array.isArray(value) ? value[0] : value;
+    if (first !== undefined) urlParams.set(key, first);
+  }
 
-const statusClass: Record<AssetStatus, string> = {
-  Active: "status-active",
-  "Out of Service": "status-warning",
-  Retired: "status-retired",
-};
+  const parsedFilters = parseAssetFilters(urlParams);
+  const buildingId =
+    parsedFilters.buildingId !== undefined &&
+    canAccessBuilding(auth, parsedFilters.buildingId)
+      ? parsedFilters.buildingId
+      : undefined;
+  const filters = {
+    ...parsedFilters,
+    buildingId,
+    floorId: buildingId ? parsedFilters.floorId : undefined,
+    roomId: buildingId && parsedFilters.floorId ? parsedFilters.roomId : undefined,
+  };
+  const where = assetFilterWhere(auth, filters);
+  const scopeWhere = assetFilterWhere(auth, {});
 
-export default function AssetsPage() {
-  const [search, setSearch] = useState("");
-  const [building, setBuilding] = useState("All Buildings");
-  const [category, setCategory] = useState("All Categories");
-  const [status, setStatus] = useState("All Status");
+  const requestedPage = Number.parseInt(urlParams.get("page") ?? "1", 10);
+  const safeRequestedPage =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
-  const filteredAssets = useMemo(() => {
-    return assets.filter((asset) => {
-      const keyword = search.toLowerCase();
+  const [
+    total,
+    totalAssets,
+    activeCount,
+    outOfServiceCount,
+    retiredCount,
+    buildings,
+    categories,
+    equipmentTypes,
+  ] = await Promise.all([
+    prisma.asset.count({ where }),
+    prisma.asset.count({ where: scopeWhere }),
+    prisma.asset.count({ where: { ...scopeWhere, status: "ACTIVE" } }),
+    prisma.asset.count({ where: { ...scopeWhere, status: "OUT_OF_SERVICE" } }),
+    prisma.asset.count({ where: { ...scopeWhere, status: "RETIRED" } }),
+    prisma.building.findMany({
+      where: {
+        status: true,
+        ...(auth.globalBuildingScope
+          ? {}
+          : { id: { in: auth.buildingIds } }),
+      },
+      orderBy: { buildingName: "asc" },
+      select: { id: true, buildingName: true },
+    }),
+    prisma.assetCategory.findMany({
+      where: { isActive: true },
+      orderBy: { categoryName: "asc" },
+      select: { id: true, categoryName: true },
+    }),
+    prisma.equipmentType.findMany({
+      where: {
+        isActive: true,
+        ...(auth.familyRestrictions.length > 0
+          ? { equipmentFamily: { in: auth.familyRestrictions } }
+          : {}),
+      },
+      orderBy: { equipmentTypeName: "asc" },
+      select: { id: true, equipmentTypeName: true },
+    }),
+  ]);
 
-      const matchesSearch =
-        asset.id.toLowerCase().includes(keyword) ||
-        asset.name.toLowerCase().includes(keyword) ||
-        asset.number.toLowerCase().includes(keyword) ||
-        asset.room.toLowerCase().includes(keyword);
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(safeRequestedPage, totalPages);
+  const assets = await prisma.asset.findMany({
+    where,
+    select: assetSelect,
+    orderBy: { assetCode: "asc" },
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+  });
 
-      const matchesBuilding =
-        building === "All Buildings" || asset.building === building;
+  const hasFilters = Boolean(
+    filters.q ||
+      filters.buildingId ||
+      filters.categoryId ||
+      filters.equipmentTypeId ||
+      filters.status,
+  );
+  const from = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const to = Math.min(page * PAGE_SIZE, total);
 
-      const matchesCategory =
-        category === "All Categories" || asset.category === category;
+  function pageHref(target: number) {
+    const next = assetFiltersToSearchParams(filters);
+    if (target > 1) next.set("page", String(target));
+    const query = next.toString();
+    return query ? `/assets?${query}` : "/assets";
+  }
 
-      const matchesStatus =
-        status === "All Status" || asset.status === status;
-
-      return (
-        matchesSearch &&
-        matchesBuilding &&
-        matchesCategory &&
-        matchesStatus
-      );
-    });
-  }, [search, building, category, status]);
+  const exportQuery = assetFiltersToSearchParams(filters).toString();
+  const exportHref = `/api/assets/export${exportQuery ? `?${exportQuery}` : ""}`;
 
   return (
-    <main className="asset-page">
-      <div className="asset-page-header">
+    <main id="main-content" className="asset-page">
+      <div className="page-heading">
         <div>
-          <div className="breadcrumb">
-            Dashboard / Asset Management
-          </div>
-
           <h1>Asset Management</h1>
-
-          <p>
-            Manage, monitor, and maintain all registered
-            engineering assets.
-          </p>
+          <p>Kelola, pantau, dan telusuri aset engineering yang terdaftar.</p>
         </div>
 
-        <button className="primary-button">
-          + Add Asset
-        </button>
+        {hasPermission(auth, "asset.export") && (
+          <a
+            href={exportHref}
+            className="secondary-button"
+            aria-label="Export daftar aset ke CSV"
+          >
+            Export CSV
+          </a>
+        )}
       </div>
 
-      <div className="asset-summary">
-        <div className="asset-summary-card">
+      <div className="kpi-grid" aria-label="Ringkasan aset">
+        <div className="kpi-card">
           <span>Total Assets</span>
-          <strong>1,247</strong>
-          <small>All registered assets</small>
+          <strong>{numberFormat.format(totalAssets)}</strong>
+          <small>Dalam scope akses</small>
         </div>
 
-        <div className="asset-summary-card">
+        <div className="kpi-card">
           <span>Active</span>
-          <strong>1,188</strong>
-          <small>Currently operating</small>
+          <strong>{numberFormat.format(activeCount)}</strong>
+          <small>Sedang beroperasi</small>
         </div>
 
-        <div className="asset-summary-card">
+        <div className="kpi-card">
           <span>Out of Service</span>
-          <strong>42</strong>
-          <small>Require attention</small>
+          <strong>{numberFormat.format(outOfServiceCount)}</strong>
+          <small>Perlu perhatian</small>
         </div>
 
-        <div className="asset-summary-card">
+        <div className="kpi-card">
           <span>Retired</span>
-          <strong>17</strong>
-          <small>Historical assets</small>
+          <strong>{numberFormat.format(retiredCount)}</strong>
+          <small>Aset historis</small>
         </div>
       </div>
 
-      <section className="asset-panel">
+      <section className="asset-panel" aria-labelledby="asset-list-heading">
         <div className="asset-toolbar">
           <div>
-            <h2>Asset List</h2>
-
-            <p>
-              Showing {filteredAssets.length} sample assets
+            <h2 id="asset-list-heading">Asset List</h2>
+            <p aria-live="polite">
+              {total === 0
+                ? hasFilters
+                  ? "Tidak ada aset yang cocok dengan filter."
+                  : "Belum ada aset terdaftar."
+                : `Menampilkan ${numberFormat.format(from)}–${numberFormat.format(to)} dari ${numberFormat.format(total)} aset`}
             </p>
           </div>
-
-          <button className="secondary-button">
-            Export
-          </button>
         </div>
 
-        <div className="asset-filters">
-          <input
-            className="asset-search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search ID, asset name, number, room..."
-          />
+        <form
+          className="asset-filters"
+          action="/assets"
+          method="get"
+          role="search"
+          aria-label="Filter aset"
+        >
+          <div className="filter-field filter-search">
+            <label htmlFor="asset-q">Cari aset</label>
+            <input
+              id="asset-q"
+              className="asset-search"
+              name="q"
+              type="search"
+              defaultValue={filters.q ?? ""}
+              placeholder="Kode, nama, atau no. aset"
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
 
-          <select
-            value={building}
-            onChange={(e) => setBuilding(e.target.value)}
-          >
-            <option>All Buildings</option>
-            <option>Gedung Utama</option>
-            <option>Gedung G</option>
-            <option>Gedung GSG</option>
-            <option>Gedung SDA</option>
-          </select>
+          <div className="filter-field">
+            <label htmlFor="asset-building">Gedung</label>
+            <select
+              id="asset-building"
+              name="buildingId"
+              defaultValue={filters.buildingId ? String(filters.buildingId) : ""}
+            >
+              <option value="">Semua gedung</option>
+              {buildings.map((building) => (
+                <option key={building.id} value={building.id}>
+                  {building.buildingName}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option>All Categories</option>
-            <option>HVAC</option>
-            <option>Electrical</option>
-            <option>Plumbing</option>
-            <option>Fire Safety</option>
-          </select>
+          <div className="filter-field">
+            <label htmlFor="asset-category">Kategori</label>
+            <select
+              id="asset-category"
+              name="categoryId"
+              defaultValue={
+                filters.categoryId ? String(filters.categoryId) : ""
+              }
+            >
+              <option value="">Semua kategori</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.categoryName}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-          >
-            <option>All Status</option>
-            <option>Active</option>
-            <option>Out of Service</option>
-            <option>Retired</option>
-          </select>
-        </div>
+          <div className="filter-field">
+            <label htmlFor="asset-type">Tipe equipment</label>
+            <select
+              id="asset-type"
+              name="equipmentTypeId"
+              defaultValue={
+                filters.equipmentTypeId
+                  ? String(filters.equipmentTypeId)
+                  : ""
+              }
+            >
+              <option value="">Semua tipe</option>
+              {equipmentTypes.map((equipmentType) => (
+                <option key={equipmentType.id} value={equipmentType.id}>
+                  {equipmentType.equipmentTypeName}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="asset-table-wrapper">
+          <div className="filter-field">
+            <label htmlFor="asset-status">Status</label>
+            <select
+              id="asset-status"
+              name="status"
+              defaultValue={filters.status ?? ""}
+            >
+              <option value="">Semua status</option>
+              {Object.entries(ASSET_STATUS_META).map(([value, meta]) => (
+                <option key={value} value={value}>
+                  {meta.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="filter-actions">
+            <button type="submit" className="primary-button">
+              Terapkan
+            </button>
+            <Link href="/assets" className="secondary-button">
+              Reset
+            </Link>
+          </div>
+        </form>
+
+        <div
+          className="asset-table-wrapper"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabel daftar aset"
+        >
           <table className="asset-table">
+            <caption className="sr-only">Daftar aset</caption>
             <thead>
               <tr>
-                <th>ID Asset</th>
-                <th>Asset</th>
-                <th>No Asset</th>
-                <th>Building</th>
-                <th>Location</th>
-                <th>Equipment Type</th>
-                <th>Status</th>
-                <th></th>
+                <th scope="col">ID Asset</th>
+                <th scope="col">Asset</th>
+                <th scope="col">No Asset</th>
+                <th scope="col">Building</th>
+                <th scope="col">Location</th>
+                <th scope="col">Equipment Type</th>
+                <th scope="col">Status</th>
+                <th scope="col">
+                  <span className="sr-only">Aksi</span>
+                </th>
               </tr>
             </thead>
 
             <tbody>
-              {filteredAssets.map((asset) => (
-                <tr key={asset.id}>
-                  <td>
-                    <Link
-                      href={`/assets/${asset.id}`}
-                      className="asset-link"
-                    >
-                      <strong>{asset.id}</strong>
-                    </Link>
-                  </td>
+              {assets.map((asset) => {
+                const status =
+                  ASSET_STATUS_META[asset.status as keyof typeof ASSET_STATUS_META] ??
+                  { label: asset.status, className: "status-retired" };
+                return (
+                  <tr key={asset.id}>
+                    <td>
+                      <Link
+                        href={`/assets/${asset.id}`}
+                        className="asset-link"
+                      >
+                        <strong>{asset.assetCode}</strong>
+                      </Link>
+                    </td>
 
-                  <td>
-                    <Link
-                      href={`/assets/${asset.id}`}
-                      className="asset-link"
-                    >
-                      <div className="asset-name">
-                        {asset.name}
-                      </div>
+                    <td>
+                      <Link
+                        href={`/assets/${asset.id}`}
+                        className="asset-link"
+                      >
+                        <span className="asset-name">{asset.assetName}</span>
+                        <small>{asset.category.categoryName}</small>
+                      </Link>
+                    </td>
 
-                      <small>{asset.category}</small>
-                    </Link>
-                  </td>
+                    <td>{asset.noAsset || "—"}</td>
+                    <td>{asset.building.buildingName}</td>
+                    <td>
+                      <div>{asset.floor.floorName}</div>
+                      <small>{asset.room?.roomName || "—"}</small>
+                    </td>
+                    <td>{asset.equipmentType.equipmentTypeName}</td>
+                    <td>
+                      <span className={`status-badge ${status.className}`}>
+                        {status.label}
+                      </span>
+                    </td>
+                    <td>
+                      <Link
+                        href={`/assets/${asset.id}`}
+                        className="table-action"
+                        aria-label={`Lihat detail ${asset.assetName}`}
+                      >
+                        Lihat
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
 
-                  <td>
-                    {asset.number || "—"}
-                  </td>
-
-                  <td>
-                    {asset.building}
-                  </td>
-
-                  <td>
-                    <div>{asset.floor}</div>
-                    <small>{asset.room}</small>
-                  </td>
-
-                  <td>
-                    {asset.equipmentType}
-                  </td>
-
-                  <td>
-                    <span
-                      className={`status-badge ${
-                        statusClass[asset.status]
-                      }`}
-                    >
-                      {asset.status}
-                    </span>
-                  </td>
-
-                  <td>
-                    <button className="row-menu">
-                      ⋮
-                    </button>
-                  </td>
-                </tr>
-              ))}
-
-              {filteredAssets.length === 0 && (
+              {assets.length === 0 && (
                 <tr>
                   <td colSpan={8}>
                     <div className="empty-state">
-                      No assets found.
+                      <strong>
+                        {hasFilters
+                          ? "Tidak ada aset yang cocok"
+                          : "Belum ada aset terdaftar"}
+                      </strong>
+                      <p>
+                        {hasFilters
+                          ? "Coba ubah kata kunci atau reset filter untuk melihat semua aset."
+                          : "Data aset akan tampil di sini setelah aset diimpor."}
+                      </p>
+                      {hasFilters && (
+                        <Link href="/assets" className="secondary-button">
+                          Reset filter
+                        </Link>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -338,6 +389,34 @@ export default function AssetsPage() {
             </tbody>
           </table>
         </div>
+
+        {totalPages > 1 && (
+          <nav className="pagination" aria-label="Paginasi daftar aset">
+            {page > 1 ? (
+              <Link href={pageHref(page - 1)} rel="prev">
+                ← Sebelumnya
+              </Link>
+            ) : (
+              <span className="pagination-disabled" aria-disabled="true">
+                ← Sebelumnya
+              </span>
+            )}
+
+            <span>
+              Halaman {page} dari {totalPages}
+            </span>
+
+            {page < totalPages ? (
+              <Link href={pageHref(page + 1)} rel="next">
+                Berikutnya →
+              </Link>
+            ) : (
+              <span className="pagination-disabled" aria-disabled="true">
+                Berikutnya →
+              </span>
+            )}
+          </nav>
+        )}
       </section>
     </main>
   );

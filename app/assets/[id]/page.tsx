@@ -1,195 +1,159 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { assetScopeWhere } from "@/lib/authorization/access-control";
+import { requirePageAuth } from "@/lib/auth/page-guard";
+import { ASSET_STATUS_META } from "@/lib/assets/status";
 
-const assetData: Record<string, any> = {
-  "26653": {
-    id: "26653",
-    name: "AHU Lantai 5",
-    number: "GU/AHU/05/01",
-    building: "Gedung Utama",
-    floor: "Lantai 5",
-    room: "AHU Room 01",
-    category: "HVAC",
-    equipmentType: "AHU",
-    status: "Active",
-  },
-  "26654": {
-    id: "26654",
-    name: "FCU Lantai 5",
-    number: "GU/FCU/05/01",
-    building: "Gedung Utama",
-    floor: "Lantai 5",
-    room: "Ruang 501",
-    category: "HVAC",
-    equipmentType: "FCU",
-    status: "Active",
-  },
-  "26655": {
-    id: "26655",
-    name: "Chiller 01",
-    number: "GU/CH/01",
-    building: "Gedung Utama",
-    floor: "Basement",
-    room: "Chiller Room",
-    category: "HVAC",
-    equipmentType: "Chiller",
-    status: "Active",
-  },
-  "26717": {
-    id: "26717",
-    name: "Cooling Tower 01",
-    number: "G/CT/01",
-    building: "Gedung G",
-    floor: "Rooftop",
-    room: "Cooling Tower Area",
-    category: "HVAC",
-    equipmentType: "Cooling Tower",
-    status: "Out of Service",
-  },
+const dateFormat = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium" });
+
+type AssetDetailPageProps = {
+  params: Promise<{ id: string }>;
 };
 
-export default function AssetDetailPage() {
-  const params = useParams();
+export default async function AssetDetailPage({
+  params,
+}: AssetDetailPageProps) {
+  const auth = await requirePageAuth();
+  const { id } = await params;
+  const assetId = Number.parseInt(id, 10);
+  if (!Number.isInteger(assetId) || assetId <= 0) notFound();
 
-  const id = String(params.id);
+  const asset = await prisma.asset.findFirst({
+    where: { id: assetId, ...assetScopeWhere(auth) },
+    select: {
+      id: true,
+      assetCode: true,
+      assetName: true,
+      noAsset: true,
+      status: true,
+      description: true,
+      manufacturer: true,
+      model: true,
+      serialNumber: true,
+      installationDate: true,
+      building: { select: { buildingName: true } },
+      floor: { select: { floorName: true } },
+      room: { select: { roomName: true } },
+      category: { select: { categoryName: true } },
+      equipmentType: {
+        select: { equipmentTypeName: true, equipmentFamily: true },
+      },
+      division: { select: { divisionName: true } },
+    },
+  });
 
-  const asset = assetData[id];
+  if (!asset) notFound();
 
-  if (!asset) {
-    return (
-      <main className="asset-page">
-        <Link href="/assets" className="back-link">
-          ← Back to Asset Management
-        </Link>
-
-        <div className="asset-panel not-found">
-          <h2>Asset Not Found</h2>
-          <p>
-            Asset dengan ID {id} belum tersedia pada data
-            sementara.
-          </p>
-        </div>
-      </main>
-    );
-  }
+  const status =
+    ASSET_STATUS_META[asset.status as keyof typeof ASSET_STATUS_META] ?? {
+      label: asset.status,
+      className: "status-retired",
+    };
 
   return (
-    <main className="asset-page">
+    <main id="main-content" className="asset-page">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Dashboard</Link> /{" "}
+        <Link href="/assets">Asset Management</Link> /{" "}
+        <span aria-current="page">{asset.assetName}</span>
+      </nav>
 
       <div className="asset-detail-header">
-
-        <div>
-          <div className="breadcrumb">
-            Asset Management / {asset.name}
+        <div className="detail-title-row">
+          <div>
+            <h1>{asset.assetName}</h1>
+            <p>
+              ID Asset: <strong>{asset.assetCode}</strong>
+            </p>
           </div>
 
-          <div className="detail-title-row">
-            <div>
-              <h1>{asset.name}</h1>
-
-              <p>
-                ID Asset: <strong>{asset.id}</strong>
-              </p>
-            </div>
-
-            <span className="status-badge status-active">
-              ● {asset.status}
-            </span>
-          </div>
+          <span className={`status-badge ${status.className}`}>
+            {status.label}
+          </span>
         </div>
 
         <div className="detail-actions">
           <Link href="/assets" className="secondary-button">
-            ← Back
+            ← Kembali
           </Link>
-
-          <button className="primary-button">
-            Edit Asset
-          </button>
         </div>
-
       </div>
 
-
       <section className="detail-grid">
-
         <div className="asset-panel detail-card">
-
           <div className="detail-card-header">
             <h2>Basic Information</h2>
           </div>
 
           <div className="detail-fields">
-
             <div>
               <span>Asset Name</span>
-              <strong>{asset.name}</strong>
+              <strong>{asset.assetName}</strong>
             </div>
 
             <div>
               <span>ID Asset</span>
-              <strong>{asset.id}</strong>
+              <strong>{asset.assetCode}</strong>
             </div>
 
             <div>
               <span>No Asset</span>
-              <strong>{asset.number || "—"}</strong>
+              <strong>{asset.noAsset || "—"}</strong>
             </div>
 
             <div>
               <span>Category</span>
-              <strong>{asset.category}</strong>
+              <strong>{asset.category.categoryName}</strong>
             </div>
 
             <div>
               <span>Equipment Type</span>
-              <strong>{asset.equipmentType}</strong>
+              <strong>{asset.equipmentType.equipmentTypeName}</strong>
+            </div>
+
+            <div>
+              <span>Equipment Family</span>
+              <strong>{asset.equipmentType.equipmentFamily || "—"}</strong>
+            </div>
+
+            <div>
+              <span>Division</span>
+              <strong>{asset.division.divisionName}</strong>
             </div>
 
             <div>
               <span>Status</span>
-              <strong>{asset.status}</strong>
+              <strong>{status.label}</strong>
             </div>
-
           </div>
-
         </div>
 
-
         <div className="asset-panel detail-card">
-
           <div className="detail-card-header">
             <h2>Location</h2>
           </div>
 
           <div className="detail-fields">
-
             <div>
               <span>Building</span>
-              <strong>{asset.building}</strong>
+              <strong>{asset.building.buildingName}</strong>
             </div>
 
             <div>
               <span>Floor</span>
-              <strong>{asset.floor}</strong>
+              <strong>{asset.floor.floorName}</strong>
             </div>
 
             <div>
               <span>Room</span>
-              <strong>{asset.room}</strong>
+              <strong>{asset.room?.roomName || "—"}</strong>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-
       <section className="asset-panel detail-card">
-
         <div className="detail-card-header">
           <div>
             <h2>Technical Information</h2>
@@ -198,74 +162,40 @@ export default function AssetDetailPage() {
         </div>
 
         <div className="detail-fields technical-fields">
-
           <div>
             <span>Manufacturer</span>
-            <strong>—</strong>
+            <strong>{asset.manufacturer || "—"}</strong>
           </div>
 
           <div>
             <span>Model</span>
-            <strong>—</strong>
+            <strong>{asset.model || "—"}</strong>
           </div>
 
           <div>
             <span>Serial Number</span>
-            <strong>—</strong>
+            <strong>{asset.serialNumber || "—"}</strong>
           </div>
 
           <div>
             <span>Installation Date</span>
-            <strong>—</strong>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <section className="asset-panel detail-card">
-
-        <div className="detail-card-header">
-          <div>
-            <h2>Maintenance</h2>
-            <p>Maintenance information for this asset</p>
+            <strong>
+              {asset.installationDate
+                ? dateFormat.format(asset.installationDate)
+                : "—"}
+            </strong>
           </div>
         </div>
-
-        <div className="maintenance-tabs">
-
-          <button className="maintenance-tab active">
-            Preventive Maintenance
-          </button>
-
-          <button className="maintenance-tab">
-            Work Orders
-          </button>
-
-          <button className="maintenance-tab">
-            Maintenance History
-          </button>
-
-          <button className="maintenance-tab">
-            QR Code
-          </button>
-
-        </div>
-
-        <div className="maintenance-placeholder">
-
-          <strong>No maintenance records yet</strong>
-
-          <p>
-            PM schedule, work order, and maintenance history
-            will appear here after the CMMS database is connected.
-          </p>
-
-        </div>
-
       </section>
 
+      {asset.description && (
+        <section className="asset-panel detail-card">
+          <div className="detail-card-header">
+            <h2>Description</h2>
+          </div>
+          <p className="detail-description">{asset.description}</p>
+        </section>
+      )}
     </main>
   );
 }

@@ -14997,33 +14997,33 @@ async function main() {
     prisma.room.findMany({ select: { id: true, floorId: true, roomName: true } }),
   ]);
 
-    const buildingMap = new Map<string, string>(
-    buildings.map(x => [String(x.buildingCode), String(x.id)])
+    const buildingMap = new Map<string, number>(
+    buildings.map(x => [String(x.buildingCode), x.id])
   );
 
-  const categoryMap = new Map<string, string>(
-    categories.map(x => [String(x.categoryCode), String(x.id)])
+  const categoryMap = new Map<string, number>(
+    categories.map(x => [String(x.categoryCode), x.id])
   );
 
-  const divisionMap = new Map<string, string>(
-    divisions.map(x => [String(x.divisionCode), String(x.id)])
+  const divisionMap = new Map<string, number>(
+    divisions.map(x => [String(x.divisionCode), x.id])
   );
 
-  const equipmentMap = new Map<string, string>(
-    equipmentTypes.map(x => [String(x.equipmentTypeCode), String(x.id)])
+  const equipmentMap = new Map<string, number>(
+    equipmentTypes.map(x => [String(x.equipmentTypeCode), x.id])
   );
 
-  const floorMap = new Map<string, string>(
+  const floorMap = new Map<string, number>(
     floors.map(x => [
       key(String(x.buildingId), String(x.floorCode)),
-      String(x.id),
+      x.id,
     ])
   );
 
-  const roomMap = new Map<string, string>(
+  const roomMap = new Map<string, number>(
     rooms.map(x => [
       key(String(x.floorId), String(x.roomName)),
-      String(x.id),
+      x.id,
     ])
   );
 
@@ -15032,11 +15032,13 @@ async function main() {
   type PreparedAsset = {
     assetCode: string;
     assetName: string;
-    assetNumber: string | null;
-    categoryId: string;
-    equipmentTypeId: string;
-    divisionId: string;
-    roomId: string;
+    noAsset: string | null;
+    categoryId: number;
+    equipmentTypeId: number;
+    divisionId: number;
+    buildingId: number;
+    floorId: number;
+    roomId: number;
     status: "ACTIVE";
     description: string | null;
     manufacturer: string | null;
@@ -15122,10 +15124,12 @@ async function main() {
       prepared.push({
         assetCode,
         assetName,
-        assetNumber,
+        noAsset: assetNumber,
         categoryId,
         equipmentTypeId,
         divisionId,
+        buildingId,
+        floorId,
         roomId,
         status: "ACTIVE",
         description:

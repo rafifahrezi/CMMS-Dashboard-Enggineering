@@ -52,3 +52,83 @@ export type Division = Prisma.DivisionModel
  * 
  */
 export type Asset = Prisma.AssetModel
+/**
+ * Model Role
+ * 
+ */
+export type Role = Prisma.RoleModel
+/**
+ * Model Permission
+ * 
+ */
+export type Permission = Prisma.PermissionModel
+/**
+ * Model RolePermission
+ * 
+ */
+export type RolePermission = Prisma.RolePermissionModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model UserCredential
+ * 
+ */
+export type UserCredential = Prisma.UserCredentialModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model LoginAttempt
+ * 
+ */
+export type LoginAttempt = Prisma.LoginAttemptModel
+/**
+ * Model UserMfa
+ * 
+ */
+export type UserMfa = Prisma.UserMfaModel
+/**
+ * Model UserRecoveryCode
+ * 
+ */
+export type UserRecoveryCode = Prisma.UserRecoveryCodeModel
+/**
+ * Model UserBuilding
+ * 
+ */
+export type UserBuilding = Prisma.UserBuildingModel
+/**
+ * Model UserFamily
+ * 
+ */
+export type UserFamily = Prisma.UserFamilyModel
+/**
+ * Model ApprovalPolicy
+ * 
+ */
+export type ApprovalPolicy = Prisma.ApprovalPolicyModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model SecurityEvent
+ * 
+ */
+export type SecurityEvent = Prisma.SecurityEventModel
+/**
+ * Model SessionEvent
+ * 
+ */
+export type SessionEvent = Prisma.SessionEventModel

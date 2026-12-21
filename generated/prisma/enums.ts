@@ -16,3 +16,19 @@ export const AssetStatus = {
 } as const
 
 export type AssetStatus = (typeof AssetStatus)[keyof typeof AssetStatus]
+
+
+export const MfaMethod = {
+  TOTP: 'TOTP'
+} as const
+
+export type MfaMethod = (typeof MfaMethod)[keyof typeof MfaMethod]
+
+
+export const SecuritySeverity = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type SecuritySeverity = (typeof SecuritySeverity)[keyof typeof SecuritySeverity]

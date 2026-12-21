@@ -234,6 +234,7 @@ export type BuildingWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Building"> | Date | string
   floors?: Prisma.FloorListRelationFilter
   assets?: Prisma.AssetListRelationFilter
+  userBuildings?: Prisma.UserBuildingListRelationFilter
 }
 
 export type BuildingOrderByWithRelationInput = {
@@ -246,6 +247,7 @@ export type BuildingOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   floors?: Prisma.FloorOrderByRelationAggregateInput
   assets?: Prisma.AssetOrderByRelationAggregateInput
+  userBuildings?: Prisma.UserBuildingOrderByRelationAggregateInput
 }
 
 export type BuildingWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +263,7 @@ export type BuildingWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Building"> | Date | string
   floors?: Prisma.FloorListRelationFilter
   assets?: Prisma.AssetListRelationFilter
+  userBuildings?: Prisma.UserBuildingListRelationFilter
 }, "id" | "buildingCode">
 
 export type BuildingOrderByWithAggregationInput = {
@@ -300,6 +303,7 @@ export type BuildingCreateInput = {
   updatedAt?: Date | string
   floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
   assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateInput = {
@@ -312,6 +316,7 @@ export type BuildingUncheckedCreateInput = {
   updatedAt?: Date | string
   floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUpdateInput = {
@@ -323,6 +328,7 @@ export type BuildingUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
   assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateInput = {
@@ -335,6 +341,7 @@ export type BuildingUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
   assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateManyInput = {
@@ -461,6 +468,20 @@ export type BuildingUpdateOneRequiredWithoutAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutAssetsInput, Prisma.BuildingUpdateWithoutAssetsInput>, Prisma.BuildingUncheckedUpdateWithoutAssetsInput>
 }
 
+export type BuildingCreateNestedOneWithoutUserBuildingsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutUserBuildingsInput, Prisma.BuildingUncheckedCreateWithoutUserBuildingsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutUserBuildingsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutUserBuildingsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutUserBuildingsInput, Prisma.BuildingUncheckedCreateWithoutUserBuildingsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutUserBuildingsInput
+  upsert?: Prisma.BuildingUpsertWithoutUserBuildingsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutUserBuildingsInput, Prisma.BuildingUpdateWithoutUserBuildingsInput>, Prisma.BuildingUncheckedUpdateWithoutUserBuildingsInput>
+}
+
 export type BuildingCreateWithoutFloorsInput = {
   buildingCode: string
   buildingName: string
@@ -469,6 +490,7 @@ export type BuildingCreateWithoutFloorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutFloorsInput = {
@@ -480,6 +502,7 @@ export type BuildingUncheckedCreateWithoutFloorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutFloorsInput = {
@@ -506,6 +529,7 @@ export type BuildingUpdateWithoutFloorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutFloorsInput = {
@@ -517,6 +541,7 @@ export type BuildingUncheckedUpdateWithoutFloorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutAssetsInput = {
@@ -527,6 +552,7 @@ export type BuildingCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutAssetsInput = {
@@ -538,6 +564,7 @@ export type BuildingUncheckedCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutAssetsInput = {
@@ -564,6 +591,7 @@ export type BuildingUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutAssetsInput = {
@@ -575,6 +603,69 @@ export type BuildingUncheckedUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutUserBuildingsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutUserBuildingsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutUserBuildingsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutUserBuildingsInput, Prisma.BuildingUncheckedCreateWithoutUserBuildingsInput>
+}
+
+export type BuildingUpsertWithoutUserBuildingsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutUserBuildingsInput, Prisma.BuildingUncheckedUpdateWithoutUserBuildingsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutUserBuildingsInput, Prisma.BuildingUncheckedCreateWithoutUserBuildingsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutUserBuildingsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutUserBuildingsInput, Prisma.BuildingUncheckedUpdateWithoutUserBuildingsInput>
+}
+
+export type BuildingUpdateWithoutUserBuildingsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutUserBuildingsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 
@@ -585,11 +676,13 @@ export type BuildingUncheckedUpdateWithoutAssetsInput = {
 export type BuildingCountOutputType = {
   floors: number
   assets: number
+  userBuildings: number
 }
 
 export type BuildingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   floors?: boolean | BuildingCountOutputTypeCountFloorsArgs
   assets?: boolean | BuildingCountOutputTypeCountAssetsArgs
+  userBuildings?: boolean | BuildingCountOutputTypeCountUserBuildingsArgs
 }
 
 /**
@@ -616,6 +709,13 @@ export type BuildingCountOutputTypeCountAssetsArgs<ExtArgs extends runtime.Types
   where?: Prisma.AssetWhereInput
 }
 
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountUserBuildingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserBuildingWhereInput
+}
+
 
 export type BuildingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -627,6 +727,7 @@ export type BuildingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   floors?: boolean | Prisma.Building$floorsArgs<ExtArgs>
   assets?: boolean | Prisma.Building$assetsArgs<ExtArgs>
+  userBuildings?: boolean | Prisma.Building$userBuildingsArgs<ExtArgs>
   _count?: boolean | Prisma.BuildingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["building"]>
 
@@ -664,6 +765,7 @@ export type BuildingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type BuildingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   floors?: boolean | Prisma.Building$floorsArgs<ExtArgs>
   assets?: boolean | Prisma.Building$assetsArgs<ExtArgs>
+  userBuildings?: boolean | Prisma.Building$userBuildingsArgs<ExtArgs>
   _count?: boolean | Prisma.BuildingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BuildingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -674,6 +776,7 @@ export type $BuildingPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     floors: Prisma.$FloorPayload<ExtArgs>[]
     assets: Prisma.$AssetPayload<ExtArgs>[]
+    userBuildings: Prisma.$UserBuildingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1079,6 +1182,7 @@ export interface Prisma__BuildingClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   floors<T extends Prisma.Building$floorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$floorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assets<T extends Prisma.Building$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userBuildings<T extends Prisma.Building$userBuildingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$userBuildingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBuildingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1553,6 +1657,30 @@ export type Building$assetsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * Building.userBuildings
+ */
+export type Building$userBuildingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBuilding
+   */
+  select?: Prisma.UserBuildingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserBuilding
+   */
+  omit?: Prisma.UserBuildingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserBuildingInclude<ExtArgs> | null
+  where?: Prisma.UserBuildingWhereInput
+  orderBy?: Prisma.UserBuildingOrderByWithRelationInput | Prisma.UserBuildingOrderByWithRelationInput[]
+  cursor?: Prisma.UserBuildingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserBuildingScalarFieldEnum | Prisma.UserBuildingScalarFieldEnum[]
 }
 
 /**

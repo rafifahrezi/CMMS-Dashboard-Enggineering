@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { seedAuth } from "./seed-auth";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DIRECT_URL!,
@@ -4902,6 +4903,9 @@ async function main() {
     });
   }
   console.log(`Rooms: ${ROOMS.length}`);
+
+  // 7. Auth & authorization foundation
+  await seedAuth(prisma);
 
   console.log("");
   console.log("=== SEED SELESAI ===");
