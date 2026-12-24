@@ -273,6 +273,7 @@ export type RoomOrderByWithRelationInput = {
 export type RoomWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   floorId_roomName?: Prisma.RoomFloorIdRoomNameCompoundUniqueInput
+  id_floorId?: Prisma.RoomIdFloorIdCompoundUniqueInput
   AND?: Prisma.RoomWhereInput | Prisma.RoomWhereInput[]
   OR?: Prisma.RoomWhereInput[]
   NOT?: Prisma.RoomWhereInput | Prisma.RoomWhereInput[]
@@ -286,7 +287,7 @@ export type RoomWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Room"> | Date | string
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
   assets?: Prisma.AssetListRelationFilter
-}, "id" | "floorId_roomName">
+}, "id" | "floorId_roomName" | "id_floorId">
 
 export type RoomOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -417,6 +418,11 @@ export type RoomOrderByRelationAggregateInput = {
 export type RoomFloorIdRoomNameCompoundUniqueInput = {
   floorId: number
   roomName: string
+}
+
+export type RoomIdFloorIdCompoundUniqueInput = {
+  id: number
+  floorId: number
 }
 
 export type RoomCountOrderByAggregateInput = {

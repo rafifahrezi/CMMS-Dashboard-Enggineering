@@ -34,6 +34,9 @@ export type AssetAvgAggregateOutputType = {
   buildingId: number | null
   floorId: number | null
   roomId: number | null
+  createdById: number | null
+  updatedById: number | null
+  retireRequestedById: number | null
 }
 
 export type AssetSumAggregateOutputType = {
@@ -44,6 +47,9 @@ export type AssetSumAggregateOutputType = {
   buildingId: number | null
   floorId: number | null
   roomId: number | null
+  createdById: number | null
+  updatedById: number | null
+  retireRequestedById: number | null
 }
 
 export type AssetMinAggregateOutputType = {
@@ -63,6 +69,12 @@ export type AssetMinAggregateOutputType = {
   model: string | null
   serialNumber: string | null
   installationDate: Date | null
+  createdById: number | null
+  updatedById: number | null
+  retiredAt: Date | null
+  retireRequestedById: number | null
+  retireRequestedAt: Date | null
+  retireRequestReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,6 +96,12 @@ export type AssetMaxAggregateOutputType = {
   model: string | null
   serialNumber: string | null
   installationDate: Date | null
+  createdById: number | null
+  updatedById: number | null
+  retiredAt: Date | null
+  retireRequestedById: number | null
+  retireRequestedAt: Date | null
+  retireRequestReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -105,6 +123,12 @@ export type AssetCountAggregateOutputType = {
   model: number
   serialNumber: number
   installationDate: number
+  createdById: number
+  updatedById: number
+  retiredAt: number
+  retireRequestedById: number
+  retireRequestedAt: number
+  retireRequestReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -119,6 +143,9 @@ export type AssetAvgAggregateInputType = {
   buildingId?: true
   floorId?: true
   roomId?: true
+  createdById?: true
+  updatedById?: true
+  retireRequestedById?: true
 }
 
 export type AssetSumAggregateInputType = {
@@ -129,6 +156,9 @@ export type AssetSumAggregateInputType = {
   buildingId?: true
   floorId?: true
   roomId?: true
+  createdById?: true
+  updatedById?: true
+  retireRequestedById?: true
 }
 
 export type AssetMinAggregateInputType = {
@@ -148,6 +178,12 @@ export type AssetMinAggregateInputType = {
   model?: true
   serialNumber?: true
   installationDate?: true
+  createdById?: true
+  updatedById?: true
+  retiredAt?: true
+  retireRequestedById?: true
+  retireRequestedAt?: true
+  retireRequestReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -169,6 +205,12 @@ export type AssetMaxAggregateInputType = {
   model?: true
   serialNumber?: true
   installationDate?: true
+  createdById?: true
+  updatedById?: true
+  retiredAt?: true
+  retireRequestedById?: true
+  retireRequestedAt?: true
+  retireRequestReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -190,6 +232,12 @@ export type AssetCountAggregateInputType = {
   model?: true
   serialNumber?: true
   installationDate?: true
+  createdById?: true
+  updatedById?: true
+  retiredAt?: true
+  retireRequestedById?: true
+  retireRequestedAt?: true
+  retireRequestReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -298,6 +346,12 @@ export type AssetGroupByOutputType = {
   model: string | null
   serialNumber: string | null
   installationDate: Date | null
+  createdById: number | null
+  updatedById: number | null
+  retiredAt: Date | null
+  retireRequestedById: number | null
+  retireRequestedAt: Date | null
+  retireRequestReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: AssetCountAggregateOutputType | null
@@ -342,6 +396,12 @@ export type AssetWhereInput = {
   model?: Prisma.StringNullableFilter<"Asset"> | string | null
   serialNumber?: Prisma.StringNullableFilter<"Asset"> | string | null
   installationDate?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  createdById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  updatedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retiredAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retireRequestedAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestReason?: Prisma.StringNullableFilter<"Asset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
   equipmentType?: Prisma.XOR<Prisma.EquipmentTypeScalarRelationFilter, Prisma.EquipmentTypeWhereInput>
@@ -350,6 +410,9 @@ export type AssetWhereInput = {
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
   room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  retireRequestedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type AssetOrderByWithRelationInput = {
@@ -369,6 +432,12 @@ export type AssetOrderByWithRelationInput = {
   model?: Prisma.SortOrderInput | Prisma.SortOrder
   serialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   installationDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   equipmentType?: Prisma.EquipmentTypeOrderByWithRelationInput
@@ -377,6 +446,9 @@ export type AssetOrderByWithRelationInput = {
   building?: Prisma.BuildingOrderByWithRelationInput
   floor?: Prisma.FloorOrderByWithRelationInput
   room?: Prisma.RoomOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  updatedBy?: Prisma.UserOrderByWithRelationInput
+  retireRequestedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type AssetWhereUniqueInput = Prisma.AtLeast<{
@@ -399,6 +471,12 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<{
   model?: Prisma.StringNullableFilter<"Asset"> | string | null
   serialNumber?: Prisma.StringNullableFilter<"Asset"> | string | null
   installationDate?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  createdById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  updatedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retiredAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retireRequestedAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestReason?: Prisma.StringNullableFilter<"Asset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
   equipmentType?: Prisma.XOR<Prisma.EquipmentTypeScalarRelationFilter, Prisma.EquipmentTypeWhereInput>
@@ -407,6 +485,9 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<{
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
   room?: Prisma.XOR<Prisma.RoomNullableScalarRelationFilter, Prisma.RoomWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  retireRequestedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "assetCode">
 
 export type AssetOrderByWithAggregationInput = {
@@ -426,6 +507,12 @@ export type AssetOrderByWithAggregationInput = {
   model?: Prisma.SortOrderInput | Prisma.SortOrder
   serialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   installationDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  retireRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AssetCountOrderByAggregateInput
@@ -455,6 +542,12 @@ export type AssetScalarWhereWithAggregatesInput = {
   model?: Prisma.StringNullableWithAggregatesFilter<"Asset"> | string | null
   serialNumber?: Prisma.StringNullableWithAggregatesFilter<"Asset"> | string | null
   installationDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
+  createdById?: Prisma.IntNullableWithAggregatesFilter<"Asset"> | number | null
+  updatedById?: Prisma.IntNullableWithAggregatesFilter<"Asset"> | number | null
+  retiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
+  retireRequestedById?: Prisma.IntNullableWithAggregatesFilter<"Asset"> | number | null
+  retireRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
+  retireRequestReason?: Prisma.StringNullableWithAggregatesFilter<"Asset"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Asset"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Asset"> | Date | string
 }
@@ -469,6 +562,9 @@ export type AssetCreateInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -477,6 +573,9 @@ export type AssetCreateInput = {
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateInput = {
@@ -496,6 +595,12 @@ export type AssetUncheckedCreateInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -510,6 +615,9 @@ export type AssetUpdateInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -518,6 +626,9 @@ export type AssetUpdateInput = {
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateInput = {
@@ -537,6 +648,12 @@ export type AssetUncheckedUpdateInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -558,6 +675,12 @@ export type AssetCreateManyInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -572,6 +695,9 @@ export type AssetUpdateManyMutationInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -593,6 +719,12 @@ export type AssetUncheckedUpdateManyInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -624,6 +756,12 @@ export type AssetCountOrderByAggregateInput = {
   model?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
   installationDate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrder
+  retireRequestedAt?: Prisma.SortOrder
+  retireRequestReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -636,6 +774,9 @@ export type AssetAvgOrderByAggregateInput = {
   buildingId?: Prisma.SortOrder
   floorId?: Prisma.SortOrder
   roomId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrder
 }
 
 export type AssetMaxOrderByAggregateInput = {
@@ -655,6 +796,12 @@ export type AssetMaxOrderByAggregateInput = {
   model?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
   installationDate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrder
+  retireRequestedAt?: Prisma.SortOrder
+  retireRequestReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -676,6 +823,12 @@ export type AssetMinOrderByAggregateInput = {
   model?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
   installationDate?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrder
+  retireRequestedAt?: Prisma.SortOrder
+  retireRequestReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -688,6 +841,9 @@ export type AssetSumOrderByAggregateInput = {
   buildingId?: Prisma.SortOrder
   floorId?: Prisma.SortOrder
   roomId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
+  retireRequestedById?: Prisma.SortOrder
 }
 
 export type AssetCreateNestedManyWithoutBuildingInput = {
@@ -958,6 +1114,132 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type AssetCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput> | Prisma.AssetCreateWithoutCreatedByInput[] | Prisma.AssetUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutCreatedByInput | Prisma.AssetCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.AssetCreateManyCreatedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetCreateNestedManyWithoutUpdatedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput> | Prisma.AssetCreateWithoutUpdatedByInput[] | Prisma.AssetUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutUpdatedByInput | Prisma.AssetCreateOrConnectWithoutUpdatedByInput[]
+  createMany?: Prisma.AssetCreateManyUpdatedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetCreateNestedManyWithoutRetireRequestedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput> | Prisma.AssetCreateWithoutRetireRequestedByInput[] | Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput | Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput[]
+  createMany?: Prisma.AssetCreateManyRetireRequestedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput> | Prisma.AssetCreateWithoutCreatedByInput[] | Prisma.AssetUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutCreatedByInput | Prisma.AssetCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.AssetCreateManyCreatedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetUncheckedCreateNestedManyWithoutUpdatedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput> | Prisma.AssetCreateWithoutUpdatedByInput[] | Prisma.AssetUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutUpdatedByInput | Prisma.AssetCreateOrConnectWithoutUpdatedByInput[]
+  createMany?: Prisma.AssetCreateManyUpdatedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput> | Prisma.AssetCreateWithoutRetireRequestedByInput[] | Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput | Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput[]
+  createMany?: Prisma.AssetCreateManyRetireRequestedByInputEnvelope
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+}
+
+export type AssetUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput> | Prisma.AssetCreateWithoutCreatedByInput[] | Prisma.AssetUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutCreatedByInput | Prisma.AssetCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.AssetCreateManyCreatedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutCreatedByInput | Prisma.AssetUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
+export type AssetUpdateManyWithoutUpdatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput> | Prisma.AssetCreateWithoutUpdatedByInput[] | Prisma.AssetUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutUpdatedByInput | Prisma.AssetCreateOrConnectWithoutUpdatedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutUpdatedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutUpdatedByInput[]
+  createMany?: Prisma.AssetCreateManyUpdatedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutUpdatedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutUpdatedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutUpdatedByInput | Prisma.AssetUpdateManyWithWhereWithoutUpdatedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
+export type AssetUpdateManyWithoutRetireRequestedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput> | Prisma.AssetCreateWithoutRetireRequestedByInput[] | Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput | Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutRetireRequestedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutRetireRequestedByInput[]
+  createMany?: Prisma.AssetCreateManyRetireRequestedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutRetireRequestedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutRetireRequestedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutRetireRequestedByInput | Prisma.AssetUpdateManyWithWhereWithoutRetireRequestedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
+export type AssetUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput> | Prisma.AssetCreateWithoutCreatedByInput[] | Prisma.AssetUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutCreatedByInput | Prisma.AssetCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.AssetCreateManyCreatedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutCreatedByInput | Prisma.AssetUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
+export type AssetUncheckedUpdateManyWithoutUpdatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput> | Prisma.AssetCreateWithoutUpdatedByInput[] | Prisma.AssetUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutUpdatedByInput | Prisma.AssetCreateOrConnectWithoutUpdatedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutUpdatedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutUpdatedByInput[]
+  createMany?: Prisma.AssetCreateManyUpdatedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutUpdatedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutUpdatedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutUpdatedByInput | Prisma.AssetUpdateManyWithWhereWithoutUpdatedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
+export type AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput> | Prisma.AssetCreateWithoutRetireRequestedByInput[] | Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput[]
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput | Prisma.AssetCreateOrConnectWithoutRetireRequestedByInput[]
+  upsert?: Prisma.AssetUpsertWithWhereUniqueWithoutRetireRequestedByInput | Prisma.AssetUpsertWithWhereUniqueWithoutRetireRequestedByInput[]
+  createMany?: Prisma.AssetCreateManyRetireRequestedByInputEnvelope
+  set?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  disconnect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  delete?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  connect?: Prisma.AssetWhereUniqueInput | Prisma.AssetWhereUniqueInput[]
+  update?: Prisma.AssetUpdateWithWhereUniqueWithoutRetireRequestedByInput | Prisma.AssetUpdateWithWhereUniqueWithoutRetireRequestedByInput[]
+  updateMany?: Prisma.AssetUpdateManyWithWhereWithoutRetireRequestedByInput | Prisma.AssetUpdateManyWithWhereWithoutRetireRequestedByInput[]
+  deleteMany?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
+}
+
 export type AssetCreateWithoutBuildingInput = {
   assetCode: string
   assetName: string
@@ -968,6 +1250,9 @@ export type AssetCreateWithoutBuildingInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -975,6 +1260,9 @@ export type AssetCreateWithoutBuildingInput = {
   division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutBuildingInput = {
@@ -993,6 +1281,12 @@ export type AssetUncheckedCreateWithoutBuildingInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1043,6 +1337,12 @@ export type AssetScalarWhereInput = {
   model?: Prisma.StringNullableFilter<"Asset"> | string | null
   serialNumber?: Prisma.StringNullableFilter<"Asset"> | string | null
   installationDate?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  createdById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  updatedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retiredAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestedById?: Prisma.IntNullableFilter<"Asset"> | number | null
+  retireRequestedAt?: Prisma.DateTimeNullableFilter<"Asset"> | Date | string | null
+  retireRequestReason?: Prisma.StringNullableFilter<"Asset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Asset"> | Date | string
 }
@@ -1057,6 +1357,9 @@ export type AssetCreateWithoutFloorInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -1064,6 +1367,9 @@ export type AssetCreateWithoutFloorInput = {
   division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutFloorInput = {
@@ -1082,6 +1388,12 @@ export type AssetUncheckedCreateWithoutFloorInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1122,6 +1434,9 @@ export type AssetCreateWithoutRoomInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -1129,6 +1444,9 @@ export type AssetCreateWithoutRoomInput = {
   division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutRoomInput = {
@@ -1147,6 +1465,12 @@ export type AssetUncheckedCreateWithoutRoomInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1187,6 +1511,9 @@ export type AssetCreateWithoutCategoryInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -1194,6 +1521,9 @@ export type AssetCreateWithoutCategoryInput = {
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutCategoryInput = {
@@ -1212,6 +1542,12 @@ export type AssetUncheckedCreateWithoutCategoryInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1252,6 +1588,9 @@ export type AssetCreateWithoutEquipmentTypeInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
@@ -1259,6 +1598,9 @@ export type AssetCreateWithoutEquipmentTypeInput = {
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutEquipmentTypeInput = {
@@ -1277,6 +1619,12 @@ export type AssetUncheckedCreateWithoutEquipmentTypeInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1317,6 +1665,9 @@ export type AssetCreateWithoutDivisionInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
@@ -1324,6 +1675,9 @@ export type AssetCreateWithoutDivisionInput = {
   building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
   floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
 }
 
 export type AssetUncheckedCreateWithoutDivisionInput = {
@@ -1342,6 +1696,12 @@ export type AssetUncheckedCreateWithoutDivisionInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1372,6 +1732,237 @@ export type AssetUpdateManyWithWhereWithoutDivisionInput = {
   data: Prisma.XOR<Prisma.AssetUpdateManyMutationInput, Prisma.AssetUncheckedUpdateManyWithoutDivisionInput>
 }
 
+export type AssetCreateWithoutCreatedByInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+}
+
+export type AssetUncheckedCreateWithoutCreatedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput>
+}
+
+export type AssetCreateManyCreatedByInputEnvelope = {
+  data: Prisma.AssetCreateManyCreatedByInput | Prisma.AssetCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssetCreateWithoutUpdatedByInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+}
+
+export type AssetUncheckedCreateWithoutUpdatedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetCreateOrConnectWithoutUpdatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput>
+}
+
+export type AssetCreateManyUpdatedByInputEnvelope = {
+  data: Prisma.AssetCreateManyUpdatedByInput | Prisma.AssetCreateManyUpdatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssetCreateWithoutRetireRequestedByInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+}
+
+export type AssetUncheckedCreateWithoutRetireRequestedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetCreateOrConnectWithoutRetireRequestedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput>
+}
+
+export type AssetCreateManyRetireRequestedByInputEnvelope = {
+  data: Prisma.AssetCreateManyRetireRequestedByInput | Prisma.AssetCreateManyRetireRequestedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssetUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutCreatedByInput, Prisma.AssetUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput>
+}
+
+export type AssetUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutCreatedByInput, Prisma.AssetUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type AssetUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.AssetScalarWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateManyMutationInput, Prisma.AssetUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type AssetUpsertWithWhereUniqueWithoutUpdatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutUpdatedByInput, Prisma.AssetUncheckedUpdateWithoutUpdatedByInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutUpdatedByInput, Prisma.AssetUncheckedCreateWithoutUpdatedByInput>
+}
+
+export type AssetUpdateWithWhereUniqueWithoutUpdatedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutUpdatedByInput, Prisma.AssetUncheckedUpdateWithoutUpdatedByInput>
+}
+
+export type AssetUpdateManyWithWhereWithoutUpdatedByInput = {
+  where: Prisma.AssetScalarWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateManyMutationInput, Prisma.AssetUncheckedUpdateManyWithoutUpdatedByInput>
+}
+
+export type AssetUpsertWithWhereUniqueWithoutRetireRequestedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutRetireRequestedByInput, Prisma.AssetUncheckedUpdateWithoutRetireRequestedByInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutRetireRequestedByInput, Prisma.AssetUncheckedCreateWithoutRetireRequestedByInput>
+}
+
+export type AssetUpdateWithWhereUniqueWithoutRetireRequestedByInput = {
+  where: Prisma.AssetWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutRetireRequestedByInput, Prisma.AssetUncheckedUpdateWithoutRetireRequestedByInput>
+}
+
+export type AssetUpdateManyWithWhereWithoutRetireRequestedByInput = {
+  where: Prisma.AssetScalarWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateManyMutationInput, Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByInput>
+}
+
 export type AssetCreateManyBuildingInput = {
   id?: number
   assetCode: string
@@ -1388,6 +1979,12 @@ export type AssetCreateManyBuildingInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1402,6 +1999,9 @@ export type AssetUpdateWithoutBuildingInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -1409,6 +2009,9 @@ export type AssetUpdateWithoutBuildingInput = {
   division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutBuildingInput = {
@@ -1427,6 +2030,12 @@ export type AssetUncheckedUpdateWithoutBuildingInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1447,6 +2056,12 @@ export type AssetUncheckedUpdateManyWithoutBuildingInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1467,6 +2082,12 @@ export type AssetCreateManyFloorInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1481,6 +2102,9 @@ export type AssetUpdateWithoutFloorInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -1488,6 +2112,9 @@ export type AssetUpdateWithoutFloorInput = {
   division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutFloorInput = {
@@ -1506,6 +2133,12 @@ export type AssetUncheckedUpdateWithoutFloorInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1526,6 +2159,12 @@ export type AssetUncheckedUpdateManyWithoutFloorInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1546,6 +2185,12 @@ export type AssetCreateManyRoomInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1560,6 +2205,9 @@ export type AssetUpdateWithoutRoomInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -1567,6 +2215,9 @@ export type AssetUpdateWithoutRoomInput = {
   division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutRoomInput = {
@@ -1585,6 +2236,12 @@ export type AssetUncheckedUpdateWithoutRoomInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1605,6 +2262,12 @@ export type AssetUncheckedUpdateManyWithoutRoomInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1625,6 +2288,12 @@ export type AssetCreateManyCategoryInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1639,6 +2308,9 @@ export type AssetUpdateWithoutCategoryInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -1646,6 +2318,9 @@ export type AssetUpdateWithoutCategoryInput = {
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutCategoryInput = {
@@ -1664,6 +2339,12 @@ export type AssetUncheckedUpdateWithoutCategoryInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1684,6 +2365,12 @@ export type AssetUncheckedUpdateManyWithoutCategoryInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1704,6 +2391,12 @@ export type AssetCreateManyEquipmentTypeInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1718,6 +2411,9 @@ export type AssetUpdateWithoutEquipmentTypeInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
@@ -1725,6 +2421,9 @@ export type AssetUpdateWithoutEquipmentTypeInput = {
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutEquipmentTypeInput = {
@@ -1743,6 +2442,12 @@ export type AssetUncheckedUpdateWithoutEquipmentTypeInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1763,6 +2468,12 @@ export type AssetUncheckedUpdateManyWithoutEquipmentTypeInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1783,6 +2494,12 @@ export type AssetCreateManyDivisionInput = {
   model?: string | null
   serialNumber?: string | null
   installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1797,6 +2514,9 @@ export type AssetUpdateWithoutDivisionInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
@@ -1804,6 +2524,9 @@ export type AssetUpdateWithoutDivisionInput = {
   building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
   floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutDivisionInput = {
@@ -1822,6 +2545,12 @@ export type AssetUncheckedUpdateWithoutDivisionInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1842,6 +2571,321 @@ export type AssetUncheckedUpdateManyWithoutDivisionInput = {
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetCreateManyCreatedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetCreateManyUpdatedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetCreateManyRetireRequestedByInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssetUpdateWithoutCreatedByInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetUpdateWithoutUpdatedByInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutUpdatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetUncheckedUpdateManyWithoutUpdatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetUpdateWithoutRetireRequestedByInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutRetireRequestedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssetUncheckedUpdateManyWithoutRetireRequestedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1865,6 +2909,12 @@ export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   model?: boolean
   serialNumber?: boolean
   installationDate?: boolean
+  createdById?: boolean
+  updatedById?: boolean
+  retiredAt?: boolean
+  retireRequestedById?: boolean
+  retireRequestedAt?: boolean
+  retireRequestReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -1873,6 +2923,9 @@ export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }, ExtArgs["result"]["asset"]>
 
 export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1892,6 +2945,12 @@ export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   model?: boolean
   serialNumber?: boolean
   installationDate?: boolean
+  createdById?: boolean
+  updatedById?: boolean
+  retiredAt?: boolean
+  retireRequestedById?: boolean
+  retireRequestedAt?: boolean
+  retireRequestReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -1900,6 +2959,9 @@ export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }, ExtArgs["result"]["asset"]>
 
 export type AssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1919,6 +2981,12 @@ export type AssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   model?: boolean
   serialNumber?: boolean
   installationDate?: boolean
+  createdById?: boolean
+  updatedById?: boolean
+  retiredAt?: boolean
+  retireRequestedById?: boolean
+  retireRequestedAt?: boolean
+  retireRequestReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -1927,6 +2995,9 @@ export type AssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }, ExtArgs["result"]["asset"]>
 
 export type AssetSelectScalar = {
@@ -1946,11 +3017,17 @@ export type AssetSelectScalar = {
   model?: boolean
   serialNumber?: boolean
   installationDate?: boolean
+  createdById?: boolean
+  updatedById?: boolean
+  retiredAt?: boolean
+  retireRequestedById?: boolean
+  retireRequestedAt?: boolean
+  retireRequestReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assetCode" | "assetName" | "noAsset" | "equipmentTypeId" | "categoryId" | "divisionId" | "buildingId" | "floorId" | "roomId" | "status" | "description" | "manufacturer" | "model" | "serialNumber" | "installationDate" | "createdAt" | "updatedAt", ExtArgs["result"]["asset"]>
+export type AssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assetCode" | "assetName" | "noAsset" | "equipmentTypeId" | "categoryId" | "divisionId" | "buildingId" | "floorId" | "roomId" | "status" | "description" | "manufacturer" | "model" | "serialNumber" | "installationDate" | "createdById" | "updatedById" | "retiredAt" | "retireRequestedById" | "retireRequestedAt" | "retireRequestReason" | "createdAt" | "updatedAt", ExtArgs["result"]["asset"]>
 export type AssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
   category?: boolean | Prisma.AssetCategoryDefaultArgs<ExtArgs>
@@ -1958,6 +3035,9 @@ export type AssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }
 export type AssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -1966,6 +3046,9 @@ export type AssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }
 export type AssetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -1974,6 +3057,9 @@ export type AssetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
   room?: boolean | Prisma.Asset$roomArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
+  retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
 }
 
 export type $AssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1985,6 +3071,9 @@ export type $AssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     building: Prisma.$BuildingPayload<ExtArgs>
     floor: Prisma.$FloorPayload<ExtArgs>
     room: Prisma.$RoomPayload<ExtArgs> | null
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
+    updatedBy: Prisma.$UserPayload<ExtArgs> | null
+    retireRequestedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2003,6 +3092,12 @@ export type $AssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     model: string | null
     serialNumber: string | null
     installationDate: Date | null
+    createdById: number | null
+    updatedById: number | null
+    retiredAt: Date | null
+    retireRequestedById: number | null
+    retireRequestedAt: Date | null
+    retireRequestReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["asset"]>
@@ -2405,6 +3500,9 @@ export interface Prisma__AssetClient<T, Null = never, ExtArgs extends runtime.Ty
   building<T extends Prisma.BuildingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BuildingDefaultArgs<ExtArgs>>): Prisma.Prisma__BuildingClient<runtime.Types.Result.GetResult<Prisma.$BuildingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   floor<T extends Prisma.FloorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FloorDefaultArgs<ExtArgs>>): Prisma.Prisma__FloorClient<runtime.Types.Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   room<T extends Prisma.Asset$roomArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$roomArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Asset$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updatedBy<T extends Prisma.Asset$updatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$updatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  retireRequestedBy<T extends Prisma.Asset$retireRequestedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$retireRequestedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2450,6 +3548,12 @@ export interface AssetFieldRefs {
   readonly model: Prisma.FieldRef<"Asset", 'String'>
   readonly serialNumber: Prisma.FieldRef<"Asset", 'String'>
   readonly installationDate: Prisma.FieldRef<"Asset", 'DateTime'>
+  readonly createdById: Prisma.FieldRef<"Asset", 'Int'>
+  readonly updatedById: Prisma.FieldRef<"Asset", 'Int'>
+  readonly retiredAt: Prisma.FieldRef<"Asset", 'DateTime'>
+  readonly retireRequestedById: Prisma.FieldRef<"Asset", 'Int'>
+  readonly retireRequestedAt: Prisma.FieldRef<"Asset", 'DateTime'>
+  readonly retireRequestReason: Prisma.FieldRef<"Asset", 'String'>
   readonly createdAt: Prisma.FieldRef<"Asset", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Asset", 'DateTime'>
 }
@@ -2869,6 +3973,63 @@ export type Asset$roomArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   include?: Prisma.RoomInclude<ExtArgs> | null
   where?: Prisma.RoomWhereInput
+}
+
+/**
+ * Asset.createdBy
+ */
+export type Asset$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Asset.updatedBy
+ */
+export type Asset$updatedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Asset.retireRequestedBy
+ */
+export type Asset$retireRequestedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

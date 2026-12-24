@@ -9,17 +9,19 @@
     "lint": "eslint",
     "postinstall": "prisma skills sync || exit 0",
     "seed": "tsx prisma/seed.ts",
-    "test:security": "node --import tsx --test tests/security/authn.test.ts tests/security/authz.test.ts tests/security/assets.test.ts tests/security/users-unit.test.ts",
-    "test:integration": "node --import tsx --test tests/security/auth-integration.test.ts"
+    "test:security": "node --import tsx --test tests/security/authn.test.ts tests/security/authz.test.ts tests/security/assets.test.ts tests/security/users-unit.test.ts tests/security/master-data-unit.test.ts",
+    "test:integration": "node --import tsx --test tests/security/auth-integration.test.ts tests/security/master-data.test.ts tests/security/assets-integration.test.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
+    "@types/qrcode": "^1.5.6",
     "dotenv": "^18.0.1",
     "next": "16.3.5",
     "pg": "^8.23.0",
     "prisma": "^7.10.0",
+    "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "^4.6.7"

@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { safeNext } from "@/lib/auth/safe-next";
 import "./login.css";
 
 type LoginState =
@@ -114,7 +115,9 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (loginState.status === "success" || mfaState.status === "done") {
-      router.replace("/");
+      router.replace(
+        safeNext(new URLSearchParams(window.location.search).get("next")),
+      );
       router.refresh();
     }
   }, [loginState.status, mfaState.status, router]);

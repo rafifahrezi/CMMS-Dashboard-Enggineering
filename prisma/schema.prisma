@@ -36,6 +36,7 @@ model Floor {
   floorName     String   @map("floor_name")
   legacyFloorId String?  @map("legacy_floor_id")
   floorOrder    Int      @default(0) @map("floor_order")
+  status        Boolean  @default(true)
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
@@ -44,6 +45,7 @@ model Floor {
   assets   Asset[]
 
   @@unique([buildingId, floorCode])
+  @@unique([id, buildingId])
   @@index([buildingId])
   @@map("floors")
 }
@@ -63,6 +65,7 @@ model Room {
   assets Asset[]
 
   @@unique([floorId, roomName])
+  @@unique([id, floorId])
   @@index([floorId])
   @@map("rooms")
 }
@@ -127,6 +130,12 @@ model Asset {
   model            String?
   serialNumber     String?     @map("serial_number")
   installationDate DateTime?   @map("installation_date")
+  createdById         Int?      @map("created_by_id")
+  updatedById         Int?      @map("updated_by_id")
+  retiredAt           DateTime? @map("retired_at")
+  retireRequestedById Int?      @map("retire_requested_by_id")
+  retireRequestedAt   DateTime? @map("retire_requested_at")
+  retireRequestReason String?   @map("retire_request_reason")
   createdAt        DateTime    @default(now()) @map("created_at")
   updatedAt        DateTime    @updatedAt @map("updated_at")
 
@@ -136,8 +145,12 @@ model Asset {
   building      Building      @relation(fields: [buildingId], references: [id], onDelete: Restrict)
   floor         Floor         @relation(fields: [floorId], references: [id], onDelete: Restrict)
   room          Room?         @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  createdBy         User? @relation("AssetCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy         User? @relation("AssetUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  retireRequestedBy User? @relation("AssetRetireReqBy", fields: [retireRequestedById], references: [id], onDelete: Restrict)
 
   @@index([buildingId])
+  @@index([buildingId, status])
   @@index([floorId])
   @@index([roomId])
   @@index([equipmentTypeId])
@@ -233,6 +246,9 @@ model User {
   auditLogs           AuditLog[]           @relation("AuditActor")
   securityEvents      SecurityEvent[]
   sessionEvents       SessionEvent[]
+  assetsCreated       Asset[]              @relation("AssetCreatedBy")
+  assetsUpdated       Asset[]              @relation("AssetUpdatedBy")
+  assetsRetireRequested Asset[]            @relation("AssetRetireReqBy")
 
   @@index([roleId])
   @@index([isActive])

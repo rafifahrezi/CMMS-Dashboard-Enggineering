@@ -45,6 +45,7 @@ export type FloorMinAggregateOutputType = {
   floorName: string | null
   legacyFloorId: string | null
   floorOrder: number | null
+  status: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +57,7 @@ export type FloorMaxAggregateOutputType = {
   floorName: string | null
   legacyFloorId: string | null
   floorOrder: number | null
+  status: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -67,6 +69,7 @@ export type FloorCountAggregateOutputType = {
   floorName: number
   legacyFloorId: number
   floorOrder: number
+  status: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -92,6 +95,7 @@ export type FloorMinAggregateInputType = {
   floorName?: true
   legacyFloorId?: true
   floorOrder?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -103,6 +107,7 @@ export type FloorMaxAggregateInputType = {
   floorName?: true
   legacyFloorId?: true
   floorOrder?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -114,6 +119,7 @@ export type FloorCountAggregateInputType = {
   floorName?: true
   legacyFloorId?: true
   floorOrder?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -212,6 +218,7 @@ export type FloorGroupByOutputType = {
   floorName: string
   legacyFloorId: string | null
   floorOrder: number
+  status: boolean
   createdAt: Date
   updatedAt: Date
   _count: FloorCountAggregateOutputType | null
@@ -246,6 +253,7 @@ export type FloorWhereInput = {
   floorName?: Prisma.StringFilter<"Floor"> | string
   legacyFloorId?: Prisma.StringNullableFilter<"Floor"> | string | null
   floorOrder?: Prisma.IntFilter<"Floor"> | number
+  status?: Prisma.BoolFilter<"Floor"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
@@ -260,6 +268,7 @@ export type FloorOrderByWithRelationInput = {
   floorName?: Prisma.SortOrder
   legacyFloorId?: Prisma.SortOrderInput | Prisma.SortOrder
   floorOrder?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   building?: Prisma.BuildingOrderByWithRelationInput
@@ -270,6 +279,7 @@ export type FloorOrderByWithRelationInput = {
 export type FloorWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   buildingId_floorCode?: Prisma.FloorBuildingIdFloorCodeCompoundUniqueInput
+  id_buildingId?: Prisma.FloorIdBuildingIdCompoundUniqueInput
   AND?: Prisma.FloorWhereInput | Prisma.FloorWhereInput[]
   OR?: Prisma.FloorWhereInput[]
   NOT?: Prisma.FloorWhereInput | Prisma.FloorWhereInput[]
@@ -278,12 +288,13 @@ export type FloorWhereUniqueInput = Prisma.AtLeast<{
   floorName?: Prisma.StringFilter<"Floor"> | string
   legacyFloorId?: Prisma.StringNullableFilter<"Floor"> | string | null
   floorOrder?: Prisma.IntFilter<"Floor"> | number
+  status?: Prisma.BoolFilter<"Floor"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   rooms?: Prisma.RoomListRelationFilter
   assets?: Prisma.AssetListRelationFilter
-}, "id" | "buildingId_floorCode">
+}, "id" | "buildingId_floorCode" | "id_buildingId">
 
 export type FloorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -292,6 +303,7 @@ export type FloorOrderByWithAggregationInput = {
   floorName?: Prisma.SortOrder
   legacyFloorId?: Prisma.SortOrderInput | Prisma.SortOrder
   floorOrder?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FloorCountOrderByAggregateInput
@@ -311,6 +323,7 @@ export type FloorScalarWhereWithAggregatesInput = {
   floorName?: Prisma.StringWithAggregatesFilter<"Floor"> | string
   legacyFloorId?: Prisma.StringNullableWithAggregatesFilter<"Floor"> | string | null
   floorOrder?: Prisma.IntWithAggregatesFilter<"Floor"> | number
+  status?: Prisma.BoolWithAggregatesFilter<"Floor"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Floor"> | Date | string
 }
@@ -320,6 +333,7 @@ export type FloorCreateInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
@@ -334,6 +348,7 @@ export type FloorUncheckedCreateInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
@@ -345,6 +360,7 @@ export type FloorUpdateInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
@@ -359,6 +375,7 @@ export type FloorUncheckedUpdateInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
@@ -372,6 +389,7 @@ export type FloorCreateManyInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -381,6 +399,7 @@ export type FloorUpdateManyMutationInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +411,7 @@ export type FloorUncheckedUpdateManyInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -411,6 +431,11 @@ export type FloorBuildingIdFloorCodeCompoundUniqueInput = {
   floorCode: string
 }
 
+export type FloorIdBuildingIdCompoundUniqueInput = {
+  id: number
+  buildingId: number
+}
+
 export type FloorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   buildingId?: Prisma.SortOrder
@@ -418,6 +443,7 @@ export type FloorCountOrderByAggregateInput = {
   floorName?: Prisma.SortOrder
   legacyFloorId?: Prisma.SortOrder
   floorOrder?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -435,6 +461,7 @@ export type FloorMaxOrderByAggregateInput = {
   floorName?: Prisma.SortOrder
   legacyFloorId?: Prisma.SortOrder
   floorOrder?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -446,6 +473,7 @@ export type FloorMinOrderByAggregateInput = {
   floorName?: Prisma.SortOrder
   legacyFloorId?: Prisma.SortOrder
   floorOrder?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -536,6 +564,7 @@ export type FloorCreateWithoutBuildingInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   rooms?: Prisma.RoomCreateNestedManyWithoutFloorInput
@@ -548,6 +577,7 @@ export type FloorUncheckedCreateWithoutBuildingInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
@@ -590,6 +620,7 @@ export type FloorScalarWhereInput = {
   floorName?: Prisma.StringFilter<"Floor"> | string
   legacyFloorId?: Prisma.StringNullableFilter<"Floor"> | string | null
   floorOrder?: Prisma.IntFilter<"Floor"> | number
+  status?: Prisma.BoolFilter<"Floor"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
 }
@@ -599,6 +630,7 @@ export type FloorCreateWithoutRoomsInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
@@ -612,6 +644,7 @@ export type FloorUncheckedCreateWithoutRoomsInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutFloorInput
@@ -638,6 +671,7 @@ export type FloorUpdateWithoutRoomsInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
@@ -651,6 +685,7 @@ export type FloorUncheckedUpdateWithoutRoomsInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutFloorNestedInput
@@ -661,6 +696,7 @@ export type FloorCreateWithoutAssetsInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
@@ -674,6 +710,7 @@ export type FloorUncheckedCreateWithoutAssetsInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
@@ -700,6 +737,7 @@ export type FloorUpdateWithoutAssetsInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
@@ -713,6 +751,7 @@ export type FloorUncheckedUpdateWithoutAssetsInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
@@ -724,6 +763,7 @@ export type FloorCreateManyBuildingInput = {
   floorName: string
   legacyFloorId?: string | null
   floorOrder?: number
+  status?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -733,6 +773,7 @@ export type FloorUpdateWithoutBuildingInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUpdateManyWithoutFloorNestedInput
@@ -745,6 +786,7 @@ export type FloorUncheckedUpdateWithoutBuildingInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
@@ -757,6 +799,7 @@ export type FloorUncheckedUpdateManyWithoutBuildingInput = {
   floorName?: Prisma.StringFieldUpdateOperationsInput | string
   legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -808,6 +851,7 @@ export type FloorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   floorName?: boolean
   legacyFloorId?: boolean
   floorOrder?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
@@ -823,6 +867,7 @@ export type FloorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   floorName?: boolean
   legacyFloorId?: boolean
   floorOrder?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
@@ -835,6 +880,7 @@ export type FloorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   floorName?: boolean
   legacyFloorId?: boolean
   floorOrder?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
@@ -847,11 +893,12 @@ export type FloorSelectScalar = {
   floorName?: boolean
   legacyFloorId?: boolean
   floorOrder?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FloorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buildingId" | "floorCode" | "floorName" | "legacyFloorId" | "floorOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["floor"]>
+export type FloorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buildingId" | "floorCode" | "floorName" | "legacyFloorId" | "floorOrder" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["floor"]>
 export type FloorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   rooms?: boolean | Prisma.Floor$roomsArgs<ExtArgs>
@@ -879,6 +926,7 @@ export type $FloorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     floorName: string
     legacyFloorId: string | null
     floorOrder: number
+    status: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["floor"]>
@@ -1313,6 +1361,7 @@ export interface FloorFieldRefs {
   readonly floorName: Prisma.FieldRef<"Floor", 'String'>
   readonly legacyFloorId: Prisma.FieldRef<"Floor", 'String'>
   readonly floorOrder: Prisma.FieldRef<"Floor", 'Int'>
+  readonly status: Prisma.FieldRef<"Floor", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Floor", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Floor", 'DateTime'>
 }

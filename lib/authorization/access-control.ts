@@ -1,4 +1,5 @@
 import type { AuthContext } from "@/lib/types/auth";
+import { ROLE_PERMISSIONS, type PermissionCode } from "@/lib/authorization/permissions";
 
 export class AuthorizationError extends Error {
   status: number;
@@ -13,13 +14,39 @@ export class AuthorizationError extends Error {
 }
 
 /** Default deny: missing context or missing permission => false. */
+const ASSET_GRANULAR_PERMISSION_CODES = [
+  "asset.list",
+  "asset.read",
+  "asset.write",
+  "asset.relocate_building",
+  "asset.oos",
+  "asset.retire_request",
+  "asset.retire",
+  "asset.label",
+  "asset.history",
+] as const;
+
+/** Default deny: missing context or missing permission => false. */
 export function hasPermission(
   ctx: AuthContext | null | undefined,
   permission: string,
 ): boolean {
   if (!ctx) return false;
   if (!ctx.mfaVerified) return false;
-  return ctx.permissions.includes(permission);
+  if (ctx.permissions.includes(permission)) return true;
+  if (!(ASSET_GRANULAR_PERMISSION_CODES as readonly string[]).includes(permission)) {
+    return false;
+  }
+  // DB yang di-seed sebelum modul aset hanya punya kode asset lama.
+  if (!ctx.permissions.includes("asset.view")) return false;
+  if (
+    ASSET_GRANULAR_PERMISSION_CODES.some((code) =>
+      ctx.permissions.includes(code),
+    )
+  ) {
+    return false;
+  }
+  return ROLE_PERMISSIONS[ctx.role].includes(permission as PermissionCode);
 }
 
 export function requirePermission(

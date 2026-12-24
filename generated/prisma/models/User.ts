@@ -308,6 +308,9 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   securityEvents?: Prisma.SecurityEventListRelationFilter
   sessionEvents?: Prisma.SessionEventListRelationFilter
+  assetsCreated?: Prisma.AssetListRelationFilter
+  assetsUpdated?: Prisma.AssetListRelationFilter
+  assetsRetireRequested?: Prisma.AssetListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -337,6 +340,9 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   securityEvents?: Prisma.SecurityEventOrderByRelationAggregateInput
   sessionEvents?: Prisma.SessionEventOrderByRelationAggregateInput
+  assetsCreated?: Prisma.AssetOrderByRelationAggregateInput
+  assetsUpdated?: Prisma.AssetOrderByRelationAggregateInput
+  assetsRetireRequested?: Prisma.AssetOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -369,6 +375,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   securityEvents?: Prisma.SecurityEventListRelationFilter
   sessionEvents?: Prisma.SessionEventListRelationFilter
+  assetsCreated?: Prisma.AssetListRelationFilter
+  assetsUpdated?: Prisma.AssetListRelationFilter
+  assetsRetireRequested?: Prisma.AssetListRelationFilter
 }, "id" | "employeeCode" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -438,6 +447,9 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -466,6 +478,9 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUpdateInput = {
@@ -493,6 +508,9 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -521,6 +539,9 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -570,6 +591,11 @@ export type UserUncheckedUpdateManyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserListRelationFilter = {
@@ -650,9 +676,52 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
+export type UserCreateNestedOneWithoutAssetsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsCreatedInput, Prisma.UserUncheckedCreateWithoutAssetsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssetsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsUpdatedInput, Prisma.UserUncheckedCreateWithoutAssetsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssetsRetireRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedCreateWithoutAssetsRetireRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsRetireRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAssetsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsCreatedInput, Prisma.UserUncheckedCreateWithoutAssetsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutAssetsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssetsCreatedInput, Prisma.UserUpdateWithoutAssetsCreatedInput>, Prisma.UserUncheckedUpdateWithoutAssetsCreatedInput>
+}
+
+export type UserUpdateOneWithoutAssetsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsUpdatedInput, Prisma.UserUncheckedCreateWithoutAssetsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutAssetsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssetsUpdatedInput, Prisma.UserUpdateWithoutAssetsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutAssetsUpdatedInput>
+}
+
+export type UserUpdateOneWithoutAssetsRetireRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedCreateWithoutAssetsRetireRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsRetireRequestedInput
+  upsert?: Prisma.UserUpsertWithoutAssetsRetireRequestedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssetsRetireRequestedInput, Prisma.UserUpdateWithoutAssetsRetireRequestedInput>, Prisma.UserUncheckedUpdateWithoutAssetsRetireRequestedInput>
 }
 
 export type UserCreateNestedManyWithoutRoleInput = {
@@ -857,6 +926,408 @@ export type UserUpdateOneRequiredWithoutSessionEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionEventsInput, Prisma.UserUpdateWithoutSessionEventsInput>, Prisma.UserUncheckedUpdateWithoutSessionEventsInput>
 }
 
+export type UserCreateWithoutAssetsCreatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutAssetsCreatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutAssetsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsCreatedInput, Prisma.UserUncheckedCreateWithoutAssetsCreatedInput>
+}
+
+export type UserCreateWithoutAssetsUpdatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutAssetsUpdatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutAssetsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsUpdatedInput, Prisma.UserUncheckedCreateWithoutAssetsUpdatedInput>
+}
+
+export type UserCreateWithoutAssetsRetireRequestedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutAssetsRetireRequestedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutAssetsRetireRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedCreateWithoutAssetsRetireRequestedInput>
+}
+
+export type UserUpsertWithoutAssetsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssetsCreatedInput, Prisma.UserUncheckedUpdateWithoutAssetsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsCreatedInput, Prisma.UserUncheckedCreateWithoutAssetsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssetsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssetsCreatedInput, Prisma.UserUncheckedUpdateWithoutAssetsCreatedInput>
+}
+
+export type UserUpdateWithoutAssetsCreatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssetsCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+}
+
+export type UserUpsertWithoutAssetsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssetsUpdatedInput, Prisma.UserUncheckedUpdateWithoutAssetsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsUpdatedInput, Prisma.UserUncheckedCreateWithoutAssetsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssetsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssetsUpdatedInput, Prisma.UserUncheckedUpdateWithoutAssetsUpdatedInput>
+}
+
+export type UserUpdateWithoutAssetsUpdatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssetsUpdatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+}
+
+export type UserUpsertWithoutAssetsRetireRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedUpdateWithoutAssetsRetireRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedCreateWithoutAssetsRetireRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssetsRetireRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssetsRetireRequestedInput, Prisma.UserUncheckedUpdateWithoutAssetsRetireRequestedInput>
+}
+
+export type UserUpdateWithoutAssetsRetireRequestedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssetsRetireRequestedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
 export type UserCreateWithoutRoleInput = {
   employeeCode: string
   name: string
@@ -881,6 +1352,9 @@ export type UserCreateWithoutRoleInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -908,6 +1382,9 @@ export type UserUncheckedCreateWithoutRoleInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -980,6 +1457,9 @@ export type UserCreateWithoutCredentialInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutCredentialInput = {
@@ -1007,6 +1487,9 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutCredentialInput = {
@@ -1049,6 +1532,9 @@ export type UserUpdateWithoutCredentialInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialInput = {
@@ -1076,6 +1562,9 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1102,6 +1591,9 @@ export type UserCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1129,6 +1621,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1171,6 +1666,9 @@ export type UserUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1198,6 +1696,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1224,6 +1725,9 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1251,6 +1755,9 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1293,6 +1800,9 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1320,6 +1830,9 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutLoginAttemptsInput = {
@@ -1346,6 +1859,9 @@ export type UserCreateWithoutLoginAttemptsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutLoginAttemptsInput = {
@@ -1373,6 +1889,9 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutLoginAttemptsInput = {
@@ -1415,6 +1934,9 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
@@ -1442,6 +1964,9 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutMfaInput = {
@@ -1468,6 +1993,9 @@ export type UserCreateWithoutMfaInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutMfaInput = {
@@ -1495,6 +2023,9 @@ export type UserUncheckedCreateWithoutMfaInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutMfaInput = {
@@ -1537,6 +2068,9 @@ export type UserUpdateWithoutMfaInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMfaInput = {
@@ -1564,6 +2098,9 @@ export type UserUncheckedUpdateWithoutMfaInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutRecoveryCodesInput = {
@@ -1590,6 +2127,9 @@ export type UserCreateWithoutRecoveryCodesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutRecoveryCodesInput = {
@@ -1617,6 +2157,9 @@ export type UserUncheckedCreateWithoutRecoveryCodesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutRecoveryCodesInput = {
@@ -1659,6 +2202,9 @@ export type UserUpdateWithoutRecoveryCodesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
@@ -1686,6 +2232,9 @@ export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutBuildingsInput = {
@@ -1712,6 +2261,9 @@ export type UserCreateWithoutBuildingsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutBuildingsInput = {
@@ -1739,6 +2291,9 @@ export type UserUncheckedCreateWithoutBuildingsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutBuildingsInput = {
@@ -1781,6 +2336,9 @@ export type UserUpdateWithoutBuildingsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBuildingsInput = {
@@ -1808,6 +2366,9 @@ export type UserUncheckedUpdateWithoutBuildingsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutFamiliesInput = {
@@ -1834,6 +2395,9 @@ export type UserCreateWithoutFamiliesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutFamiliesInput = {
@@ -1861,6 +2425,9 @@ export type UserUncheckedCreateWithoutFamiliesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutFamiliesInput = {
@@ -1903,6 +2470,9 @@ export type UserUpdateWithoutFamiliesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFamiliesInput = {
@@ -1930,6 +2500,9 @@ export type UserUncheckedUpdateWithoutFamiliesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1956,6 +2529,9 @@ export type UserCreateWithoutAuditLogsInput = {
   families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1983,6 +2559,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2025,6 +2604,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2052,6 +2634,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutSecurityEventsInput = {
@@ -2078,6 +2663,9 @@ export type UserCreateWithoutSecurityEventsInput = {
   families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutSecurityEventsInput = {
@@ -2105,6 +2693,9 @@ export type UserUncheckedCreateWithoutSecurityEventsInput = {
   families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutSecurityEventsInput = {
@@ -2147,6 +2738,9 @@ export type UserUpdateWithoutSecurityEventsInput = {
   families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSecurityEventsInput = {
@@ -2174,6 +2768,9 @@ export type UserUncheckedUpdateWithoutSecurityEventsInput = {
   families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateWithoutSessionEventsInput = {
@@ -2200,6 +2797,9 @@ export type UserCreateWithoutSessionEventsInput = {
   families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionEventsInput = {
@@ -2227,6 +2827,9 @@ export type UserUncheckedCreateWithoutSessionEventsInput = {
   families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionEventsInput = {
@@ -2269,6 +2872,9 @@ export type UserUpdateWithoutSessionEventsInput = {
   families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionEventsInput = {
@@ -2296,6 +2902,9 @@ export type UserUncheckedUpdateWithoutSessionEventsInput = {
   families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -2338,6 +2947,9 @@ export type UserUpdateWithoutRoleInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -2365,6 +2977,9 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -2398,6 +3013,9 @@ export type UserCountOutputType = {
   auditLogs: number
   securityEvents: number
   sessionEvents: number
+  assetsCreated: number
+  assetsUpdated: number
+  assetsRetireRequested: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2410,6 +3028,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   securityEvents?: boolean | UserCountOutputTypeCountSecurityEventsArgs
   sessionEvents?: boolean | UserCountOutputTypeCountSessionEventsArgs
+  assetsCreated?: boolean | UserCountOutputTypeCountAssetsCreatedArgs
+  assetsUpdated?: boolean | UserCountOutputTypeCountAssetsUpdatedArgs
+  assetsRetireRequested?: boolean | UserCountOutputTypeCountAssetsRetireRequestedArgs
 }
 
 /**
@@ -2485,6 +3106,27 @@ export type UserCountOutputTypeCountSessionEventsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.SessionEventWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssetsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssetsRetireRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssetWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2513,6 +3155,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   securityEvents?: boolean | Prisma.User$securityEventsArgs<ExtArgs>
   sessionEvents?: boolean | Prisma.User$sessionEventsArgs<ExtArgs>
+  assetsCreated?: boolean | Prisma.User$assetsCreatedArgs<ExtArgs>
+  assetsUpdated?: boolean | Prisma.User$assetsUpdatedArgs<ExtArgs>
+  assetsRetireRequested?: boolean | Prisma.User$assetsRetireRequestedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2583,6 +3228,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   securityEvents?: boolean | Prisma.User$securityEventsArgs<ExtArgs>
   sessionEvents?: boolean | Prisma.User$sessionEventsArgs<ExtArgs>
+  assetsCreated?: boolean | Prisma.User$assetsCreatedArgs<ExtArgs>
+  assetsUpdated?: boolean | Prisma.User$assetsUpdatedArgs<ExtArgs>
+  assetsRetireRequested?: boolean | Prisma.User$assetsRetireRequestedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2607,6 +3255,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     securityEvents: Prisma.$SecurityEventPayload<ExtArgs>[]
     sessionEvents: Prisma.$SessionEventPayload<ExtArgs>[]
+    assetsCreated: Prisma.$AssetPayload<ExtArgs>[]
+    assetsUpdated: Prisma.$AssetPayload<ExtArgs>[]
+    assetsRetireRequested: Prisma.$AssetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3029,6 +3680,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   securityEvents<T extends Prisma.User$securityEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$securityEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessionEvents<T extends Prisma.User$sessionEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assetsCreated<T extends Prisma.User$assetsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assetsUpdated<T extends Prisma.User$assetsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assetsRetireRequested<T extends Prisma.User$assetsRetireRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsRetireRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3724,6 +4378,78 @@ export type User$sessionEventsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.SessionEventScalarFieldEnum | Prisma.SessionEventScalarFieldEnum[]
+}
+
+/**
+ * User.assetsCreated
+ */
+export type User$assetsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Asset
+   */
+  select?: Prisma.AssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Asset
+   */
+  omit?: Prisma.AssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssetInclude<ExtArgs> | null
+  where?: Prisma.AssetWhereInput
+  orderBy?: Prisma.AssetOrderByWithRelationInput | Prisma.AssetOrderByWithRelationInput[]
+  cursor?: Prisma.AssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * User.assetsUpdated
+ */
+export type User$assetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Asset
+   */
+  select?: Prisma.AssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Asset
+   */
+  omit?: Prisma.AssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssetInclude<ExtArgs> | null
+  where?: Prisma.AssetWhereInput
+  orderBy?: Prisma.AssetOrderByWithRelationInput | Prisma.AssetOrderByWithRelationInput[]
+  cursor?: Prisma.AssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * User.assetsRetireRequested
+ */
+export type User$assetsRetireRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Asset
+   */
+  select?: Prisma.AssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Asset
+   */
+  omit?: Prisma.AssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssetInclude<ExtArgs> | null
+  where?: Prisma.AssetWhereInput
+  orderBy?: Prisma.AssetOrderByWithRelationInput | Prisma.AssetOrderByWithRelationInput[]
+  cursor?: Prisma.AssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
 }
 
 /**

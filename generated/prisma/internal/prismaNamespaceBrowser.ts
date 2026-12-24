@@ -112,6 +112,7 @@ export const FloorScalarFieldEnum = {
   floorName: 'floorName',
   legacyFloorId: 'legacyFloorId',
   floorOrder: 'floorOrder',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -191,6 +192,12 @@ export const AssetScalarFieldEnum = {
   model: 'model',
   serialNumber: 'serialNumber',
   installationDate: 'installationDate',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  retiredAt: 'retiredAt',
+  retireRequestedById: 'retireRequestedById',
+  retireRequestedAt: 'retireRequestedAt',
+  retireRequestReason: 'retireRequestReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
