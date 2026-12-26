@@ -413,6 +413,9 @@ export type AssetWhereInput = {
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   retireRequestedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  workRequests?: Prisma.WorkRequestListRelationFilter
+  workOrders?: Prisma.WorkOrderListRelationFilter
+  pmSchedules?: Prisma.PmScheduleListRelationFilter
 }
 
 export type AssetOrderByWithRelationInput = {
@@ -449,6 +452,9 @@ export type AssetOrderByWithRelationInput = {
   createdBy?: Prisma.UserOrderByWithRelationInput
   updatedBy?: Prisma.UserOrderByWithRelationInput
   retireRequestedBy?: Prisma.UserOrderByWithRelationInput
+  workRequests?: Prisma.WorkRequestOrderByRelationAggregateInput
+  workOrders?: Prisma.WorkOrderOrderByRelationAggregateInput
+  pmSchedules?: Prisma.PmScheduleOrderByRelationAggregateInput
 }
 
 export type AssetWhereUniqueInput = Prisma.AtLeast<{
@@ -488,6 +494,9 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<{
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   retireRequestedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  workRequests?: Prisma.WorkRequestListRelationFilter
+  workOrders?: Prisma.WorkOrderListRelationFilter
+  pmSchedules?: Prisma.PmScheduleListRelationFilter
 }, "id" | "assetCode">
 
 export type AssetOrderByWithAggregationInput = {
@@ -576,6 +585,9 @@ export type AssetCreateInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateInput = {
@@ -603,6 +615,9 @@ export type AssetUncheckedCreateInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUpdateInput = {
@@ -629,6 +644,9 @@ export type AssetUpdateInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateInput = {
@@ -656,6 +674,9 @@ export type AssetUncheckedUpdateInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetCreateManyInput = {
@@ -844,6 +865,16 @@ export type AssetSumOrderByAggregateInput = {
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   retireRequestedById?: Prisma.SortOrder
+}
+
+export type AssetNullableScalarRelationFilter = {
+  is?: Prisma.AssetWhereInput | null
+  isNot?: Prisma.AssetWhereInput | null
+}
+
+export type AssetScalarRelationFilter = {
+  is?: Prisma.AssetWhereInput
+  isNot?: Prisma.AssetWhereInput
 }
 
 export type AssetCreateNestedManyWithoutBuildingInput = {
@@ -1114,6 +1145,50 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type AssetCreateNestedOneWithoutWorkRequestsInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutWorkRequestsInput, Prisma.AssetUncheckedCreateWithoutWorkRequestsInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutWorkRequestsInput
+  connect?: Prisma.AssetWhereUniqueInput
+}
+
+export type AssetUpdateOneWithoutWorkRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutWorkRequestsInput, Prisma.AssetUncheckedCreateWithoutWorkRequestsInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutWorkRequestsInput
+  upsert?: Prisma.AssetUpsertWithoutWorkRequestsInput
+  disconnect?: Prisma.AssetWhereInput | boolean
+  delete?: Prisma.AssetWhereInput | boolean
+  connect?: Prisma.AssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssetUpdateToOneWithWhereWithoutWorkRequestsInput, Prisma.AssetUpdateWithoutWorkRequestsInput>, Prisma.AssetUncheckedUpdateWithoutWorkRequestsInput>
+}
+
+export type AssetCreateNestedOneWithoutWorkOrdersInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutWorkOrdersInput, Prisma.AssetUncheckedCreateWithoutWorkOrdersInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutWorkOrdersInput
+  connect?: Prisma.AssetWhereUniqueInput
+}
+
+export type AssetUpdateOneRequiredWithoutWorkOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutWorkOrdersInput, Prisma.AssetUncheckedCreateWithoutWorkOrdersInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutWorkOrdersInput
+  upsert?: Prisma.AssetUpsertWithoutWorkOrdersInput
+  connect?: Prisma.AssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssetUpdateToOneWithWhereWithoutWorkOrdersInput, Prisma.AssetUpdateWithoutWorkOrdersInput>, Prisma.AssetUncheckedUpdateWithoutWorkOrdersInput>
+}
+
+export type AssetCreateNestedOneWithoutPmSchedulesInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutPmSchedulesInput, Prisma.AssetUncheckedCreateWithoutPmSchedulesInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutPmSchedulesInput
+  connect?: Prisma.AssetWhereUniqueInput
+}
+
+export type AssetUpdateOneRequiredWithoutPmSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.AssetCreateWithoutPmSchedulesInput, Prisma.AssetUncheckedCreateWithoutPmSchedulesInput>
+  connectOrCreate?: Prisma.AssetCreateOrConnectWithoutPmSchedulesInput
+  upsert?: Prisma.AssetUpsertWithoutPmSchedulesInput
+  connect?: Prisma.AssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssetUpdateToOneWithWhereWithoutPmSchedulesInput, Prisma.AssetUpdateWithoutPmSchedulesInput>, Prisma.AssetUncheckedUpdateWithoutPmSchedulesInput>
+}
+
 export type AssetCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.AssetCreateWithoutCreatedByInput, Prisma.AssetUncheckedCreateWithoutCreatedByInput> | Prisma.AssetCreateWithoutCreatedByInput[] | Prisma.AssetUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.AssetCreateOrConnectWithoutCreatedByInput | Prisma.AssetCreateOrConnectWithoutCreatedByInput[]
@@ -1263,6 +1338,9 @@ export type AssetCreateWithoutBuildingInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutBuildingInput = {
@@ -1289,6 +1367,9 @@ export type AssetUncheckedCreateWithoutBuildingInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutBuildingInput = {
@@ -1370,6 +1451,9 @@ export type AssetCreateWithoutFloorInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutFloorInput = {
@@ -1396,6 +1480,9 @@ export type AssetUncheckedCreateWithoutFloorInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutFloorInput = {
@@ -1447,6 +1534,9 @@ export type AssetCreateWithoutRoomInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutRoomInput = {
@@ -1473,6 +1563,9 @@ export type AssetUncheckedCreateWithoutRoomInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutRoomInput = {
@@ -1524,6 +1617,9 @@ export type AssetCreateWithoutCategoryInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutCategoryInput = {
@@ -1550,6 +1646,9 @@ export type AssetUncheckedCreateWithoutCategoryInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutCategoryInput = {
@@ -1601,6 +1700,9 @@ export type AssetCreateWithoutEquipmentTypeInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutEquipmentTypeInput = {
@@ -1627,6 +1729,9 @@ export type AssetUncheckedCreateWithoutEquipmentTypeInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutEquipmentTypeInput = {
@@ -1678,6 +1783,9 @@ export type AssetCreateWithoutDivisionInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutDivisionInput = {
@@ -1704,6 +1812,9 @@ export type AssetUncheckedCreateWithoutDivisionInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutDivisionInput = {
@@ -1732,6 +1843,396 @@ export type AssetUpdateManyWithWhereWithoutDivisionInput = {
   data: Prisma.XOR<Prisma.AssetUpdateManyMutationInput, Prisma.AssetUncheckedUpdateManyWithoutDivisionInput>
 }
 
+export type AssetCreateWithoutWorkRequestsInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
+}
+
+export type AssetUncheckedCreateWithoutWorkRequestsInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
+}
+
+export type AssetCreateOrConnectWithoutWorkRequestsInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutWorkRequestsInput, Prisma.AssetUncheckedCreateWithoutWorkRequestsInput>
+}
+
+export type AssetUpsertWithoutWorkRequestsInput = {
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutWorkRequestsInput, Prisma.AssetUncheckedUpdateWithoutWorkRequestsInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutWorkRequestsInput, Prisma.AssetUncheckedCreateWithoutWorkRequestsInput>
+  where?: Prisma.AssetWhereInput
+}
+
+export type AssetUpdateToOneWithWhereWithoutWorkRequestsInput = {
+  where?: Prisma.AssetWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutWorkRequestsInput, Prisma.AssetUncheckedUpdateWithoutWorkRequestsInput>
+}
+
+export type AssetUpdateWithoutWorkRequestsInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutWorkRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
+}
+
+export type AssetCreateWithoutWorkOrdersInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
+}
+
+export type AssetUncheckedCreateWithoutWorkOrdersInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
+}
+
+export type AssetCreateOrConnectWithoutWorkOrdersInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutWorkOrdersInput, Prisma.AssetUncheckedCreateWithoutWorkOrdersInput>
+}
+
+export type AssetUpsertWithoutWorkOrdersInput = {
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutWorkOrdersInput, Prisma.AssetUncheckedUpdateWithoutWorkOrdersInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutWorkOrdersInput, Prisma.AssetUncheckedCreateWithoutWorkOrdersInput>
+  where?: Prisma.AssetWhereInput
+}
+
+export type AssetUpdateToOneWithWhereWithoutWorkOrdersInput = {
+  where?: Prisma.AssetWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutWorkOrdersInput, Prisma.AssetUncheckedUpdateWithoutWorkOrdersInput>
+}
+
+export type AssetUpdateWithoutWorkOrdersInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutWorkOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
+}
+
+export type AssetCreateWithoutPmSchedulesInput = {
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  retiredAt?: Date | string | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  equipmentType: Prisma.EquipmentTypeCreateNestedOneWithoutAssetsInput
+  category: Prisma.AssetCategoryCreateNestedOneWithoutAssetsInput
+  division: Prisma.DivisionCreateNestedOneWithoutAssetsInput
+  building: Prisma.BuildingCreateNestedOneWithoutAssetsInput
+  floor: Prisma.FloorCreateNestedOneWithoutAssetsInput
+  room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+}
+
+export type AssetUncheckedCreateWithoutPmSchedulesInput = {
+  id?: number
+  assetCode: string
+  assetName: string
+  noAsset?: string | null
+  equipmentTypeId: number
+  categoryId: number
+  divisionId: number
+  buildingId: number
+  floorId: number
+  roomId?: number | null
+  status?: $Enums.AssetStatus
+  description?: string | null
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  installationDate?: Date | string | null
+  createdById?: number | null
+  updatedById?: number | null
+  retiredAt?: Date | string | null
+  retireRequestedById?: number | null
+  retireRequestedAt?: Date | string | null
+  retireRequestReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+}
+
+export type AssetCreateOrConnectWithoutPmSchedulesInput = {
+  where: Prisma.AssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssetCreateWithoutPmSchedulesInput, Prisma.AssetUncheckedCreateWithoutPmSchedulesInput>
+}
+
+export type AssetUpsertWithoutPmSchedulesInput = {
+  update: Prisma.XOR<Prisma.AssetUpdateWithoutPmSchedulesInput, Prisma.AssetUncheckedUpdateWithoutPmSchedulesInput>
+  create: Prisma.XOR<Prisma.AssetCreateWithoutPmSchedulesInput, Prisma.AssetUncheckedCreateWithoutPmSchedulesInput>
+  where?: Prisma.AssetWhereInput
+}
+
+export type AssetUpdateToOneWithWhereWithoutPmSchedulesInput = {
+  where?: Prisma.AssetWhereInput
+  data: Prisma.XOR<Prisma.AssetUpdateWithoutPmSchedulesInput, Prisma.AssetUncheckedUpdateWithoutPmSchedulesInput>
+}
+
+export type AssetUpdateWithoutPmSchedulesInput = {
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  equipmentType?: Prisma.EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput
+  category?: Prisma.AssetCategoryUpdateOneRequiredWithoutAssetsNestedInput
+  division?: Prisma.DivisionUpdateOneRequiredWithoutAssetsNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutAssetsNestedInput
+  floor?: Prisma.FloorUpdateOneRequiredWithoutAssetsNestedInput
+  room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+}
+
+export type AssetUncheckedUpdateWithoutPmSchedulesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  noAsset?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentTypeId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  roomId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumAssetStatusFieldUpdateOperationsInput | $Enums.AssetStatus
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  installationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updatedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  retireRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+}
+
 export type AssetCreateWithoutCreatedByInput = {
   assetCode: string
   assetName: string
@@ -1755,6 +2256,9 @@ export type AssetCreateWithoutCreatedByInput = {
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutCreatedByInput = {
@@ -1781,6 +2285,9 @@ export type AssetUncheckedCreateWithoutCreatedByInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutCreatedByInput = {
@@ -1816,6 +2323,9 @@ export type AssetCreateWithoutUpdatedByInput = {
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   retireRequestedBy?: Prisma.UserCreateNestedOneWithoutAssetsRetireRequestedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutUpdatedByInput = {
@@ -1842,6 +2352,9 @@ export type AssetUncheckedCreateWithoutUpdatedByInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutUpdatedByInput = {
@@ -1877,6 +2390,9 @@ export type AssetCreateWithoutRetireRequestedByInput = {
   room?: Prisma.RoomCreateNestedOneWithoutAssetsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutAssetsCreatedInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutAssetsUpdatedInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutAssetInput
 }
 
 export type AssetUncheckedCreateWithoutRetireRequestedByInput = {
@@ -1903,6 +2419,9 @@ export type AssetUncheckedCreateWithoutRetireRequestedByInput = {
   retireRequestReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutAssetInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssetInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssetInput
 }
 
 export type AssetCreateOrConnectWithoutRetireRequestedByInput = {
@@ -2012,6 +2531,9 @@ export type AssetUpdateWithoutBuildingInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutBuildingInput = {
@@ -2038,6 +2560,9 @@ export type AssetUncheckedUpdateWithoutBuildingInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutBuildingInput = {
@@ -2115,6 +2640,9 @@ export type AssetUpdateWithoutFloorInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutFloorInput = {
@@ -2141,6 +2669,9 @@ export type AssetUncheckedUpdateWithoutFloorInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutFloorInput = {
@@ -2218,6 +2749,9 @@ export type AssetUpdateWithoutRoomInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutRoomInput = {
@@ -2244,6 +2778,9 @@ export type AssetUncheckedUpdateWithoutRoomInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutRoomInput = {
@@ -2321,6 +2858,9 @@ export type AssetUpdateWithoutCategoryInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutCategoryInput = {
@@ -2347,6 +2887,9 @@ export type AssetUncheckedUpdateWithoutCategoryInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutCategoryInput = {
@@ -2424,6 +2967,9 @@ export type AssetUpdateWithoutEquipmentTypeInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutEquipmentTypeInput = {
@@ -2450,6 +2996,9 @@ export type AssetUncheckedUpdateWithoutEquipmentTypeInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutEquipmentTypeInput = {
@@ -2527,6 +3076,9 @@ export type AssetUpdateWithoutDivisionInput = {
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutDivisionInput = {
@@ -2553,6 +3105,9 @@ export type AssetUncheckedUpdateWithoutDivisionInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutDivisionInput = {
@@ -2682,6 +3237,9 @@ export type AssetUpdateWithoutCreatedByInput = {
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutCreatedByInput = {
@@ -2708,6 +3266,9 @@ export type AssetUncheckedUpdateWithoutCreatedByInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2759,6 +3320,9 @@ export type AssetUpdateWithoutUpdatedByInput = {
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   retireRequestedBy?: Prisma.UserUpdateOneWithoutAssetsRetireRequestedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutUpdatedByInput = {
@@ -2785,6 +3349,9 @@ export type AssetUncheckedUpdateWithoutUpdatedByInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutUpdatedByInput = {
@@ -2836,6 +3403,9 @@ export type AssetUpdateWithoutRetireRequestedByInput = {
   room?: Prisma.RoomUpdateOneWithoutAssetsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutAssetsCreatedNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutAssetsUpdatedNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateWithoutRetireRequestedByInput = {
@@ -2862,6 +3432,9 @@ export type AssetUncheckedUpdateWithoutRetireRequestedByInput = {
   retireRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutAssetNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssetNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssetNestedInput
 }
 
 export type AssetUncheckedUpdateManyWithoutRetireRequestedByInput = {
@@ -2890,6 +3463,53 @@ export type AssetUncheckedUpdateManyWithoutRetireRequestedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type AssetCountOutputType
+ */
+
+export type AssetCountOutputType = {
+  workRequests: number
+  workOrders: number
+  pmSchedules: number
+}
+
+export type AssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  workRequests?: boolean | AssetCountOutputTypeCountWorkRequestsArgs
+  workOrders?: boolean | AssetCountOutputTypeCountWorkOrdersArgs
+  pmSchedules?: boolean | AssetCountOutputTypeCountPmSchedulesArgs
+}
+
+/**
+ * AssetCountOutputType without action
+ */
+export type AssetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AssetCountOutputType
+   */
+  select?: Prisma.AssetCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AssetCountOutputType without action
+ */
+export type AssetCountOutputTypeCountWorkRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkRequestWhereInput
+}
+
+/**
+ * AssetCountOutputType without action
+ */
+export type AssetCountOutputTypeCountWorkOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
+ * AssetCountOutputType without action
+ */
+export type AssetCountOutputTypeCountPmSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
 
 
 export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2926,6 +3546,10 @@ export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
   updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
   retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
+  workRequests?: boolean | Prisma.Asset$workRequestsArgs<ExtArgs>
+  workOrders?: boolean | Prisma.Asset$workOrdersArgs<ExtArgs>
+  pmSchedules?: boolean | Prisma.Asset$pmSchedulesArgs<ExtArgs>
+  _count?: boolean | Prisma.AssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["asset"]>
 
 export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3038,6 +3662,10 @@ export type AssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdBy?: boolean | Prisma.Asset$createdByArgs<ExtArgs>
   updatedBy?: boolean | Prisma.Asset$updatedByArgs<ExtArgs>
   retireRequestedBy?: boolean | Prisma.Asset$retireRequestedByArgs<ExtArgs>
+  workRequests?: boolean | Prisma.Asset$workRequestsArgs<ExtArgs>
+  workOrders?: boolean | Prisma.Asset$workOrdersArgs<ExtArgs>
+  pmSchedules?: boolean | Prisma.Asset$pmSchedulesArgs<ExtArgs>
+  _count?: boolean | Prisma.AssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   equipmentType?: boolean | Prisma.EquipmentTypeDefaultArgs<ExtArgs>
@@ -3074,6 +3702,9 @@ export type $AssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     updatedBy: Prisma.$UserPayload<ExtArgs> | null
     retireRequestedBy: Prisma.$UserPayload<ExtArgs> | null
+    workRequests: Prisma.$WorkRequestPayload<ExtArgs>[]
+    workOrders: Prisma.$WorkOrderPayload<ExtArgs>[]
+    pmSchedules: Prisma.$PmSchedulePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3503,6 +4134,9 @@ export interface Prisma__AssetClient<T, Null = never, ExtArgs extends runtime.Ty
   createdBy<T extends Prisma.Asset$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   updatedBy<T extends Prisma.Asset$updatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$updatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   retireRequestedBy<T extends Prisma.Asset$retireRequestedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$retireRequestedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  workRequests<T extends Prisma.Asset$workRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$workRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workOrders<T extends Prisma.Asset$workOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$workOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedules<T extends Prisma.Asset$pmSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Asset$pmSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4030,6 +4664,78 @@ export type Asset$retireRequestedByArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Asset.workRequests
+ */
+export type Asset$workRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkRequest
+   */
+  select?: Prisma.WorkRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkRequest
+   */
+  omit?: Prisma.WorkRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkRequestInclude<ExtArgs> | null
+  where?: Prisma.WorkRequestWhereInput
+  orderBy?: Prisma.WorkRequestOrderByWithRelationInput | Prisma.WorkRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WorkRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkRequestScalarFieldEnum | Prisma.WorkRequestScalarFieldEnum[]
+}
+
+/**
+ * Asset.workOrders
+ */
+export type Asset$workOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+  orderBy?: Prisma.WorkOrderOrderByWithRelationInput | Prisma.WorkOrderOrderByWithRelationInput[]
+  cursor?: Prisma.WorkOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+}
+
+/**
+ * Asset.pmSchedules
+ */
+export type Asset$pmSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
 }
 
 /**

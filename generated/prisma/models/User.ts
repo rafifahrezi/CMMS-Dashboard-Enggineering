@@ -311,6 +311,27 @@ export type UserWhereInput = {
   assetsCreated?: Prisma.AssetListRelationFilter
   assetsUpdated?: Prisma.AssetListRelationFilter
   assetsRetireRequested?: Prisma.AssetListRelationFilter
+  workRequestsCreated?: Prisma.WorkRequestListRelationFilter
+  workRequestsTriaged?: Prisma.WorkRequestListRelationFilter
+  workRequestsConverted?: Prisma.WorkRequestListRelationFilter
+  wrAttachments?: Prisma.WrAttachmentListRelationFilter
+  workOrdersAssigned?: Prisma.WorkOrderListRelationFilter
+  workOrdersCreated?: Prisma.WorkOrderListRelationFilter
+  workOrdersVerified?: Prisma.WorkOrderListRelationFilter
+  workOrdersClosed?: Prisma.WorkOrderListRelationFilter
+  woTasksDone?: Prisma.WoTaskListRelationFilter
+  woAttachments?: Prisma.WoAttachmentListRelationFilter
+  woStatusLogs?: Prisma.WoStatusLogListRelationFilter
+  woApprovalsDecided?: Prisma.WoApprovalListRelationFilter
+  pmTemplatesCreated?: Prisma.PmTemplateListRelationFilter
+  pmTemplatesUpdated?: Prisma.PmTemplateListRelationFilter
+  pmSchedulesAssigned?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesPendingRequested?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesChiefApproved?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesBmApproved?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesCreated?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesUpdated?: Prisma.PmScheduleListRelationFilter
+  pmScheduleLogs?: Prisma.PmScheduleLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -343,6 +364,27 @@ export type UserOrderByWithRelationInput = {
   assetsCreated?: Prisma.AssetOrderByRelationAggregateInput
   assetsUpdated?: Prisma.AssetOrderByRelationAggregateInput
   assetsRetireRequested?: Prisma.AssetOrderByRelationAggregateInput
+  workRequestsCreated?: Prisma.WorkRequestOrderByRelationAggregateInput
+  workRequestsTriaged?: Prisma.WorkRequestOrderByRelationAggregateInput
+  workRequestsConverted?: Prisma.WorkRequestOrderByRelationAggregateInput
+  wrAttachments?: Prisma.WrAttachmentOrderByRelationAggregateInput
+  workOrdersAssigned?: Prisma.WorkOrderOrderByRelationAggregateInput
+  workOrdersCreated?: Prisma.WorkOrderOrderByRelationAggregateInput
+  workOrdersVerified?: Prisma.WorkOrderOrderByRelationAggregateInput
+  workOrdersClosed?: Prisma.WorkOrderOrderByRelationAggregateInput
+  woTasksDone?: Prisma.WoTaskOrderByRelationAggregateInput
+  woAttachments?: Prisma.WoAttachmentOrderByRelationAggregateInput
+  woStatusLogs?: Prisma.WoStatusLogOrderByRelationAggregateInput
+  woApprovalsDecided?: Prisma.WoApprovalOrderByRelationAggregateInput
+  pmTemplatesCreated?: Prisma.PmTemplateOrderByRelationAggregateInput
+  pmTemplatesUpdated?: Prisma.PmTemplateOrderByRelationAggregateInput
+  pmSchedulesAssigned?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmSchedulesCreated?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmSchedulesUpdated?: Prisma.PmScheduleOrderByRelationAggregateInput
+  pmScheduleLogs?: Prisma.PmScheduleLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -378,6 +420,27 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   assetsCreated?: Prisma.AssetListRelationFilter
   assetsUpdated?: Prisma.AssetListRelationFilter
   assetsRetireRequested?: Prisma.AssetListRelationFilter
+  workRequestsCreated?: Prisma.WorkRequestListRelationFilter
+  workRequestsTriaged?: Prisma.WorkRequestListRelationFilter
+  workRequestsConverted?: Prisma.WorkRequestListRelationFilter
+  wrAttachments?: Prisma.WrAttachmentListRelationFilter
+  workOrdersAssigned?: Prisma.WorkOrderListRelationFilter
+  workOrdersCreated?: Prisma.WorkOrderListRelationFilter
+  workOrdersVerified?: Prisma.WorkOrderListRelationFilter
+  workOrdersClosed?: Prisma.WorkOrderListRelationFilter
+  woTasksDone?: Prisma.WoTaskListRelationFilter
+  woAttachments?: Prisma.WoAttachmentListRelationFilter
+  woStatusLogs?: Prisma.WoStatusLogListRelationFilter
+  woApprovalsDecided?: Prisma.WoApprovalListRelationFilter
+  pmTemplatesCreated?: Prisma.PmTemplateListRelationFilter
+  pmTemplatesUpdated?: Prisma.PmTemplateListRelationFilter
+  pmSchedulesAssigned?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesPendingRequested?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesChiefApproved?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesBmApproved?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesCreated?: Prisma.PmScheduleListRelationFilter
+  pmSchedulesUpdated?: Prisma.PmScheduleListRelationFilter
+  pmScheduleLogs?: Prisma.PmScheduleLogListRelationFilter
 }, "id" | "employeeCode" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -450,6 +513,27 @@ export type UserCreateInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -481,6 +565,27 @@ export type UserUncheckedCreateInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -511,6 +616,27 @@ export type UserUpdateInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -542,6 +668,27 @@ export type UserUncheckedUpdateInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -596,6 +743,11 @@ export type UserUncheckedUpdateManyInput = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type UserListRelationFilter = {
@@ -671,11 +823,6 @@ export type UserSumOrderByAggregateInput = {
   failedLoginAttempts?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserCreateNestedOneWithoutAssetsCreatedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAssetsCreatedInput, Prisma.UserUncheckedCreateWithoutAssetsCreatedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssetsCreatedInput
@@ -722,6 +869,326 @@ export type UserUpdateOneWithoutAssetsRetireRequestedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssetsRetireRequestedInput, Prisma.UserUpdateWithoutAssetsRetireRequestedInput>, Prisma.UserUncheckedUpdateWithoutAssetsRetireRequestedInput>
+}
+
+export type UserCreateNestedOneWithoutWorkRequestsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutWorkRequestsTriagedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsTriagedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsTriagedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutWorkRequestsConvertedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsConvertedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsConvertedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkRequestsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutWorkRequestsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkRequestsCreatedInput, Prisma.UserUpdateWithoutWorkRequestsCreatedInput>, Prisma.UserUncheckedUpdateWithoutWorkRequestsCreatedInput>
+}
+
+export type UserUpdateOneWithoutWorkRequestsTriagedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsTriagedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsTriagedInput
+  upsert?: Prisma.UserUpsertWithoutWorkRequestsTriagedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkRequestsTriagedInput, Prisma.UserUpdateWithoutWorkRequestsTriagedInput>, Prisma.UserUncheckedUpdateWithoutWorkRequestsTriagedInput>
+}
+
+export type UserUpdateOneWithoutWorkRequestsConvertedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsConvertedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkRequestsConvertedInput
+  upsert?: Prisma.UserUpsertWithoutWorkRequestsConvertedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkRequestsConvertedInput, Prisma.UserUpdateWithoutWorkRequestsConvertedInput>, Prisma.UserUncheckedUpdateWithoutWorkRequestsConvertedInput>
+}
+
+export type UserCreateNestedOneWithoutWrAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWrAttachmentsInput, Prisma.UserUncheckedCreateWithoutWrAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWrAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWrAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWrAttachmentsInput, Prisma.UserUncheckedCreateWithoutWrAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWrAttachmentsInput
+  upsert?: Prisma.UserUpsertWithoutWrAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWrAttachmentsInput, Prisma.UserUpdateWithoutWrAttachmentsInput>, Prisma.UserUncheckedUpdateWithoutWrAttachmentsInput>
+}
+
+export type UserCreateNestedOneWithoutWorkOrdersAssignedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersAssignedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutWorkOrdersCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutWorkOrdersVerifiedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersVerifiedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutWorkOrdersClosedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersClosedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersClosedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWorkOrdersAssignedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersAssignedInput
+  upsert?: Prisma.UserUpsertWithoutWorkOrdersAssignedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkOrdersAssignedInput, Prisma.UserUpdateWithoutWorkOrdersAssignedInput>, Prisma.UserUncheckedUpdateWithoutWorkOrdersAssignedInput>
+}
+
+export type UserUpdateOneRequiredWithoutWorkOrdersCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersCreatedInput
+  upsert?: Prisma.UserUpsertWithoutWorkOrdersCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkOrdersCreatedInput, Prisma.UserUpdateWithoutWorkOrdersCreatedInput>, Prisma.UserUncheckedUpdateWithoutWorkOrdersCreatedInput>
+}
+
+export type UserUpdateOneWithoutWorkOrdersVerifiedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersVerifiedInput
+  upsert?: Prisma.UserUpsertWithoutWorkOrdersVerifiedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkOrdersVerifiedInput, Prisma.UserUpdateWithoutWorkOrdersVerifiedInput>, Prisma.UserUncheckedUpdateWithoutWorkOrdersVerifiedInput>
+}
+
+export type UserUpdateOneWithoutWorkOrdersClosedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersClosedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkOrdersClosedInput
+  upsert?: Prisma.UserUpsertWithoutWorkOrdersClosedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkOrdersClosedInput, Prisma.UserUpdateWithoutWorkOrdersClosedInput>, Prisma.UserUncheckedUpdateWithoutWorkOrdersClosedInput>
+}
+
+export type UserCreateNestedOneWithoutWoTasksDoneInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoTasksDoneInput, Prisma.UserUncheckedCreateWithoutWoTasksDoneInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoTasksDoneInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWoTasksDoneNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoTasksDoneInput, Prisma.UserUncheckedCreateWithoutWoTasksDoneInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoTasksDoneInput
+  upsert?: Prisma.UserUpsertWithoutWoTasksDoneInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWoTasksDoneInput, Prisma.UserUpdateWithoutWoTasksDoneInput>, Prisma.UserUncheckedUpdateWithoutWoTasksDoneInput>
+}
+
+export type UserCreateNestedOneWithoutWoAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoAttachmentsInput, Prisma.UserUncheckedCreateWithoutWoAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWoAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoAttachmentsInput, Prisma.UserUncheckedCreateWithoutWoAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoAttachmentsInput
+  upsert?: Prisma.UserUpsertWithoutWoAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWoAttachmentsInput, Prisma.UserUpdateWithoutWoAttachmentsInput>, Prisma.UserUncheckedUpdateWithoutWoAttachmentsInput>
+}
+
+export type UserCreateNestedOneWithoutWoStatusLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoStatusLogsInput, Prisma.UserUncheckedCreateWithoutWoStatusLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoStatusLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWoStatusLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoStatusLogsInput, Prisma.UserUncheckedCreateWithoutWoStatusLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoStatusLogsInput
+  upsert?: Prisma.UserUpsertWithoutWoStatusLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWoStatusLogsInput, Prisma.UserUpdateWithoutWoStatusLogsInput>, Prisma.UserUncheckedUpdateWithoutWoStatusLogsInput>
+}
+
+export type UserCreateNestedOneWithoutWoApprovalsDecidedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedCreateWithoutWoApprovalsDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoApprovalsDecidedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWoApprovalsDecidedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedCreateWithoutWoApprovalsDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWoApprovalsDecidedInput
+  upsert?: Prisma.UserUpsertWithoutWoApprovalsDecidedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWoApprovalsDecidedInput, Prisma.UserUpdateWithoutWoApprovalsDecidedInput>, Prisma.UserUncheckedUpdateWithoutWoApprovalsDecidedInput>
+}
+
+export type UserCreateNestedOneWithoutPmTemplatesCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmTemplatesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmTemplatesUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmTemplatesUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPmTemplatesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmTemplatesCreatedInput
+  upsert?: Prisma.UserUpsertWithoutPmTemplatesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmTemplatesCreatedInput, Prisma.UserUpdateWithoutPmTemplatesCreatedInput>, Prisma.UserUncheckedUpdateWithoutPmTemplatesCreatedInput>
+}
+
+export type UserUpdateOneWithoutPmTemplatesUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmTemplatesUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutPmTemplatesUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmTemplatesUpdatedInput, Prisma.UserUpdateWithoutPmTemplatesUpdatedInput>, Prisma.UserUncheckedUpdateWithoutPmTemplatesUpdatedInput>
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesAssignedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesAssignedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesPendingRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesPendingRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesPendingRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesChiefApprovedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesChiefApprovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesChiefApprovedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesBmApprovedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesBmApprovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesBmApprovedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPmSchedulesUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPmSchedulesAssignedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesAssignedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesAssignedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesAssignedInput, Prisma.UserUpdateWithoutPmSchedulesAssignedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesAssignedInput>
+}
+
+export type UserUpdateOneWithoutPmSchedulesPendingRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesPendingRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesPendingRequestedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesPendingRequestedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesPendingRequestedInput, Prisma.UserUpdateWithoutPmSchedulesPendingRequestedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesPendingRequestedInput>
+}
+
+export type UserUpdateOneWithoutPmSchedulesChiefApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesChiefApprovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesChiefApprovedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesChiefApprovedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesChiefApprovedInput, Prisma.UserUpdateWithoutPmSchedulesChiefApprovedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesChiefApprovedInput>
+}
+
+export type UserUpdateOneWithoutPmSchedulesBmApprovedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesBmApprovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesBmApprovedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesBmApprovedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesBmApprovedInput, Prisma.UserUpdateWithoutPmSchedulesBmApprovedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesBmApprovedInput>
+}
+
+export type UserUpdateOneRequiredWithoutPmSchedulesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesCreatedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesCreatedInput, Prisma.UserUpdateWithoutPmSchedulesCreatedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesCreatedInput>
+}
+
+export type UserUpdateOneWithoutPmSchedulesUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmSchedulesUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutPmSchedulesUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmSchedulesUpdatedInput, Prisma.UserUpdateWithoutPmSchedulesUpdatedInput>, Prisma.UserUncheckedUpdateWithoutPmSchedulesUpdatedInput>
+}
+
+export type UserCreateNestedOneWithoutPmScheduleLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmScheduleLogsInput, Prisma.UserUncheckedCreateWithoutPmScheduleLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmScheduleLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPmScheduleLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPmScheduleLogsInput, Prisma.UserUncheckedCreateWithoutPmScheduleLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPmScheduleLogsInput
+  upsert?: Prisma.UserUpsertWithoutPmScheduleLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPmScheduleLogsInput, Prisma.UserUpdateWithoutPmScheduleLogsInput>, Prisma.UserUncheckedUpdateWithoutPmScheduleLogsInput>
 }
 
 export type UserCreateNestedManyWithoutRoleInput = {
@@ -953,6 +1420,27 @@ export type UserCreateWithoutAssetsCreatedInput = {
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAssetsCreatedInput = {
@@ -983,6 +1471,27 @@ export type UserUncheckedCreateWithoutAssetsCreatedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAssetsCreatedInput = {
@@ -1017,6 +1526,27 @@ export type UserCreateWithoutAssetsUpdatedInput = {
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAssetsUpdatedInput = {
@@ -1047,6 +1577,27 @@ export type UserUncheckedCreateWithoutAssetsUpdatedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAssetsUpdatedInput = {
@@ -1081,6 +1632,27 @@ export type UserCreateWithoutAssetsRetireRequestedInput = {
   sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAssetsRetireRequestedInput = {
@@ -1111,6 +1683,27 @@ export type UserUncheckedCreateWithoutAssetsRetireRequestedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAssetsRetireRequestedInput = {
@@ -1156,6 +1749,27 @@ export type UserUpdateWithoutAssetsCreatedInput = {
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssetsCreatedInput = {
@@ -1186,6 +1800,27 @@ export type UserUncheckedUpdateWithoutAssetsCreatedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutAssetsUpdatedInput = {
@@ -1226,6 +1861,27 @@ export type UserUpdateWithoutAssetsUpdatedInput = {
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssetsUpdatedInput = {
@@ -1256,6 +1912,27 @@ export type UserUncheckedUpdateWithoutAssetsUpdatedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutAssetsRetireRequestedInput = {
@@ -1296,6 +1973,27 @@ export type UserUpdateWithoutAssetsRetireRequestedInput = {
   sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssetsRetireRequestedInput = {
@@ -1326,6 +2024,4605 @@ export type UserUncheckedUpdateWithoutAssetsRetireRequestedInput = {
   sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWorkRequestsCreatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkRequestsCreatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkRequestsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsCreatedInput>
+}
+
+export type UserCreateWithoutWorkRequestsTriagedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkRequestsTriagedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkRequestsTriagedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsTriagedInput>
+}
+
+export type UserCreateWithoutWorkRequestsConvertedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkRequestsConvertedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkRequestsConvertedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsConvertedInput>
+}
+
+export type UserUpsertWithoutWorkRequestsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkRequestsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsCreatedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsCreatedInput>
+}
+
+export type UserUpdateWithoutWorkRequestsCreatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkRequestsCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutWorkRequestsTriagedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsTriagedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsTriagedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkRequestsTriagedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsTriagedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsTriagedInput>
+}
+
+export type UserUpdateWithoutWorkRequestsTriagedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkRequestsTriagedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutWorkRequestsConvertedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsConvertedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedCreateWithoutWorkRequestsConvertedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkRequestsConvertedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkRequestsConvertedInput, Prisma.UserUncheckedUpdateWithoutWorkRequestsConvertedInput>
+}
+
+export type UserUpdateWithoutWorkRequestsConvertedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkRequestsConvertedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWrAttachmentsInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWrAttachmentsInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWrAttachmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWrAttachmentsInput, Prisma.UserUncheckedCreateWithoutWrAttachmentsInput>
+}
+
+export type UserUpsertWithoutWrAttachmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWrAttachmentsInput, Prisma.UserUncheckedUpdateWithoutWrAttachmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWrAttachmentsInput, Prisma.UserUncheckedCreateWithoutWrAttachmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWrAttachmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWrAttachmentsInput, Prisma.UserUncheckedUpdateWithoutWrAttachmentsInput>
+}
+
+export type UserUpdateWithoutWrAttachmentsInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWrAttachmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWorkOrdersAssignedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkOrdersAssignedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkOrdersAssignedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersAssignedInput>
+}
+
+export type UserCreateWithoutWorkOrdersCreatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkOrdersCreatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkOrdersCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersCreatedInput>
+}
+
+export type UserCreateWithoutWorkOrdersVerifiedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkOrdersVerifiedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkOrdersVerifiedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersVerifiedInput>
+}
+
+export type UserCreateWithoutWorkOrdersClosedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWorkOrdersClosedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWorkOrdersClosedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersClosedInput>
+}
+
+export type UserUpsertWithoutWorkOrdersAssignedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersAssignedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersAssignedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkOrdersAssignedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersAssignedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersAssignedInput>
+}
+
+export type UserUpdateWithoutWorkOrdersAssignedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkOrdersAssignedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutWorkOrdersCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkOrdersCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersCreatedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersCreatedInput>
+}
+
+export type UserUpdateWithoutWorkOrdersCreatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkOrdersCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutWorkOrdersVerifiedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersVerifiedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersVerifiedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkOrdersVerifiedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersVerifiedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersVerifiedInput>
+}
+
+export type UserUpdateWithoutWorkOrdersVerifiedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkOrdersVerifiedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutWorkOrdersClosedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersClosedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedCreateWithoutWorkOrdersClosedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkOrdersClosedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkOrdersClosedInput, Prisma.UserUncheckedUpdateWithoutWorkOrdersClosedInput>
+}
+
+export type UserUpdateWithoutWorkOrdersClosedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkOrdersClosedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWoTasksDoneInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWoTasksDoneInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWoTasksDoneInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoTasksDoneInput, Prisma.UserUncheckedCreateWithoutWoTasksDoneInput>
+}
+
+export type UserUpsertWithoutWoTasksDoneInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWoTasksDoneInput, Prisma.UserUncheckedUpdateWithoutWoTasksDoneInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoTasksDoneInput, Prisma.UserUncheckedCreateWithoutWoTasksDoneInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWoTasksDoneInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWoTasksDoneInput, Prisma.UserUncheckedUpdateWithoutWoTasksDoneInput>
+}
+
+export type UserUpdateWithoutWoTasksDoneInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWoTasksDoneInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWoAttachmentsInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWoAttachmentsInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWoAttachmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoAttachmentsInput, Prisma.UserUncheckedCreateWithoutWoAttachmentsInput>
+}
+
+export type UserUpsertWithoutWoAttachmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWoAttachmentsInput, Prisma.UserUncheckedUpdateWithoutWoAttachmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoAttachmentsInput, Prisma.UserUncheckedCreateWithoutWoAttachmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWoAttachmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWoAttachmentsInput, Prisma.UserUncheckedUpdateWithoutWoAttachmentsInput>
+}
+
+export type UserUpdateWithoutWoAttachmentsInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWoAttachmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWoStatusLogsInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWoStatusLogsInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWoStatusLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoStatusLogsInput, Prisma.UserUncheckedCreateWithoutWoStatusLogsInput>
+}
+
+export type UserUpsertWithoutWoStatusLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWoStatusLogsInput, Prisma.UserUncheckedUpdateWithoutWoStatusLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoStatusLogsInput, Prisma.UserUncheckedCreateWithoutWoStatusLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWoStatusLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWoStatusLogsInput, Prisma.UserUncheckedUpdateWithoutWoStatusLogsInput>
+}
+
+export type UserUpdateWithoutWoStatusLogsInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWoStatusLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutWoApprovalsDecidedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutWoApprovalsDecidedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutWoApprovalsDecidedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedCreateWithoutWoApprovalsDecidedInput>
+}
+
+export type UserUpsertWithoutWoApprovalsDecidedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedUpdateWithoutWoApprovalsDecidedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedCreateWithoutWoApprovalsDecidedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWoApprovalsDecidedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWoApprovalsDecidedInput, Prisma.UserUncheckedUpdateWithoutWoApprovalsDecidedInput>
+}
+
+export type UserUpdateWithoutWoApprovalsDecidedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWoApprovalsDecidedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutPmTemplatesCreatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmTemplatesCreatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmTemplatesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesCreatedInput>
+}
+
+export type UserCreateWithoutPmTemplatesUpdatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmTemplatesUpdatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmTemplatesUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesUpdatedInput>
+}
+
+export type UserUpsertWithoutPmTemplatesCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedUpdateWithoutPmTemplatesCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmTemplatesCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmTemplatesCreatedInput, Prisma.UserUncheckedUpdateWithoutPmTemplatesCreatedInput>
+}
+
+export type UserUpdateWithoutPmTemplatesCreatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmTemplatesCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmTemplatesUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedUpdateWithoutPmTemplatesUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmTemplatesUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmTemplatesUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmTemplatesUpdatedInput, Prisma.UserUncheckedUpdateWithoutPmTemplatesUpdatedInput>
+}
+
+export type UserUpdateWithoutPmTemplatesUpdatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmTemplatesUpdatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutPmSchedulesAssignedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesAssignedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesAssignedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesAssignedInput>
+}
+
+export type UserCreateWithoutPmSchedulesPendingRequestedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesPendingRequestedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesPendingRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesPendingRequestedInput>
+}
+
+export type UserCreateWithoutPmSchedulesChiefApprovedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesChiefApprovedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesChiefApprovedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesChiefApprovedInput>
+}
+
+export type UserCreateWithoutPmSchedulesBmApprovedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesBmApprovedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesBmApprovedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesBmApprovedInput>
+}
+
+export type UserCreateWithoutPmSchedulesCreatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesCreatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesCreatedInput>
+}
+
+export type UserCreateWithoutPmSchedulesUpdatedInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPmSchedulesUpdatedInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPmSchedulesUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesUpdatedInput>
+}
+
+export type UserUpsertWithoutPmSchedulesAssignedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesAssignedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesAssignedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesAssignedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesAssignedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesAssignedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesAssignedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesAssignedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmSchedulesPendingRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesPendingRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesPendingRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesPendingRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesPendingRequestedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesPendingRequestedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesPendingRequestedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesPendingRequestedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmSchedulesChiefApprovedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesChiefApprovedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesChiefApprovedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesChiefApprovedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesChiefApprovedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesChiefApprovedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesChiefApprovedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesChiefApprovedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmSchedulesBmApprovedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesBmApprovedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesBmApprovedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesBmApprovedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesBmApprovedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesBmApprovedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesBmApprovedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesBmApprovedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmSchedulesCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesCreatedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesCreatedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesCreatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesCreatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutPmSchedulesUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedCreateWithoutPmSchedulesUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmSchedulesUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmSchedulesUpdatedInput, Prisma.UserUncheckedUpdateWithoutPmSchedulesUpdatedInput>
+}
+
+export type UserUpdateWithoutPmSchedulesUpdatedInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmSchedulesUpdatedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutPmScheduleLogsInput = {
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutPmScheduleLogsInput = {
+  id?: number
+  employeeCode: string
+  name: string
+  email: string
+  username: string
+  roleId: number
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  mfa?: Prisma.UserMfaUncheckedCreateNestedOneWithoutUserInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  buildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutUserInput
+  families?: Prisma.UserFamilyUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  securityEvents?: Prisma.SecurityEventUncheckedCreateNestedManyWithoutUserInput
+  sessionEvents?: Prisma.SessionEventUncheckedCreateNestedManyWithoutUserInput
+  assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
+  assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
+  assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutPmScheduleLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmScheduleLogsInput, Prisma.UserUncheckedCreateWithoutPmScheduleLogsInput>
+}
+
+export type UserUpsertWithoutPmScheduleLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPmScheduleLogsInput, Prisma.UserUncheckedUpdateWithoutPmScheduleLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPmScheduleLogsInput, Prisma.UserUncheckedCreateWithoutPmScheduleLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPmScheduleLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPmScheduleLogsInput, Prisma.UserUncheckedUpdateWithoutPmScheduleLogsInput>
+}
+
+export type UserUpdateWithoutPmScheduleLogsInput = {
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPmScheduleLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  mfa?: Prisma.UserMfaUncheckedUpdateOneWithoutUserNestedInput
+  recoveryCodes?: Prisma.UserRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  buildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutUserNestedInput
+  families?: Prisma.UserFamilyUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  securityEvents?: Prisma.SecurityEventUncheckedUpdateManyWithoutUserNestedInput
+  sessionEvents?: Prisma.SessionEventUncheckedUpdateManyWithoutUserNestedInput
+  assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+  assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
+  assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRoleInput = {
@@ -1355,6 +6652,27 @@ export type UserCreateWithoutRoleInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -1385,6 +6703,27 @@ export type UserUncheckedCreateWithoutRoleInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -1460,6 +6799,27 @@ export type UserCreateWithoutCredentialInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutCredentialInput = {
@@ -1490,6 +6850,27 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutCredentialInput = {
@@ -1535,6 +6916,27 @@ export type UserUpdateWithoutCredentialInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialInput = {
@@ -1565,6 +6967,27 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1594,6 +7017,27 @@ export type UserCreateWithoutSessionsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1624,6 +7068,27 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1669,6 +7134,27 @@ export type UserUpdateWithoutSessionsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1699,6 +7185,27 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1728,6 +7235,27 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1758,6 +7286,27 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1803,6 +7352,27 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1833,6 +7403,27 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutLoginAttemptsInput = {
@@ -1862,6 +7453,27 @@ export type UserCreateWithoutLoginAttemptsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutLoginAttemptsInput = {
@@ -1892,6 +7504,27 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutLoginAttemptsInput = {
@@ -1937,6 +7570,27 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
@@ -1967,6 +7621,27 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutMfaInput = {
@@ -1996,6 +7671,27 @@ export type UserCreateWithoutMfaInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutMfaInput = {
@@ -2026,6 +7722,27 @@ export type UserUncheckedCreateWithoutMfaInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutMfaInput = {
@@ -2071,6 +7788,27 @@ export type UserUpdateWithoutMfaInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMfaInput = {
@@ -2101,6 +7839,27 @@ export type UserUncheckedUpdateWithoutMfaInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutRecoveryCodesInput = {
@@ -2130,6 +7889,27 @@ export type UserCreateWithoutRecoveryCodesInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutRecoveryCodesInput = {
@@ -2160,6 +7940,27 @@ export type UserUncheckedCreateWithoutRecoveryCodesInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutRecoveryCodesInput = {
@@ -2205,6 +8006,27 @@ export type UserUpdateWithoutRecoveryCodesInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
@@ -2235,6 +8057,27 @@ export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutBuildingsInput = {
@@ -2264,6 +8107,27 @@ export type UserCreateWithoutBuildingsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutBuildingsInput = {
@@ -2294,6 +8158,27 @@ export type UserUncheckedCreateWithoutBuildingsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutBuildingsInput = {
@@ -2339,6 +8224,27 @@ export type UserUpdateWithoutBuildingsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBuildingsInput = {
@@ -2369,6 +8275,27 @@ export type UserUncheckedUpdateWithoutBuildingsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutFamiliesInput = {
@@ -2398,6 +8325,27 @@ export type UserCreateWithoutFamiliesInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutFamiliesInput = {
@@ -2428,6 +8376,27 @@ export type UserUncheckedCreateWithoutFamiliesInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutFamiliesInput = {
@@ -2473,6 +8442,27 @@ export type UserUpdateWithoutFamiliesInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFamiliesInput = {
@@ -2503,6 +8493,27 @@ export type UserUncheckedUpdateWithoutFamiliesInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -2532,6 +8543,27 @@ export type UserCreateWithoutAuditLogsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -2562,6 +8594,27 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2607,6 +8660,27 @@ export type UserUpdateWithoutAuditLogsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2637,6 +8711,27 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSecurityEventsInput = {
@@ -2666,6 +8761,27 @@ export type UserCreateWithoutSecurityEventsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSecurityEventsInput = {
@@ -2696,6 +8812,27 @@ export type UserUncheckedCreateWithoutSecurityEventsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSecurityEventsInput = {
@@ -2741,6 +8878,27 @@ export type UserUpdateWithoutSecurityEventsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSecurityEventsInput = {
@@ -2771,6 +8929,27 @@ export type UserUncheckedUpdateWithoutSecurityEventsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSessionEventsInput = {
@@ -2800,6 +8979,27 @@ export type UserCreateWithoutSessionEventsInput = {
   assetsCreated?: Prisma.AssetCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSessionEventsInput = {
@@ -2830,6 +9030,27 @@ export type UserUncheckedCreateWithoutSessionEventsInput = {
   assetsCreated?: Prisma.AssetUncheckedCreateNestedManyWithoutCreatedByInput
   assetsUpdated?: Prisma.AssetUncheckedCreateNestedManyWithoutUpdatedByInput
   assetsRetireRequested?: Prisma.AssetUncheckedCreateNestedManyWithoutRetireRequestedByInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutTriagedByInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutConvertedByInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutAssigneeInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVerifiedByInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutClosedByInput
+  woTasksDone?: Prisma.WoTaskUncheckedCreateNestedManyWithoutDoneByInput
+  woAttachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutActorInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutDecidedByInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutAssignedToInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingRequestedByInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingChiefApprovedByInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutPendingBmApprovedByInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutUpdatedByInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSessionEventsInput = {
@@ -2875,6 +9096,27 @@ export type UserUpdateWithoutSessionEventsInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionEventsInput = {
@@ -2905,6 +9147,27 @@ export type UserUncheckedUpdateWithoutSessionEventsInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -2950,6 +9213,27 @@ export type UserUpdateWithoutRoleInput = {
   assetsCreated?: Prisma.AssetUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -2980,6 +9264,27 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   assetsCreated?: Prisma.AssetUncheckedUpdateManyWithoutCreatedByNestedInput
   assetsUpdated?: Prisma.AssetUncheckedUpdateManyWithoutUpdatedByNestedInput
   assetsRetireRequested?: Prisma.AssetUncheckedUpdateManyWithoutRetireRequestedByNestedInput
+  workRequestsCreated?: Prisma.WorkRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workRequestsTriaged?: Prisma.WorkRequestUncheckedUpdateManyWithoutTriagedByNestedInput
+  workRequestsConverted?: Prisma.WorkRequestUncheckedUpdateManyWithoutConvertedByNestedInput
+  wrAttachments?: Prisma.WrAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  workOrdersAssigned?: Prisma.WorkOrderUncheckedUpdateManyWithoutAssigneeNestedInput
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  workOrdersVerified?: Prisma.WorkOrderUncheckedUpdateManyWithoutVerifiedByNestedInput
+  workOrdersClosed?: Prisma.WorkOrderUncheckedUpdateManyWithoutClosedByNestedInput
+  woTasksDone?: Prisma.WoTaskUncheckedUpdateManyWithoutDoneByNestedInput
+  woAttachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  woStatusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutActorNestedInput
+  woApprovalsDecided?: Prisma.WoApprovalUncheckedUpdateManyWithoutDecidedByNestedInput
+  pmTemplatesCreated?: Prisma.PmTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmTemplatesUpdated?: Prisma.PmTemplateUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmSchedulesAssigned?: Prisma.PmScheduleUncheckedUpdateManyWithoutAssignedToNestedInput
+  pmSchedulesPendingRequested?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingRequestedByNestedInput
+  pmSchedulesChiefApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingChiefApprovedByNestedInput
+  pmSchedulesBmApproved?: Prisma.PmScheduleUncheckedUpdateManyWithoutPendingBmApprovedByNestedInput
+  pmSchedulesCreated?: Prisma.PmScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  pmSchedulesUpdated?: Prisma.PmScheduleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  pmScheduleLogs?: Prisma.PmScheduleLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -3016,6 +9321,27 @@ export type UserCountOutputType = {
   assetsCreated: number
   assetsUpdated: number
   assetsRetireRequested: number
+  workRequestsCreated: number
+  workRequestsTriaged: number
+  workRequestsConverted: number
+  wrAttachments: number
+  workOrdersAssigned: number
+  workOrdersCreated: number
+  workOrdersVerified: number
+  workOrdersClosed: number
+  woTasksDone: number
+  woAttachments: number
+  woStatusLogs: number
+  woApprovalsDecided: number
+  pmTemplatesCreated: number
+  pmTemplatesUpdated: number
+  pmSchedulesAssigned: number
+  pmSchedulesPendingRequested: number
+  pmSchedulesChiefApproved: number
+  pmSchedulesBmApproved: number
+  pmSchedulesCreated: number
+  pmSchedulesUpdated: number
+  pmScheduleLogs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3031,6 +9357,27 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assetsCreated?: boolean | UserCountOutputTypeCountAssetsCreatedArgs
   assetsUpdated?: boolean | UserCountOutputTypeCountAssetsUpdatedArgs
   assetsRetireRequested?: boolean | UserCountOutputTypeCountAssetsRetireRequestedArgs
+  workRequestsCreated?: boolean | UserCountOutputTypeCountWorkRequestsCreatedArgs
+  workRequestsTriaged?: boolean | UserCountOutputTypeCountWorkRequestsTriagedArgs
+  workRequestsConverted?: boolean | UserCountOutputTypeCountWorkRequestsConvertedArgs
+  wrAttachments?: boolean | UserCountOutputTypeCountWrAttachmentsArgs
+  workOrdersAssigned?: boolean | UserCountOutputTypeCountWorkOrdersAssignedArgs
+  workOrdersCreated?: boolean | UserCountOutputTypeCountWorkOrdersCreatedArgs
+  workOrdersVerified?: boolean | UserCountOutputTypeCountWorkOrdersVerifiedArgs
+  workOrdersClosed?: boolean | UserCountOutputTypeCountWorkOrdersClosedArgs
+  woTasksDone?: boolean | UserCountOutputTypeCountWoTasksDoneArgs
+  woAttachments?: boolean | UserCountOutputTypeCountWoAttachmentsArgs
+  woStatusLogs?: boolean | UserCountOutputTypeCountWoStatusLogsArgs
+  woApprovalsDecided?: boolean | UserCountOutputTypeCountWoApprovalsDecidedArgs
+  pmTemplatesCreated?: boolean | UserCountOutputTypeCountPmTemplatesCreatedArgs
+  pmTemplatesUpdated?: boolean | UserCountOutputTypeCountPmTemplatesUpdatedArgs
+  pmSchedulesAssigned?: boolean | UserCountOutputTypeCountPmSchedulesAssignedArgs
+  pmSchedulesPendingRequested?: boolean | UserCountOutputTypeCountPmSchedulesPendingRequestedArgs
+  pmSchedulesChiefApproved?: boolean | UserCountOutputTypeCountPmSchedulesChiefApprovedArgs
+  pmSchedulesBmApproved?: boolean | UserCountOutputTypeCountPmSchedulesBmApprovedArgs
+  pmSchedulesCreated?: boolean | UserCountOutputTypeCountPmSchedulesCreatedArgs
+  pmSchedulesUpdated?: boolean | UserCountOutputTypeCountPmSchedulesUpdatedArgs
+  pmScheduleLogs?: boolean | UserCountOutputTypeCountPmScheduleLogsArgs
 }
 
 /**
@@ -3127,6 +9474,153 @@ export type UserCountOutputTypeCountAssetsRetireRequestedArgs<ExtArgs extends ru
   where?: Prisma.AssetWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkRequestsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkRequestsTriagedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkRequestsConvertedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWrAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WrAttachmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkOrdersAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkOrdersCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkOrdersVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkOrdersClosedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWoTasksDoneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWoAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoAttachmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWoStatusLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoStatusLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWoApprovalsDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoApprovalWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmTemplatesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmTemplateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmTemplatesUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmTemplateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesPendingRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesChiefApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesBmApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmSchedulesUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPmScheduleLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmScheduleLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3158,6 +9652,27 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assetsCreated?: boolean | Prisma.User$assetsCreatedArgs<ExtArgs>
   assetsUpdated?: boolean | Prisma.User$assetsUpdatedArgs<ExtArgs>
   assetsRetireRequested?: boolean | Prisma.User$assetsRetireRequestedArgs<ExtArgs>
+  workRequestsCreated?: boolean | Prisma.User$workRequestsCreatedArgs<ExtArgs>
+  workRequestsTriaged?: boolean | Prisma.User$workRequestsTriagedArgs<ExtArgs>
+  workRequestsConverted?: boolean | Prisma.User$workRequestsConvertedArgs<ExtArgs>
+  wrAttachments?: boolean | Prisma.User$wrAttachmentsArgs<ExtArgs>
+  workOrdersAssigned?: boolean | Prisma.User$workOrdersAssignedArgs<ExtArgs>
+  workOrdersCreated?: boolean | Prisma.User$workOrdersCreatedArgs<ExtArgs>
+  workOrdersVerified?: boolean | Prisma.User$workOrdersVerifiedArgs<ExtArgs>
+  workOrdersClosed?: boolean | Prisma.User$workOrdersClosedArgs<ExtArgs>
+  woTasksDone?: boolean | Prisma.User$woTasksDoneArgs<ExtArgs>
+  woAttachments?: boolean | Prisma.User$woAttachmentsArgs<ExtArgs>
+  woStatusLogs?: boolean | Prisma.User$woStatusLogsArgs<ExtArgs>
+  woApprovalsDecided?: boolean | Prisma.User$woApprovalsDecidedArgs<ExtArgs>
+  pmTemplatesCreated?: boolean | Prisma.User$pmTemplatesCreatedArgs<ExtArgs>
+  pmTemplatesUpdated?: boolean | Prisma.User$pmTemplatesUpdatedArgs<ExtArgs>
+  pmSchedulesAssigned?: boolean | Prisma.User$pmSchedulesAssignedArgs<ExtArgs>
+  pmSchedulesPendingRequested?: boolean | Prisma.User$pmSchedulesPendingRequestedArgs<ExtArgs>
+  pmSchedulesChiefApproved?: boolean | Prisma.User$pmSchedulesChiefApprovedArgs<ExtArgs>
+  pmSchedulesBmApproved?: boolean | Prisma.User$pmSchedulesBmApprovedArgs<ExtArgs>
+  pmSchedulesCreated?: boolean | Prisma.User$pmSchedulesCreatedArgs<ExtArgs>
+  pmSchedulesUpdated?: boolean | Prisma.User$pmSchedulesUpdatedArgs<ExtArgs>
+  pmScheduleLogs?: boolean | Prisma.User$pmScheduleLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3231,6 +9746,27 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assetsCreated?: boolean | Prisma.User$assetsCreatedArgs<ExtArgs>
   assetsUpdated?: boolean | Prisma.User$assetsUpdatedArgs<ExtArgs>
   assetsRetireRequested?: boolean | Prisma.User$assetsRetireRequestedArgs<ExtArgs>
+  workRequestsCreated?: boolean | Prisma.User$workRequestsCreatedArgs<ExtArgs>
+  workRequestsTriaged?: boolean | Prisma.User$workRequestsTriagedArgs<ExtArgs>
+  workRequestsConverted?: boolean | Prisma.User$workRequestsConvertedArgs<ExtArgs>
+  wrAttachments?: boolean | Prisma.User$wrAttachmentsArgs<ExtArgs>
+  workOrdersAssigned?: boolean | Prisma.User$workOrdersAssignedArgs<ExtArgs>
+  workOrdersCreated?: boolean | Prisma.User$workOrdersCreatedArgs<ExtArgs>
+  workOrdersVerified?: boolean | Prisma.User$workOrdersVerifiedArgs<ExtArgs>
+  workOrdersClosed?: boolean | Prisma.User$workOrdersClosedArgs<ExtArgs>
+  woTasksDone?: boolean | Prisma.User$woTasksDoneArgs<ExtArgs>
+  woAttachments?: boolean | Prisma.User$woAttachmentsArgs<ExtArgs>
+  woStatusLogs?: boolean | Prisma.User$woStatusLogsArgs<ExtArgs>
+  woApprovalsDecided?: boolean | Prisma.User$woApprovalsDecidedArgs<ExtArgs>
+  pmTemplatesCreated?: boolean | Prisma.User$pmTemplatesCreatedArgs<ExtArgs>
+  pmTemplatesUpdated?: boolean | Prisma.User$pmTemplatesUpdatedArgs<ExtArgs>
+  pmSchedulesAssigned?: boolean | Prisma.User$pmSchedulesAssignedArgs<ExtArgs>
+  pmSchedulesPendingRequested?: boolean | Prisma.User$pmSchedulesPendingRequestedArgs<ExtArgs>
+  pmSchedulesChiefApproved?: boolean | Prisma.User$pmSchedulesChiefApprovedArgs<ExtArgs>
+  pmSchedulesBmApproved?: boolean | Prisma.User$pmSchedulesBmApprovedArgs<ExtArgs>
+  pmSchedulesCreated?: boolean | Prisma.User$pmSchedulesCreatedArgs<ExtArgs>
+  pmSchedulesUpdated?: boolean | Prisma.User$pmSchedulesUpdatedArgs<ExtArgs>
+  pmScheduleLogs?: boolean | Prisma.User$pmScheduleLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3258,6 +9794,27 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assetsCreated: Prisma.$AssetPayload<ExtArgs>[]
     assetsUpdated: Prisma.$AssetPayload<ExtArgs>[]
     assetsRetireRequested: Prisma.$AssetPayload<ExtArgs>[]
+    workRequestsCreated: Prisma.$WorkRequestPayload<ExtArgs>[]
+    workRequestsTriaged: Prisma.$WorkRequestPayload<ExtArgs>[]
+    workRequestsConverted: Prisma.$WorkRequestPayload<ExtArgs>[]
+    wrAttachments: Prisma.$WrAttachmentPayload<ExtArgs>[]
+    workOrdersAssigned: Prisma.$WorkOrderPayload<ExtArgs>[]
+    workOrdersCreated: Prisma.$WorkOrderPayload<ExtArgs>[]
+    workOrdersVerified: Prisma.$WorkOrderPayload<ExtArgs>[]
+    workOrdersClosed: Prisma.$WorkOrderPayload<ExtArgs>[]
+    woTasksDone: Prisma.$WoTaskPayload<ExtArgs>[]
+    woAttachments: Prisma.$WoAttachmentPayload<ExtArgs>[]
+    woStatusLogs: Prisma.$WoStatusLogPayload<ExtArgs>[]
+    woApprovalsDecided: Prisma.$WoApprovalPayload<ExtArgs>[]
+    pmTemplatesCreated: Prisma.$PmTemplatePayload<ExtArgs>[]
+    pmTemplatesUpdated: Prisma.$PmTemplatePayload<ExtArgs>[]
+    pmSchedulesAssigned: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmSchedulesPendingRequested: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmSchedulesChiefApproved: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmSchedulesBmApproved: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmSchedulesCreated: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmSchedulesUpdated: Prisma.$PmSchedulePayload<ExtArgs>[]
+    pmScheduleLogs: Prisma.$PmScheduleLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -3683,6 +10240,27 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assetsCreated<T extends Prisma.User$assetsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assetsUpdated<T extends Prisma.User$assetsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assetsRetireRequested<T extends Prisma.User$assetsRetireRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsRetireRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workRequestsCreated<T extends Prisma.User$workRequestsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workRequestsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workRequestsTriaged<T extends Prisma.User$workRequestsTriagedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workRequestsTriagedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workRequestsConverted<T extends Prisma.User$workRequestsConvertedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workRequestsConvertedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wrAttachments<T extends Prisma.User$wrAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$wrAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WrAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workOrdersAssigned<T extends Prisma.User$workOrdersAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workOrdersAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workOrdersCreated<T extends Prisma.User$workOrdersCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workOrdersCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workOrdersVerified<T extends Prisma.User$workOrdersVerifiedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workOrdersVerifiedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workOrdersClosed<T extends Prisma.User$workOrdersClosedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workOrdersClosedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  woTasksDone<T extends Prisma.User$woTasksDoneArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$woTasksDoneArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  woAttachments<T extends Prisma.User$woAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$woAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  woStatusLogs<T extends Prisma.User$woStatusLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$woStatusLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoStatusLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  woApprovalsDecided<T extends Prisma.User$woApprovalsDecidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$woApprovalsDecidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmTemplatesCreated<T extends Prisma.User$pmTemplatesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmTemplatesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmTemplatesUpdated<T extends Prisma.User$pmTemplatesUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmTemplatesUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesAssigned<T extends Prisma.User$pmSchedulesAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesPendingRequested<T extends Prisma.User$pmSchedulesPendingRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesPendingRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesChiefApproved<T extends Prisma.User$pmSchedulesChiefApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesChiefApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesBmApproved<T extends Prisma.User$pmSchedulesBmApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesBmApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesCreated<T extends Prisma.User$pmSchedulesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmSchedulesUpdated<T extends Prisma.User$pmSchedulesUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmSchedulesUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmScheduleLogs<T extends Prisma.User$pmScheduleLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pmScheduleLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmScheduleLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4450,6 +11028,510 @@ export type User$assetsRetireRequestedArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * User.workRequestsCreated
+ */
+export type User$workRequestsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkRequest
+   */
+  select?: Prisma.WorkRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkRequest
+   */
+  omit?: Prisma.WorkRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkRequestInclude<ExtArgs> | null
+  where?: Prisma.WorkRequestWhereInput
+  orderBy?: Prisma.WorkRequestOrderByWithRelationInput | Prisma.WorkRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WorkRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkRequestScalarFieldEnum | Prisma.WorkRequestScalarFieldEnum[]
+}
+
+/**
+ * User.workRequestsTriaged
+ */
+export type User$workRequestsTriagedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkRequest
+   */
+  select?: Prisma.WorkRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkRequest
+   */
+  omit?: Prisma.WorkRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkRequestInclude<ExtArgs> | null
+  where?: Prisma.WorkRequestWhereInput
+  orderBy?: Prisma.WorkRequestOrderByWithRelationInput | Prisma.WorkRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WorkRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkRequestScalarFieldEnum | Prisma.WorkRequestScalarFieldEnum[]
+}
+
+/**
+ * User.workRequestsConverted
+ */
+export type User$workRequestsConvertedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkRequest
+   */
+  select?: Prisma.WorkRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkRequest
+   */
+  omit?: Prisma.WorkRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkRequestInclude<ExtArgs> | null
+  where?: Prisma.WorkRequestWhereInput
+  orderBy?: Prisma.WorkRequestOrderByWithRelationInput | Prisma.WorkRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WorkRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkRequestScalarFieldEnum | Prisma.WorkRequestScalarFieldEnum[]
+}
+
+/**
+ * User.wrAttachments
+ */
+export type User$wrAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WrAttachment
+   */
+  select?: Prisma.WrAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WrAttachment
+   */
+  omit?: Prisma.WrAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WrAttachmentInclude<ExtArgs> | null
+  where?: Prisma.WrAttachmentWhereInput
+  orderBy?: Prisma.WrAttachmentOrderByWithRelationInput | Prisma.WrAttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.WrAttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WrAttachmentScalarFieldEnum | Prisma.WrAttachmentScalarFieldEnum[]
+}
+
+/**
+ * User.workOrdersAssigned
+ */
+export type User$workOrdersAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+  orderBy?: Prisma.WorkOrderOrderByWithRelationInput | Prisma.WorkOrderOrderByWithRelationInput[]
+  cursor?: Prisma.WorkOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+}
+
+/**
+ * User.workOrdersCreated
+ */
+export type User$workOrdersCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+  orderBy?: Prisma.WorkOrderOrderByWithRelationInput | Prisma.WorkOrderOrderByWithRelationInput[]
+  cursor?: Prisma.WorkOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+}
+
+/**
+ * User.workOrdersVerified
+ */
+export type User$workOrdersVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+  orderBy?: Prisma.WorkOrderOrderByWithRelationInput | Prisma.WorkOrderOrderByWithRelationInput[]
+  cursor?: Prisma.WorkOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+}
+
+/**
+ * User.workOrdersClosed
+ */
+export type User$workOrdersClosedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+  orderBy?: Prisma.WorkOrderOrderByWithRelationInput | Prisma.WorkOrderOrderByWithRelationInput[]
+  cursor?: Prisma.WorkOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkOrderScalarFieldEnum | Prisma.WorkOrderScalarFieldEnum[]
+}
+
+/**
+ * User.woTasksDone
+ */
+export type User$woTasksDoneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoTask
+   */
+  select?: Prisma.WoTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoTask
+   */
+  omit?: Prisma.WoTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoTaskInclude<ExtArgs> | null
+  where?: Prisma.WoTaskWhereInput
+  orderBy?: Prisma.WoTaskOrderByWithRelationInput | Prisma.WoTaskOrderByWithRelationInput[]
+  cursor?: Prisma.WoTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoTaskScalarFieldEnum | Prisma.WoTaskScalarFieldEnum[]
+}
+
+/**
+ * User.woAttachments
+ */
+export type User$woAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoAttachment
+   */
+  select?: Prisma.WoAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoAttachment
+   */
+  omit?: Prisma.WoAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoAttachmentInclude<ExtArgs> | null
+  where?: Prisma.WoAttachmentWhereInput
+  orderBy?: Prisma.WoAttachmentOrderByWithRelationInput | Prisma.WoAttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.WoAttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoAttachmentScalarFieldEnum | Prisma.WoAttachmentScalarFieldEnum[]
+}
+
+/**
+ * User.woStatusLogs
+ */
+export type User$woStatusLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoStatusLog
+   */
+  select?: Prisma.WoStatusLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoStatusLog
+   */
+  omit?: Prisma.WoStatusLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoStatusLogInclude<ExtArgs> | null
+  where?: Prisma.WoStatusLogWhereInput
+  orderBy?: Prisma.WoStatusLogOrderByWithRelationInput | Prisma.WoStatusLogOrderByWithRelationInput[]
+  cursor?: Prisma.WoStatusLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoStatusLogScalarFieldEnum | Prisma.WoStatusLogScalarFieldEnum[]
+}
+
+/**
+ * User.woApprovalsDecided
+ */
+export type User$woApprovalsDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoApproval
+   */
+  select?: Prisma.WoApprovalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoApproval
+   */
+  omit?: Prisma.WoApprovalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoApprovalInclude<ExtArgs> | null
+  where?: Prisma.WoApprovalWhereInput
+  orderBy?: Prisma.WoApprovalOrderByWithRelationInput | Prisma.WoApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.WoApprovalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoApprovalScalarFieldEnum | Prisma.WoApprovalScalarFieldEnum[]
+}
+
+/**
+ * User.pmTemplatesCreated
+ */
+export type User$pmTemplatesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmTemplate
+   */
+  select?: Prisma.PmTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmTemplate
+   */
+  omit?: Prisma.PmTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmTemplateInclude<ExtArgs> | null
+  where?: Prisma.PmTemplateWhereInput
+  orderBy?: Prisma.PmTemplateOrderByWithRelationInput | Prisma.PmTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.PmTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmTemplateScalarFieldEnum | Prisma.PmTemplateScalarFieldEnum[]
+}
+
+/**
+ * User.pmTemplatesUpdated
+ */
+export type User$pmTemplatesUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmTemplate
+   */
+  select?: Prisma.PmTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmTemplate
+   */
+  omit?: Prisma.PmTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmTemplateInclude<ExtArgs> | null
+  where?: Prisma.PmTemplateWhereInput
+  orderBy?: Prisma.PmTemplateOrderByWithRelationInput | Prisma.PmTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.PmTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmTemplateScalarFieldEnum | Prisma.PmTemplateScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesAssigned
+ */
+export type User$pmSchedulesAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesPendingRequested
+ */
+export type User$pmSchedulesPendingRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesChiefApproved
+ */
+export type User$pmSchedulesChiefApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesBmApproved
+ */
+export type User$pmSchedulesBmApprovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesCreated
+ */
+export type User$pmSchedulesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmSchedulesUpdated
+ */
+export type User$pmSchedulesUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmSchedule
+   */
+  select?: Prisma.PmScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmSchedule
+   */
+  omit?: Prisma.PmScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleWhereInput
+  orderBy?: Prisma.PmScheduleOrderByWithRelationInput | Prisma.PmScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.pmScheduleLogs
+ */
+export type User$pmScheduleLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmScheduleLog
+   */
+  select?: Prisma.PmScheduleLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmScheduleLog
+   */
+  omit?: Prisma.PmScheduleLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmScheduleLogInclude<ExtArgs> | null
+  where?: Prisma.PmScheduleLogWhereInput
+  orderBy?: Prisma.PmScheduleLogOrderByWithRelationInput | Prisma.PmScheduleLogOrderByWithRelationInput[]
+  cursor?: Prisma.PmScheduleLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmScheduleLogScalarFieldEnum | Prisma.PmScheduleLogScalarFieldEnum[]
 }
 
 /**

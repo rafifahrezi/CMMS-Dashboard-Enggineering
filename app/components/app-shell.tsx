@@ -7,9 +7,9 @@ import type { AuthContext } from "@/lib/types/auth";
 const menu = [
   { label: "Dashboard", href: "/", icon: "⌂", permission: "dashboard.view" },
   { label: "Asset Management", href: "/assets", icon: "▣", permission: "asset.view" },
-  { label: "Maintenance", href: "/maintenance", icon: "↻", permission: "maintenance.view" },
-  { label: "Work Request", href: "/work-request", icon: "◫", permission: "work_request.view" },
-  { label: "Work Order", href: "/work-order", icon: "✓", permission: "work_order.view" },
+  { label: "Maintenance", href: "/maintenance", icon: "↻", permission: "pm:read" },
+  { label: "Work Request", href: "/work-request", icon: "◫", permission: "wr:read" },
+  { label: "Work Order", href: "/work-order", icon: "✓", permission: "wo:read" },
   { label: "Inventory", href: "/inventory", icon: "▤", permission: "inventory.view" },
   { label: "Report", href: "/report", icon: "▥", permission: "report.view" },
   { label: "Master Data", href: "/master-data", icon: "⚙", permission: "master_data.view" },

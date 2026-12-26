@@ -795,8 +795,8 @@ test("AUTHZ-T07/T09/T11: user administration guards, scope validation, audit log
   assert.ok(beforeCtx);
   assert.deepEqual(beforeCtx.buildingIds, [b2]);
   assert.equal(beforeCtx.role, "TECHNICIAN");
-  assert.equal(hasPermission(beforeCtx, "work_order.close"), false);
-  assert.equal(hasPermission(beforeCtx, "work_order.execute"), true);
+  assert.equal(hasPermission(beforeCtx, "wo:close"), false);
+  assert.equal(hasPermission(beforeCtx, "wo:execute"), true);
 
   // Admin cannot disable self; disabling a user revokes sessions + audits.
   assert.deepEqual(await setUserActive(adminCtx, admin.id, false), {
@@ -901,24 +901,24 @@ test("AUTHZ-T01/T09/T12/T13/T15/T24: DB asset queries apply building/family scop
 test("AUTHZ-T16/T18/T20/T23: role/permission checks deny by default for every role", async () => {
   const expected: Record<RoleCode, { allowed: string[]; denied: string[] }> = {
     ADMIN: {
-      allowed: ["user.create", "user.role.assign", "asset.export", "work_order.correct"],
-      denied: ["work_order.execute", "work_order.verify", "work_order.close", "work_order.approve"],
+      allowed: ["user.create", "user.role.assign", "asset.export", "wo:correct"],
+      denied: ["wo:execute", "wo:verify", "wo:close", "wo:approve"],
     },
     CHIEF: {
-      allowed: ["work_order.approve", "work_order.close", "asset.export", "inventory.adjust.approve"],
-      denied: ["user.create", "user.role.assign", "user.disable", "work_order.execute"],
+      allowed: ["wo:approve", "wo:close", "wo:close-any", "asset.export", "inventory.adjust.approve"],
+      denied: ["user.create", "user.role.assign", "user.disable", "wo:execute"],
     },
     BUILDING_MANAGER: {
-      allowed: ["work_order.approve", "asset.export", "work_request.approve"],
-      denied: ["user.create", "work_order.close", "work_order.verify", "work_order.execute", "asset.update"],
+      allowed: ["wo:approve", "asset.export", "work_request.approve"],
+      denied: ["user.create", "wo:close", "wo:verify", "wo:execute", "wo:create", "asset.update"],
     },
     SUPERVISOR: {
-      allowed: ["work_order.approve", "work_order.close", "work_order.verify", "asset.create"],
-      denied: ["user.create", "asset.export", "inventory.adjust.approve", "work_order.execute"],
+      allowed: ["wo:close", "wo:verify", "wo:create", "wo:assign", "asset.create"],
+      denied: ["user.create", "asset.export", "inventory.adjust.approve", "wo:execute", "wo:approve", "wo:close-any", "wo:cancel-any"],
     },
     TECHNICIAN: {
-      allowed: ["asset.view", "work_order.view", "work_order.execute"],
-      denied: ["asset.export", "asset.create", "work_order.close", "work_order.verify", "work_order.approve", "user.view"],
+      allowed: ["asset.view", "wo:read", "wo:execute"],
+      denied: ["asset.export", "asset.create", "wo:close", "wo:verify", "wo:approve", "wo:cost-read", "user.view"],
     },
   };
 

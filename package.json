@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "prisma generate && next dev",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma skills sync || exit 0",
     "seed": "tsx prisma/seed.ts",
     "test:security": "node --import tsx --test tests/security/authn.test.ts tests/security/authz.test.ts tests/security/assets.test.ts tests/security/users-unit.test.ts tests/security/master-data-unit.test.ts",
-    "test:integration": "node --import tsx --test tests/security/auth-integration.test.ts tests/security/master-data.test.ts tests/security/assets-integration.test.ts"
+    "test:integration": "node --import tsx --test tests/security/auth-integration.test.ts tests/security/master-data.test.ts tests/security/assets-integration.test.ts tests/security/wo-integration.test.ts tests/security/pm-integration.test.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

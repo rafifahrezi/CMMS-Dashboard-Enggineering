@@ -3,9 +3,11 @@ import { prisma } from "@/lib/prisma";
 import { canAccessBuilding, hasPermission } from "@/lib/authorization/access-control";
 import { recordAudit } from "@/lib/security/audit";
 import type { AuditMeta } from "@/lib/security/request-meta";
+import { countOpenWorkOrders } from "@/lib/work-orders/queries";
 import type { AuthContext } from "@/lib/types/auth";
 import {
   NEXT_STATUS,
+  SELECTABLE_STATUSES,
   isReservedCode,
   isValidAssetCode,
   normalizeCode,
@@ -37,7 +39,8 @@ export type AssetErrorCode =
   | "INVALID_TRANSITION"
   | "RETIRE_REQUEST_EXISTS"
   | "NO_RETIRE_REQUEST"
-  | "EXPORT_LIMIT";
+  | "EXPORT_LIMIT"
+  | "HAS_OPEN_WORK";
 
 export type AssetFailure = {
   ok: false;
@@ -61,6 +64,7 @@ const ERROR_STATUS: Record<AssetErrorCode, number> = {
   RETIRE_REQUEST_EXISTS: 409,
   NO_RETIRE_REQUEST: 409,
   EXPORT_LIMIT: 422,
+  HAS_OPEN_WORK: 409,
 };
 
 export function assetErrorResponse(result: AssetFailure): Response {
@@ -1015,6 +1019,12 @@ export async function updateAsset(
         if (!canAccessBuilding(actor, changed.buildingId)) {
           return fail("FORBIDDEN", "Gedung tujuan di luar scope akses Anda");
         }
+        if ((await countOpenWorkOrders(tx, existing.id)) > 0) {
+          return fail(
+            "HAS_OPEN_WORK",
+            "Aset masih memiliki Work Order terbuka dan tidak dapat dipindah gedung",
+          );
+        }
       }
 
       const location: LocationValues = {
@@ -1115,7 +1125,12 @@ export async function changeStatus(
         );
       }
       if (input.to === "RETIRED") {
-        // TODO(WO/PM): reject retirement when the asset has open work orders or active PM schedules.
+        if ((await countOpenWorkOrders(tx, existing.id)) > 0) {
+          return fail(
+            "HAS_OPEN_WORK",
+            "Aset masih memiliki Work Order terbuka dan tidak dapat dipensiunkan",
+          );
+        }
       }
       const now = new Date();
       const data: Prisma.AssetUncheckedUpdateManyInput = {
@@ -1324,4 +1339,86 @@ export async function countMasterAssetUsage(
     tx.asset.count({ where }),
   ]);
   return { activeAssets, totalAssets };
+}
+
+// ---------------------------------------------------------------------------
+// Selectable asset helpers for Work Request
+// ---------------------------------------------------------------------------
+
+/** Assets from WR/WO/PM modules share SELECTABLE_STATUSES (ACTIVE, OUT_OF_SERVICE). */
+const WR_SELECTABLE_STATUSES = SELECTABLE_STATUSES;
+
+/**
+ * Return a selectable asset inside the actor's scope, or null when the asset
+ * does not exist, is out of scope, or is not selectable.
+ */
+export async function getSelectableAsset(
+  actor: AuthContext,
+  assetId: number,
+): Promise<{ id: number; assetCode: string; assetName: string; buildingId: number; status: AssetStatusValue } | null> {
+  if (!hasPermission(actor, "asset.read")) return null;
+  const scope = assetScope(actor);
+  return prisma.asset.findFirst({
+    where: {
+      AND: [
+        { id: assetId, status: { in: [...WR_SELECTABLE_STATUSES] } },
+        scope,
+      ],
+    },
+    select: {
+      id: true,
+      assetCode: true,
+      assetName: true,
+      buildingId: true,
+      status: true,
+    },
+  });
+}
+
+/** Search selectable assets for WR creation (requires floorId). */
+export async function searchSelectableAssets(
+  actor: AuthContext,
+  options: { buildingId: number; floorId: number; roomId?: number | null; q?: string },
+): Promise<{ id: number; assetCode: string; assetName: string; typeName: string; roomName: string | null }[]> {
+  if (!hasPermission(actor, "asset.read")) return [];
+  const { buildingId, floorId, roomId, q } = options;
+  const scope = assetScope(actor);
+  const where: Prisma.AssetWhereInput = {
+    AND: [
+      {
+        status: { in: [...WR_SELECTABLE_STATUSES] },
+        buildingId,
+        floorId,
+        ...(roomId !== undefined && roomId !== null ? { roomId } : {}),
+        ...(q
+          ? {
+              OR: [
+                { assetCode: { contains: q, mode: "insensitive" } },
+                { assetName: { contains: q, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+      },
+      scope,
+    ],
+  };
+  const rows = await prisma.asset.findMany({
+    where,
+    select: {
+      id: true,
+      assetCode: true,
+      assetName: true,
+      equipmentType: { select: { equipmentTypeName: true } },
+      room: { select: { roomName: true } },
+    },
+    orderBy: { assetCode: "asc" },
+    take: 20,
+  });
+  return rows.map((row) => ({
+    id: row.id,
+    assetCode: row.assetCode,
+    assetName: row.assetName,
+    typeName: row.equipmentType.equipmentTypeName,
+    roomName: row.room?.roomName ?? null,
+  }));
 }

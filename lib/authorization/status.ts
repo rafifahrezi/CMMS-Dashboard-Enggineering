@@ -26,29 +26,29 @@ const TRANSITIONS: Record<
   Partial<Record<WorkOrderStatus, TransitionRule>>
 > = {
   OPEN: {
-    ASSIGNED: { permission: "work_order.assign" },
+    ASSIGNED: { permission: "wo:assign" },
   },
   ASSIGNED: {
-    IN_PROGRESS: { permission: "work_order.execute", requiresAssignee: true },
+    IN_PROGRESS: { permission: "wo:execute", requiresAssignee: true },
   },
   IN_PROGRESS: {
     WAITING_PART: {
-      permission: "work_order.execute",
+      permission: "wo:execute",
       requiresAssignee: true,
     },
-    DONE: { permission: "work_order.execute", requiresAssignee: true },
+    DONE: { permission: "wo:execute", requiresAssignee: true },
   },
   WAITING_PART: {
     IN_PROGRESS: {
-      permission: "work_order.execute",
+      permission: "wo:execute",
       requiresAssignee: true,
     },
   },
   DONE: {
-    VERIFIED: { permission: "work_order.verify" },
+    VERIFIED: { permission: "wo:verify" },
   },
   VERIFIED: {
-    CLOSED: { permission: "work_order.close" },
+    CLOSED: { permission: "wo:close" },
   },
 };
 
@@ -79,7 +79,7 @@ export function canTransitionWorkOrder(
   }
 
   if (input.from === "CLOSED") {
-    if (!hasPermission(ctx, "work_order.correct")) {
+    if (!hasPermission(ctx, "wo:correct")) {
       return { allowed: false, reason: "CLOSED_WORK_ORDER_IMMUTABLE" };
     }
     if (!input.reason || input.reason.trim().length === 0) {
@@ -117,7 +117,7 @@ export function canModifyClosedWorkOrder(
   reason: string | null | undefined,
 ): TransitionDecision {
   if (!ctx) return { allowed: false, reason: "UNAUTHENTICATED" };
-  if (!hasPermission(ctx, "work_order.correct")) {
+  if (!hasPermission(ctx, "wo:correct")) {
     return { allowed: false, reason: "CLOSED_WORK_ORDER_IMMUTABLE" };
   }
   if (!reason || reason.trim().length === 0) {

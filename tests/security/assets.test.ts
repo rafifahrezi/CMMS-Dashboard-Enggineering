@@ -86,7 +86,7 @@ import {
   ASSET_CSV_COLUMNS,
   escapeCell,
   toCsv,
-} from "../../lib/assets/csv";
+} from "../../lib/csv";
 import {
   NEXT_STATUS,
   SELECTABLE_STATUSES,

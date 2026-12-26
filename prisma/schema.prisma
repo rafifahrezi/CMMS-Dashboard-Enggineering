@@ -25,6 +25,9 @@ model Building {
   floors        Floor[]
   assets        Asset[]
   userBuildings UserBuilding[]
+  workRequests  WorkRequest[]
+  workOrders    WorkOrder[]
+  pmSchedules   PmSchedule[]
 
   @@map("buildings")
 }
@@ -40,9 +43,10 @@ model Floor {
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
-  building Building @relation(fields: [buildingId], references: [id], onDelete: Restrict)
-  rooms    Room[]
-  assets   Asset[]
+  building     Building      @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  rooms        Room[]
+  assets       Asset[]
+  workRequests WorkRequest[]
 
   @@unique([buildingId, floorCode])
   @@unique([id, buildingId])
@@ -61,8 +65,9 @@ model Room {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  floor  Floor   @relation(fields: [floorId], references: [id], onDelete: Restrict)
-  assets Asset[]
+  floor        Floor         @relation(fields: [floorId], references: [id], onDelete: Restrict)
+  assets       Asset[]
+  workRequests WorkRequest[]
 
   @@unique([floorId, roomName])
   @@unique([id, floorId])
@@ -94,7 +99,8 @@ model EquipmentType {
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 
-  assets Asset[]
+  assets      Asset[]
+  pmTemplates PmTemplate[]
 
   @@map("equipment_types")
 }
@@ -114,40 +120,43 @@ model Division {
 }
 
 model Asset {
-  id               Int         @id @default(autoincrement())
-  assetCode        String      @unique @map("asset_code")
-  assetName        String      @map("asset_name")
-  noAsset          String?     @map("no_asset")
-  equipmentTypeId  Int         @map("equipment_type_id")
-  categoryId       Int         @map("category_id")
-  divisionId       Int         @map("division_id")
-  buildingId       Int         @map("building_id")
-  floorId          Int         @map("floor_id")
-  roomId           Int?        @map("room_id")
-  status           AssetStatus @default(ACTIVE)
-  description      String?
-  manufacturer     String?
-  model            String?
-  serialNumber     String?     @map("serial_number")
-  installationDate DateTime?   @map("installation_date")
-  createdById         Int?      @map("created_by_id")
-  updatedById         Int?      @map("updated_by_id")
-  retiredAt           DateTime? @map("retired_at")
-  retireRequestedById Int?      @map("retire_requested_by_id")
-  retireRequestedAt   DateTime? @map("retire_requested_at")
-  retireRequestReason String?   @map("retire_request_reason")
-  createdAt        DateTime    @default(now()) @map("created_at")
-  updatedAt        DateTime    @updatedAt @map("updated_at")
+  id                  Int         @id @default(autoincrement())
+  assetCode           String      @unique @map("asset_code")
+  assetName           String      @map("asset_name")
+  noAsset             String?     @map("no_asset")
+  equipmentTypeId     Int         @map("equipment_type_id")
+  categoryId          Int         @map("category_id")
+  divisionId          Int         @map("division_id")
+  buildingId          Int         @map("building_id")
+  floorId             Int         @map("floor_id")
+  roomId              Int?        @map("room_id")
+  status              AssetStatus @default(ACTIVE)
+  description         String?
+  manufacturer        String?
+  model               String?
+  serialNumber        String?     @map("serial_number")
+  installationDate    DateTime?   @map("installation_date")
+  createdById         Int?        @map("created_by_id")
+  updatedById         Int?        @map("updated_by_id")
+  retiredAt           DateTime?   @map("retired_at")
+  retireRequestedById Int?        @map("retire_requested_by_id")
+  retireRequestedAt   DateTime?   @map("retire_requested_at")
+  retireRequestReason String?     @map("retire_request_reason")
+  createdAt           DateTime    @default(now()) @map("created_at")
+  updatedAt           DateTime    @updatedAt @map("updated_at")
 
-  equipmentType EquipmentType @relation(fields: [equipmentTypeId], references: [id], onDelete: Restrict)
-  category      AssetCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  division      Division      @relation(fields: [divisionId], references: [id], onDelete: Restrict)
-  building      Building      @relation(fields: [buildingId], references: [id], onDelete: Restrict)
-  floor         Floor         @relation(fields: [floorId], references: [id], onDelete: Restrict)
-  room          Room?         @relation(fields: [roomId], references: [id], onDelete: Restrict)
-  createdBy         User? @relation("AssetCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
-  updatedBy         User? @relation("AssetUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
-  retireRequestedBy User? @relation("AssetRetireReqBy", fields: [retireRequestedById], references: [id], onDelete: Restrict)
+  equipmentType     EquipmentType @relation(fields: [equipmentTypeId], references: [id], onDelete: Restrict)
+  category          AssetCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  division          Division      @relation(fields: [divisionId], references: [id], onDelete: Restrict)
+  building          Building      @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  floor             Floor         @relation(fields: [floorId], references: [id], onDelete: Restrict)
+  room              Room?         @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  createdBy         User?         @relation("AssetCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy         User?         @relation("AssetUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  retireRequestedBy User?         @relation("AssetRetireReqBy", fields: [retireRequestedById], references: [id], onDelete: Restrict)
+  workRequests      WorkRequest[]
+  workOrders        WorkOrder[]
+  pmSchedules       PmSchedule[]
 
   @@index([buildingId])
   @@index([buildingId, status])
@@ -161,6 +170,394 @@ model Asset {
   @@map("assets")
 }
 
+model WorkRequest {
+  id            Int        @id @default(autoincrement())
+  requesterId   Int        @map("requester_id")
+  buildingId    Int        @map("building_id")
+  floorId       Int        @map("floor_id")
+  roomId        Int?       @map("room_id")
+  assetId       Int?       @map("asset_id")
+  locationNote  String?    @map("location_note")
+  description   String
+  priority      WrPriority @default(MEDIUM)
+  status        WrStatus   @default(NEW)
+  decisionNote  String?    @map("decision_note")
+  triagedById   Int?       @map("triaged_by_id")
+  triagedAt     DateTime?  @map("triaged_at")
+  mergedIntoId  Int?       @map("merged_into_id")
+  convertedWoId Int?       @unique @map("converted_wo_id")
+  convertedById Int?       @map("converted_by_id")
+  convertedAt   DateTime?  @map("converted_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  requester   User           @relation("WrRequester", fields: [requesterId], references: [id], onDelete: Restrict)
+  triagedBy   User?          @relation("WrTriager", fields: [triagedById], references: [id], onDelete: Restrict)
+  convertedBy User?          @relation("WrConverter", fields: [convertedById], references: [id], onDelete: Restrict)
+  building    Building       @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  floor       Floor          @relation(fields: [floorId], references: [id], onDelete: Restrict)
+  room        Room?          @relation(fields: [roomId], references: [id], onDelete: Restrict)
+  asset       Asset?         @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  mergedInto  WorkRequest?   @relation("WrMerge", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  duplicates  WorkRequest[]  @relation("WrMerge")
+  attachments WrAttachment[]
+  convertedWo WorkOrder?     @relation("WoFromWr")
+
+  @@index([buildingId, status])
+  @@index([status, createdAt])
+  @@index([requesterId, createdAt])
+  @@index([assetId])
+  @@index([mergedIntoId])
+  @@map("work_requests")
+}
+
+model WrAttachment {
+  id           Int      @id @default(autoincrement())
+  wrId         Int      @map("wr_id")
+  storageKey   String   @unique @map("storage_key")
+  originalName String   @map("original_name")
+  mimeType     String   @map("mime_type")
+  sizeBytes    Int      @map("size_bytes")
+  uploadedById Int      @map("uploaded_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  wr         WorkRequest @relation(fields: [wrId], references: [id], onDelete: Restrict)
+  uploadedBy User        @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([wrId])
+  @@map("wr_attachments")
+}
+
+// ---------------------------------------------------------------------------
+// Work Order
+// ---------------------------------------------------------------------------
+
+enum WoType {
+  PM
+  CM
+  INSPECTION
+}
+
+enum WoPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum WoStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  WAITING_PART
+  DONE
+  VERIFIED
+  CLOSED
+  CANCELLED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum WoPhotoKind {
+  BEFORE
+  AFTER
+  OTHER
+}
+
+model WorkOrder {
+  id                Int        @id @default(autoincrement())
+  type              WoType
+  title             String
+  description       String?
+  assetId           Int        @map("asset_id")
+  buildingId        Int        @map("building_id")
+  wrId              Int?       @unique @map("wr_id")
+  pmScheduleId      Int?       @map("pm_schedule_id")
+  pmDueDate         DateTime?  @map("pm_due_date")
+  pmTemplateVersion String?    @map("pm_template_version")
+  assigneeId        Int?       @map("assignee_id")
+  createdById       Int        @map("created_by_id")
+  priority          WoPriority @default(MEDIUM)
+  status            WoStatus   @default(OPEN)
+  isEmergency       Boolean    @default(false) @map("is_emergency")
+  requiresShutdown  Boolean    @default(false) @map("requires_shutdown")
+  estimatedCost     Decimal?   @map("estimated_cost") @db.Decimal(14, 2)
+  actualCost        Decimal?   @map("actual_cost") @db.Decimal(14, 2)
+  dueAt             DateTime?  @map("due_at")
+  startedAt         DateTime?  @map("started_at")
+  doneAt            DateTime?  @map("done_at")
+  verifiedAt        DateTime?  @map("verified_at")
+  verifiedById      Int?       @map("verified_by_id")
+  closedAt          DateTime?  @map("closed_at")
+  closedById        Int?       @map("closed_by_id")
+  cancelledAt       DateTime?  @map("cancelled_at")
+  cancelReason      String?    @map("cancel_reason")
+  waitingReason     String?    @map("waiting_reason")
+  completionNote    String?    @map("completion_note")
+  reworkCount       Int        @default(0) @map("rework_count")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  asset       Asset          @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  building    Building       @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  wr          WorkRequest?   @relation("WoFromWr", fields: [wrId], references: [id], onDelete: Restrict)
+  pmSchedule  PmSchedule?    @relation("WoFromPm", fields: [pmScheduleId], references: [id], onDelete: Restrict)
+  assignee    User?          @relation("WoAssignee", fields: [assigneeId], references: [id], onDelete: Restrict)
+  createdBy   User           @relation("WoCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  verifiedBy  User?          @relation("WoVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  closedBy    User?          @relation("WoCloser", fields: [closedById], references: [id], onDelete: Restrict)
+  tasks       WoTask[]
+  attachments WoAttachment[]
+  statusLogs  WoStatusLog[]
+  approvals   WoApproval[]
+
+  @@unique([pmScheduleId, pmDueDate], map: "work_orders_pm_window_key")
+  @@index([buildingId, status])
+  @@index([assigneeId, status])
+  @@index([assetId, createdAt])
+  @@index([status, dueAt])
+  @@index([type, status])
+  @@map("work_orders")
+}
+
+model WoTask {
+  id          Int       @id @default(autoincrement())
+  woId        Int       @map("wo_id")
+  seq         Int
+  description String
+  isRequired  Boolean   @default(true) @map("is_required")
+  isDone      Boolean   @default(false) @map("is_done")
+  doneAt      DateTime? @map("done_at")
+  doneById    Int?      @map("done_by_id")
+  note        String?
+
+  wo     WorkOrder @relation(fields: [woId], references: [id], onDelete: Restrict)
+  doneBy User?     @relation("WoTaskDoneBy", fields: [doneById], references: [id], onDelete: Restrict)
+
+  @@unique([woId, seq])
+  @@map("wo_tasks")
+}
+
+model WoAttachment {
+  id           Int         @id @default(autoincrement())
+  woId         Int         @map("wo_id")
+  kind         WoPhotoKind
+  storageKey   String      @unique @map("storage_key")
+  originalName String      @map("original_name")
+  mimeType     String      @map("mime_type")
+  sizeBytes    Int         @map("size_bytes")
+  uploadedById Int         @map("uploaded_by_id")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  wo         WorkOrder @relation(fields: [woId], references: [id], onDelete: Restrict)
+  uploadedBy User      @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([woId, kind])
+  @@map("wo_attachments")
+}
+
+model WoStatusLog {
+  id         Int       @id @default(autoincrement())
+  woId       Int       @map("wo_id")
+  fromStatus WoStatus? @map("from_status")
+  toStatus   WoStatus  @map("to_status")
+  actorId    Int       @map("actor_id")
+  reason     String?
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  wo    WorkOrder @relation(fields: [woId], references: [id], onDelete: Restrict)
+  actor User      @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([woId, createdAt])
+  @@map("wo_status_logs")
+}
+
+model WoApproval {
+  id           Int            @id @default(autoincrement())
+  woId         Int            @map("wo_id")
+  requiredRole String         @map("required_role")
+  status       ApprovalStatus @default(PENDING)
+  decidedById  Int?           @map("decided_by_id")
+  decidedAt    DateTime?      @map("decided_at")
+  note         String?
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  wo        WorkOrder @relation(fields: [woId], references: [id], onDelete: Restrict)
+  decidedBy User?     @relation("WoApprovalDecider", fields: [decidedById], references: [id], onDelete: Restrict)
+
+  @@unique([woId, requiredRole])
+  @@map("wo_approvals")
+}
+
+// ---------------------------------------------------------------------------
+// Preventive / Maintenance Management (PM)
+// ---------------------------------------------------------------------------
+
+enum PmMaintenanceType {
+  PREVENTIVE
+  CORRECTIVE
+  PREDICTIVE
+  INSPECTION
+  CALIBRATION
+  OVERHAUL
+}
+
+enum PmFrequencyType {
+  DAILY
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+  CUSTOM_DAYS
+}
+
+enum PmTemplateStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PmChecklistItemType {
+  PASS_FAIL
+  NUMERIC
+  TEXT
+  PHOTO
+}
+
+enum PmScheduleStatus {
+  ACTIVE
+  PENDING_APPROVAL
+  PAUSED
+  CANCELLED
+}
+
+model PmTemplate {
+  id                 Int               @id @default(autoincrement())
+  code               String
+  name               String
+  description        String?
+  equipmentTypeId    Int               @map("equipment_type_id")
+  version            Int               @default(1)
+  status             PmTemplateStatus  @default(DRAFT)
+  maintenanceType    PmMaintenanceType @default(PREVENTIVE) @map("maintenance_type")
+  priority           WoPriority        @default(MEDIUM)
+  estimatedDuration  Int?              @map("estimated_duration")
+  requiresShutdown   Boolean           @default(false) @map("requires_shutdown")
+  operationalImpact  Boolean           @default(false) @map("operational_impact")
+  instructions       String?
+  safetyInstructions String?           @map("safety_instructions")
+  isActive           Boolean           @default(true) @map("is_active")
+  createdById        Int               @map("created_by_id")
+  updatedById        Int?              @map("updated_by_id")
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+
+  equipmentType EquipmentType    @relation(fields: [equipmentTypeId], references: [id], onDelete: Restrict)
+  createdBy     User             @relation("PmTemplateCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy     User?            @relation("PmTemplateUpdater", fields: [updatedById], references: [id], onDelete: Restrict)
+  items         PmTemplateItem[]
+  schedules     PmSchedule[]
+
+  @@unique([code, version])
+  @@index([equipmentTypeId])
+  @@index([status])
+  @@map("pm_templates")
+}
+
+model PmTemplateItem {
+  id                  Int                 @id @default(autoincrement())
+  templateId          Int                 @map("template_id")
+  sortOrder           Int                 @map("sort_order")
+  title               String
+  instructions        String?
+  itemType            PmChecklistItemType @default(PASS_FAIL) @map("item_type")
+  isRequired          Boolean             @default(true) @map("is_required")
+  unit                String?
+  minValue            Decimal?            @map("min_value") @db.Decimal(14, 4)
+  maxValue            Decimal?            @map("max_value") @db.Decimal(14, 4)
+  expectedObservation String?             @map("expected_observation")
+  safetyInstruction   String?             @map("safety_instruction")
+
+  template PmTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, sortOrder])
+  @@map("pm_template_items")
+}
+
+model PmSchedule {
+  id                       Int               @id @default(autoincrement())
+  templateId               Int               @map("template_id")
+  assetId                  Int               @map("asset_id")
+  buildingId               Int               @map("building_id")
+  frequencyType            PmFrequencyType   @default(MONTHLY) @map("frequency_type")
+  frequencyValue           Int?              @map("frequency_value")
+  nextDue                  DateTime          @map("next_due")
+  lastCompletedAt          DateTime?         @map("last_completed_at")
+  lastGeneratedAt          DateTime?         @map("last_generated_at")
+  priority                 WoPriority        @default(MEDIUM)
+  status                   PmScheduleStatus  @default(ACTIVE)
+  requiresShutdown         Boolean           @default(false) @map("requires_shutdown")
+  operationalImpact        Boolean           @default(false) @map("operational_impact")
+  assignedToId             Int?              @map("assigned_to_id")
+  pendingChange            Json?             @map("pending_change")
+  pendingReason            String?           @map("pending_reason")
+  pendingRequestedById     Int?              @map("pending_requested_by_id")
+  pendingRequestedAt       DateTime?         @map("pending_requested_at")
+  pendingBaseStatus        PmScheduleStatus? @map("pending_base_status")
+  pendingRequiresChief     Boolean           @default(false) @map("pending_requires_chief")
+  pendingRequiresBm        Boolean           @default(false) @map("pending_requires_bm")
+  pendingChiefApprovedById Int?              @map("pending_chief_approved_by_id")
+  pendingChiefApprovedAt   DateTime?         @map("pending_chief_approved_at")
+  pendingBmApprovedById    Int?              @map("pending_bm_approved_by_id")
+  pendingBmApprovedAt      DateTime?         @map("pending_bm_approved_at")
+  createdById              Int               @map("created_by_id")
+  updatedById              Int?              @map("updated_by_id")
+  createdAt                DateTime          @default(now()) @map("created_at")
+  updatedAt                DateTime          @updatedAt @map("updated_at")
+
+  template               PmTemplate      @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  asset                  Asset           @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  building               Building        @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  assignedTo             User?           @relation("PmScheduleAssignee", fields: [assignedToId], references: [id], onDelete: Restrict)
+  pendingRequestedBy     User?           @relation("PmSchedulePendingRequester", fields: [pendingRequestedById], references: [id], onDelete: Restrict)
+  pendingChiefApprovedBy User?           @relation("PmScheduleChiefApprover", fields: [pendingChiefApprovedById], references: [id], onDelete: Restrict)
+  pendingBmApprovedBy    User?           @relation("PmScheduleBmApprover", fields: [pendingBmApprovedById], references: [id], onDelete: Restrict)
+  createdBy              User            @relation("PmScheduleCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy              User?           @relation("PmScheduleUpdater", fields: [updatedById], references: [id], onDelete: Restrict)
+  logs                   PmScheduleLog[]
+  workOrders             WorkOrder[]     @relation("WoFromPm")
+
+  @@index([nextDue, status])
+  @@index([assetId])
+  @@index([buildingId, status])
+  @@index([templateId])
+  @@map("pm_schedules")
+}
+
+model PmScheduleLog {
+  id         Int               @id @default(autoincrement())
+  scheduleId Int               @map("schedule_id")
+  action     String
+  fromStatus PmScheduleStatus? @map("from_status")
+  toStatus   PmScheduleStatus? @map("to_status")
+  fromDate   DateTime?         @map("from_date")
+  toDate     DateTime?         @map("to_date")
+  reason     String?
+  metadata   Json?
+  actorId    Int               @map("actor_id")
+  createdAt  DateTime          @default(now()) @map("created_at")
+
+  schedule PmSchedule @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+  actor    User       @relation("PmScheduleLogActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([scheduleId, createdAt])
+  @@map("pm_schedule_logs")
+}
+
 // ---------------------------------------------------------------------------
 // Identity, authentication & authorization
 // ---------------------------------------------------------------------------
@@ -172,6 +569,21 @@ enum MfaMethod {
 enum SecuritySeverity {
   INFO
   WARNING
+  CRITICAL
+}
+
+enum WrStatus {
+  NEW
+  APPROVED
+  REJECTED
+  MERGED
+  CONVERTED
+}
+
+enum WrPriority {
+  LOW
+  MEDIUM
+  HIGH
   CRITICAL
 }
 
@@ -234,21 +646,42 @@ model User {
   createdAt           DateTime  @default(now()) @map("created_at")
   updatedAt           DateTime  @updatedAt @map("updated_at")
 
-  role                Role                 @relation(fields: [roleId], references: [id], onDelete: Restrict)
-  credential          UserCredential?
-  sessions            Session[]
-  passwordResetTokens PasswordResetToken[]
-  loginAttempts       LoginAttempt[]
-  mfa                 UserMfa?
-  recoveryCodes       UserRecoveryCode[]
-  buildings           UserBuilding[]
-  families            UserFamily[]
-  auditLogs           AuditLog[]           @relation("AuditActor")
-  securityEvents      SecurityEvent[]
-  sessionEvents       SessionEvent[]
-  assetsCreated       Asset[]              @relation("AssetCreatedBy")
-  assetsUpdated       Asset[]              @relation("AssetUpdatedBy")
-  assetsRetireRequested Asset[]            @relation("AssetRetireReqBy")
+  role                        Role                 @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  credential                  UserCredential?
+  sessions                    Session[]
+  passwordResetTokens         PasswordResetToken[]
+  loginAttempts               LoginAttempt[]
+  mfa                         UserMfa?
+  recoveryCodes               UserRecoveryCode[]
+  buildings                   UserBuilding[]
+  families                    UserFamily[]
+  auditLogs                   AuditLog[]           @relation("AuditActor")
+  securityEvents              SecurityEvent[]
+  sessionEvents               SessionEvent[]
+  assetsCreated               Asset[]              @relation("AssetCreatedBy")
+  assetsUpdated               Asset[]              @relation("AssetUpdatedBy")
+  assetsRetireRequested       Asset[]              @relation("AssetRetireReqBy")
+  workRequestsCreated         WorkRequest[]        @relation("WrRequester")
+  workRequestsTriaged         WorkRequest[]        @relation("WrTriager")
+  workRequestsConverted       WorkRequest[]        @relation("WrConverter")
+  wrAttachments               WrAttachment[]
+  workOrdersAssigned          WorkOrder[]          @relation("WoAssignee")
+  workOrdersCreated           WorkOrder[]          @relation("WoCreator")
+  workOrdersVerified          WorkOrder[]          @relation("WoVerifier")
+  workOrdersClosed            WorkOrder[]          @relation("WoCloser")
+  woTasksDone                 WoTask[]             @relation("WoTaskDoneBy")
+  woAttachments               WoAttachment[]
+  woStatusLogs                WoStatusLog[]
+  woApprovalsDecided          WoApproval[]         @relation("WoApprovalDecider")
+  pmTemplatesCreated          PmTemplate[]         @relation("PmTemplateCreator")
+  pmTemplatesUpdated          PmTemplate[]         @relation("PmTemplateUpdater")
+  pmSchedulesAssigned         PmSchedule[]         @relation("PmScheduleAssignee")
+  pmSchedulesPendingRequested PmSchedule[]         @relation("PmSchedulePendingRequester")
+  pmSchedulesChiefApproved    PmSchedule[]         @relation("PmScheduleChiefApprover")
+  pmSchedulesBmApproved       PmSchedule[]         @relation("PmScheduleBmApprover")
+  pmSchedulesCreated          PmSchedule[]         @relation("PmScheduleCreator")
+  pmSchedulesUpdated          PmSchedule[]         @relation("PmScheduleUpdater")
+  pmScheduleLogs              PmScheduleLog[]      @relation("PmScheduleLogActor")
 
   @@index([roleId])
   @@index([isActive])

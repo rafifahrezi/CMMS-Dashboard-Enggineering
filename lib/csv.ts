@@ -16,6 +16,24 @@ export const ASSET_CSV_COLUMNS = [
   "installation_date",
 ] as const;
 
+export const WR_CSV_COLUMNS = [
+  "wr_number",
+  "created_at",
+  "requester",
+  "building",
+  "floor",
+  "room",
+  "location_note",
+  "asset_code",
+  "priority",
+  "status",
+  "decision_note",
+  "triaged_by",
+  "triaged_at",
+  "converted_wo_id",
+  "description",
+] as const;
+
 export function escapeCell(value: unknown): string {
   const raw = value === null || value === undefined ? "" : String(value);
   const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;

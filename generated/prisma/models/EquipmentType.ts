@@ -241,6 +241,7 @@ export type EquipmentTypeWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"EquipmentType"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EquipmentType"> | Date | string
   assets?: Prisma.AssetListRelationFilter
+  pmTemplates?: Prisma.PmTemplateListRelationFilter
 }
 
 export type EquipmentTypeOrderByWithRelationInput = {
@@ -253,6 +254,7 @@ export type EquipmentTypeOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   assets?: Prisma.AssetOrderByRelationAggregateInput
+  pmTemplates?: Prisma.PmTemplateOrderByRelationAggregateInput
 }
 
 export type EquipmentTypeWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +270,7 @@ export type EquipmentTypeWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"EquipmentType"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EquipmentType"> | Date | string
   assets?: Prisma.AssetListRelationFilter
+  pmTemplates?: Prisma.PmTemplateListRelationFilter
 }, "id" | "equipmentTypeCode">
 
 export type EquipmentTypeOrderByWithAggregationInput = {
@@ -309,6 +312,7 @@ export type EquipmentTypeCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutEquipmentTypeInput
+  pmTemplates?: Prisma.PmTemplateCreateNestedManyWithoutEquipmentTypeInput
 }
 
 export type EquipmentTypeUncheckedCreateInput = {
@@ -321,6 +325,7 @@ export type EquipmentTypeUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutEquipmentTypeInput
+  pmTemplates?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutEquipmentTypeInput
 }
 
 export type EquipmentTypeUpdateInput = {
@@ -332,6 +337,7 @@ export type EquipmentTypeUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutEquipmentTypeNestedInput
+  pmTemplates?: Prisma.PmTemplateUpdateManyWithoutEquipmentTypeNestedInput
 }
 
 export type EquipmentTypeUncheckedUpdateInput = {
@@ -344,6 +350,7 @@ export type EquipmentTypeUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutEquipmentTypeNestedInput
+  pmTemplates?: Prisma.PmTemplateUncheckedUpdateManyWithoutEquipmentTypeNestedInput
 }
 
 export type EquipmentTypeCreateManyInput = {
@@ -438,6 +445,20 @@ export type EquipmentTypeUpdateOneRequiredWithoutAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentTypeUpdateToOneWithWhereWithoutAssetsInput, Prisma.EquipmentTypeUpdateWithoutAssetsInput>, Prisma.EquipmentTypeUncheckedUpdateWithoutAssetsInput>
 }
 
+export type EquipmentTypeCreateNestedOneWithoutPmTemplatesInput = {
+  create?: Prisma.XOR<Prisma.EquipmentTypeCreateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedCreateWithoutPmTemplatesInput>
+  connectOrCreate?: Prisma.EquipmentTypeCreateOrConnectWithoutPmTemplatesInput
+  connect?: Prisma.EquipmentTypeWhereUniqueInput
+}
+
+export type EquipmentTypeUpdateOneRequiredWithoutPmTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentTypeCreateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedCreateWithoutPmTemplatesInput>
+  connectOrCreate?: Prisma.EquipmentTypeCreateOrConnectWithoutPmTemplatesInput
+  upsert?: Prisma.EquipmentTypeUpsertWithoutPmTemplatesInput
+  connect?: Prisma.EquipmentTypeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentTypeUpdateToOneWithWhereWithoutPmTemplatesInput, Prisma.EquipmentTypeUpdateWithoutPmTemplatesInput>, Prisma.EquipmentTypeUncheckedUpdateWithoutPmTemplatesInput>
+}
+
 export type EquipmentTypeCreateWithoutAssetsInput = {
   equipmentTypeCode: string
   equipmentTypeName: string
@@ -446,6 +467,7 @@ export type EquipmentTypeCreateWithoutAssetsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  pmTemplates?: Prisma.PmTemplateCreateNestedManyWithoutEquipmentTypeInput
 }
 
 export type EquipmentTypeUncheckedCreateWithoutAssetsInput = {
@@ -457,6 +479,7 @@ export type EquipmentTypeUncheckedCreateWithoutAssetsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  pmTemplates?: Prisma.PmTemplateUncheckedCreateNestedManyWithoutEquipmentTypeInput
 }
 
 export type EquipmentTypeCreateOrConnectWithoutAssetsInput = {
@@ -483,6 +506,7 @@ export type EquipmentTypeUpdateWithoutAssetsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pmTemplates?: Prisma.PmTemplateUpdateManyWithoutEquipmentTypeNestedInput
 }
 
 export type EquipmentTypeUncheckedUpdateWithoutAssetsInput = {
@@ -494,6 +518,69 @@ export type EquipmentTypeUncheckedUpdateWithoutAssetsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pmTemplates?: Prisma.PmTemplateUncheckedUpdateManyWithoutEquipmentTypeNestedInput
+}
+
+export type EquipmentTypeCreateWithoutPmTemplatesInput = {
+  equipmentTypeCode: string
+  equipmentTypeName: string
+  equipmentFamily?: string | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetCreateNestedManyWithoutEquipmentTypeInput
+}
+
+export type EquipmentTypeUncheckedCreateWithoutPmTemplatesInput = {
+  id?: number
+  equipmentTypeCode: string
+  equipmentTypeName: string
+  equipmentFamily?: string | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutEquipmentTypeInput
+}
+
+export type EquipmentTypeCreateOrConnectWithoutPmTemplatesInput = {
+  where: Prisma.EquipmentTypeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentTypeCreateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedCreateWithoutPmTemplatesInput>
+}
+
+export type EquipmentTypeUpsertWithoutPmTemplatesInput = {
+  update: Prisma.XOR<Prisma.EquipmentTypeUpdateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedUpdateWithoutPmTemplatesInput>
+  create: Prisma.XOR<Prisma.EquipmentTypeCreateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedCreateWithoutPmTemplatesInput>
+  where?: Prisma.EquipmentTypeWhereInput
+}
+
+export type EquipmentTypeUpdateToOneWithWhereWithoutPmTemplatesInput = {
+  where?: Prisma.EquipmentTypeWhereInput
+  data: Prisma.XOR<Prisma.EquipmentTypeUpdateWithoutPmTemplatesInput, Prisma.EquipmentTypeUncheckedUpdateWithoutPmTemplatesInput>
+}
+
+export type EquipmentTypeUpdateWithoutPmTemplatesInput = {
+  equipmentTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentTypeName?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUpdateManyWithoutEquipmentTypeNestedInput
+}
+
+export type EquipmentTypeUncheckedUpdateWithoutPmTemplatesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  equipmentTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentTypeName?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutEquipmentTypeNestedInput
 }
 
 
@@ -503,10 +590,12 @@ export type EquipmentTypeUncheckedUpdateWithoutAssetsInput = {
 
 export type EquipmentTypeCountOutputType = {
   assets: number
+  pmTemplates: number
 }
 
 export type EquipmentTypeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | EquipmentTypeCountOutputTypeCountAssetsArgs
+  pmTemplates?: boolean | EquipmentTypeCountOutputTypeCountPmTemplatesArgs
 }
 
 /**
@@ -526,6 +615,13 @@ export type EquipmentTypeCountOutputTypeCountAssetsArgs<ExtArgs extends runtime.
   where?: Prisma.AssetWhereInput
 }
 
+/**
+ * EquipmentTypeCountOutputType without action
+ */
+export type EquipmentTypeCountOutputTypeCountPmTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PmTemplateWhereInput
+}
+
 
 export type EquipmentTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -537,6 +633,7 @@ export type EquipmentTypeSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   assets?: boolean | Prisma.EquipmentType$assetsArgs<ExtArgs>
+  pmTemplates?: boolean | Prisma.EquipmentType$pmTemplatesArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentTypeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipmentType"]>
 
@@ -576,6 +673,7 @@ export type EquipmentTypeSelectScalar = {
 export type EquipmentTypeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "equipmentTypeCode" | "equipmentTypeName" | "equipmentFamily" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["equipmentType"]>
 export type EquipmentTypeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | Prisma.EquipmentType$assetsArgs<ExtArgs>
+  pmTemplates?: boolean | Prisma.EquipmentType$pmTemplatesArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentTypeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EquipmentTypeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -585,6 +683,7 @@ export type $EquipmentTypePayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "EquipmentType"
   objects: {
     assets: Prisma.$AssetPayload<ExtArgs>[]
+    pmTemplates: Prisma.$PmTemplatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -990,6 +1089,7 @@ readonly fields: EquipmentTypeFieldRefs;
 export interface Prisma__EquipmentTypeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assets<T extends Prisma.EquipmentType$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentType$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pmTemplates<T extends Prisma.EquipmentType$pmTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EquipmentType$pmTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1441,6 +1541,30 @@ export type EquipmentType$assetsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * EquipmentType.pmTemplates
+ */
+export type EquipmentType$pmTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PmTemplate
+   */
+  select?: Prisma.PmTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PmTemplate
+   */
+  omit?: Prisma.PmTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PmTemplateInclude<ExtArgs> | null
+  where?: Prisma.PmTemplateWhereInput
+  orderBy?: Prisma.PmTemplateOrderByWithRelationInput | Prisma.PmTemplateOrderByWithRelationInput[]
+  cursor?: Prisma.PmTemplateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PmTemplateScalarFieldEnum | Prisma.PmTemplateScalarFieldEnum[]
 }
 
 /**

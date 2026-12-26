@@ -1,6 +1,6 @@
 import { guard } from "@/lib/auth/guard";
 import { getRequestMeta } from "@/lib/security/request-meta";
-import { ASSET_CSV_COLUMNS, toCsv } from "@/lib/assets/csv";
+import { ASSET_CSV_COLUMNS, toCsv } from "@/lib/csv";
 import { parseAssetListQuery } from "@/lib/assets/schemas";
 import { assetErrorResponse, exportRows } from "@/lib/assets/service";
 

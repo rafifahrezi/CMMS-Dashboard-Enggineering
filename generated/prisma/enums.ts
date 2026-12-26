@@ -18,6 +18,110 @@ export const AssetStatus = {
 export type AssetStatus = (typeof AssetStatus)[keyof typeof AssetStatus]
 
 
+export const WoType = {
+  PM: 'PM',
+  CM: 'CM',
+  INSPECTION: 'INSPECTION'
+} as const
+
+export type WoType = (typeof WoType)[keyof typeof WoType]
+
+
+export const WoPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type WoPriority = (typeof WoPriority)[keyof typeof WoPriority]
+
+
+export const WoStatus = {
+  OPEN: 'OPEN',
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_PART: 'WAITING_PART',
+  DONE: 'DONE',
+  VERIFIED: 'VERIFIED',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WoStatus = (typeof WoStatus)[keyof typeof WoStatus]
+
+
+export const ApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const WoPhotoKind = {
+  BEFORE: 'BEFORE',
+  AFTER: 'AFTER',
+  OTHER: 'OTHER'
+} as const
+
+export type WoPhotoKind = (typeof WoPhotoKind)[keyof typeof WoPhotoKind]
+
+
+export const PmMaintenanceType = {
+  PREVENTIVE: 'PREVENTIVE',
+  CORRECTIVE: 'CORRECTIVE',
+  PREDICTIVE: 'PREDICTIVE',
+  INSPECTION: 'INSPECTION',
+  CALIBRATION: 'CALIBRATION',
+  OVERHAUL: 'OVERHAUL'
+} as const
+
+export type PmMaintenanceType = (typeof PmMaintenanceType)[keyof typeof PmMaintenanceType]
+
+
+export const PmFrequencyType = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  QUARTERLY: 'QUARTERLY',
+  YEARLY: 'YEARLY',
+  CUSTOM_DAYS: 'CUSTOM_DAYS'
+} as const
+
+export type PmFrequencyType = (typeof PmFrequencyType)[keyof typeof PmFrequencyType]
+
+
+export const PmTemplateStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type PmTemplateStatus = (typeof PmTemplateStatus)[keyof typeof PmTemplateStatus]
+
+
+export const PmChecklistItemType = {
+  PASS_FAIL: 'PASS_FAIL',
+  NUMERIC: 'NUMERIC',
+  TEXT: 'TEXT',
+  PHOTO: 'PHOTO'
+} as const
+
+export type PmChecklistItemType = (typeof PmChecklistItemType)[keyof typeof PmChecklistItemType]
+
+
+export const PmScheduleStatus = {
+  ACTIVE: 'ACTIVE',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  PAUSED: 'PAUSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PmScheduleStatus = (typeof PmScheduleStatus)[keyof typeof PmScheduleStatus]
+
+
 export const MfaMethod = {
   TOTP: 'TOTP'
 } as const
@@ -32,3 +136,24 @@ export const SecuritySeverity = {
 } as const
 
 export type SecuritySeverity = (typeof SecuritySeverity)[keyof typeof SecuritySeverity]
+
+
+export const WrStatus = {
+  NEW: 'NEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  MERGED: 'MERGED',
+  CONVERTED: 'CONVERTED'
+} as const
+
+export type WrStatus = (typeof WrStatus)[keyof typeof WrStatus]
+
+
+export const WrPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type WrPriority = (typeof WrPriority)[keyof typeof WrPriority]

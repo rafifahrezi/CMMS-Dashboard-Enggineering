@@ -115,7 +115,9 @@ export function canApprove(
     return { allowed: false, reason: "FORBIDDEN_BUILDING" };
   }
   // Module-level RBAC must also allow the approval action.
-  if (!hasPermission(ctx, `${tx.module}.approve`)) {
+  const approvalPermission =
+    tx.module === "work_order" ? "wo:approve" : `${tx.module}.approve`;
+  if (!hasPermission(ctx, approvalPermission)) {
     return { allowed: false, reason: "FORBIDDEN" };
   }
   const match = evaluateApprovalPolicy(tx, policies);

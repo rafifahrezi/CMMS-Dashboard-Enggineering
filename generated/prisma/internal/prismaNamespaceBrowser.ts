@@ -58,6 +58,17 @@ export const ModelName = {
   EquipmentType: 'EquipmentType',
   Division: 'Division',
   Asset: 'Asset',
+  WorkRequest: 'WorkRequest',
+  WrAttachment: 'WrAttachment',
+  WorkOrder: 'WorkOrder',
+  WoTask: 'WoTask',
+  WoAttachment: 'WoAttachment',
+  WoStatusLog: 'WoStatusLog',
+  WoApproval: 'WoApproval',
+  PmTemplate: 'PmTemplate',
+  PmTemplateItem: 'PmTemplateItem',
+  PmSchedule: 'PmSchedule',
+  PmScheduleLog: 'PmScheduleLog',
   Role: 'Role',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
@@ -203,6 +214,235 @@ export const AssetScalarFieldEnum = {
 } as const
 
 export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof AssetScalarFieldEnum]
+
+
+export const WorkRequestScalarFieldEnum = {
+  id: 'id',
+  requesterId: 'requesterId',
+  buildingId: 'buildingId',
+  floorId: 'floorId',
+  roomId: 'roomId',
+  assetId: 'assetId',
+  locationNote: 'locationNote',
+  description: 'description',
+  priority: 'priority',
+  status: 'status',
+  decisionNote: 'decisionNote',
+  triagedById: 'triagedById',
+  triagedAt: 'triagedAt',
+  mergedIntoId: 'mergedIntoId',
+  convertedWoId: 'convertedWoId',
+  convertedById: 'convertedById',
+  convertedAt: 'convertedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkRequestScalarFieldEnum = (typeof WorkRequestScalarFieldEnum)[keyof typeof WorkRequestScalarFieldEnum]
+
+
+export const WrAttachmentScalarFieldEnum = {
+  id: 'id',
+  wrId: 'wrId',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type WrAttachmentScalarFieldEnum = (typeof WrAttachmentScalarFieldEnum)[keyof typeof WrAttachmentScalarFieldEnum]
+
+
+export const WorkOrderScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  title: 'title',
+  description: 'description',
+  assetId: 'assetId',
+  buildingId: 'buildingId',
+  wrId: 'wrId',
+  pmScheduleId: 'pmScheduleId',
+  pmDueDate: 'pmDueDate',
+  pmTemplateVersion: 'pmTemplateVersion',
+  assigneeId: 'assigneeId',
+  createdById: 'createdById',
+  priority: 'priority',
+  status: 'status',
+  isEmergency: 'isEmergency',
+  requiresShutdown: 'requiresShutdown',
+  estimatedCost: 'estimatedCost',
+  actualCost: 'actualCost',
+  dueAt: 'dueAt',
+  startedAt: 'startedAt',
+  doneAt: 'doneAt',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
+  closedAt: 'closedAt',
+  closedById: 'closedById',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason',
+  waitingReason: 'waitingReason',
+  completionNote: 'completionNote',
+  reworkCount: 'reworkCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkOrderScalarFieldEnum = (typeof WorkOrderScalarFieldEnum)[keyof typeof WorkOrderScalarFieldEnum]
+
+
+export const WoTaskScalarFieldEnum = {
+  id: 'id',
+  woId: 'woId',
+  seq: 'seq',
+  description: 'description',
+  isRequired: 'isRequired',
+  isDone: 'isDone',
+  doneAt: 'doneAt',
+  doneById: 'doneById',
+  note: 'note'
+} as const
+
+export type WoTaskScalarFieldEnum = (typeof WoTaskScalarFieldEnum)[keyof typeof WoTaskScalarFieldEnum]
+
+
+export const WoAttachmentScalarFieldEnum = {
+  id: 'id',
+  woId: 'woId',
+  kind: 'kind',
+  storageKey: 'storageKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type WoAttachmentScalarFieldEnum = (typeof WoAttachmentScalarFieldEnum)[keyof typeof WoAttachmentScalarFieldEnum]
+
+
+export const WoStatusLogScalarFieldEnum = {
+  id: 'id',
+  woId: 'woId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type WoStatusLogScalarFieldEnum = (typeof WoStatusLogScalarFieldEnum)[keyof typeof WoStatusLogScalarFieldEnum]
+
+
+export const WoApprovalScalarFieldEnum = {
+  id: 'id',
+  woId: 'woId',
+  requiredRole: 'requiredRole',
+  status: 'status',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type WoApprovalScalarFieldEnum = (typeof WoApprovalScalarFieldEnum)[keyof typeof WoApprovalScalarFieldEnum]
+
+
+export const PmTemplateScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  equipmentTypeId: 'equipmentTypeId',
+  version: 'version',
+  status: 'status',
+  maintenanceType: 'maintenanceType',
+  priority: 'priority',
+  estimatedDuration: 'estimatedDuration',
+  requiresShutdown: 'requiresShutdown',
+  operationalImpact: 'operationalImpact',
+  instructions: 'instructions',
+  safetyInstructions: 'safetyInstructions',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PmTemplateScalarFieldEnum = (typeof PmTemplateScalarFieldEnum)[keyof typeof PmTemplateScalarFieldEnum]
+
+
+export const PmTemplateItemScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  sortOrder: 'sortOrder',
+  title: 'title',
+  instructions: 'instructions',
+  itemType: 'itemType',
+  isRequired: 'isRequired',
+  unit: 'unit',
+  minValue: 'minValue',
+  maxValue: 'maxValue',
+  expectedObservation: 'expectedObservation',
+  safetyInstruction: 'safetyInstruction'
+} as const
+
+export type PmTemplateItemScalarFieldEnum = (typeof PmTemplateItemScalarFieldEnum)[keyof typeof PmTemplateItemScalarFieldEnum]
+
+
+export const PmScheduleScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  assetId: 'assetId',
+  buildingId: 'buildingId',
+  frequencyType: 'frequencyType',
+  frequencyValue: 'frequencyValue',
+  nextDue: 'nextDue',
+  lastCompletedAt: 'lastCompletedAt',
+  lastGeneratedAt: 'lastGeneratedAt',
+  priority: 'priority',
+  status: 'status',
+  requiresShutdown: 'requiresShutdown',
+  operationalImpact: 'operationalImpact',
+  assignedToId: 'assignedToId',
+  pendingChange: 'pendingChange',
+  pendingReason: 'pendingReason',
+  pendingRequestedById: 'pendingRequestedById',
+  pendingRequestedAt: 'pendingRequestedAt',
+  pendingBaseStatus: 'pendingBaseStatus',
+  pendingRequiresChief: 'pendingRequiresChief',
+  pendingRequiresBm: 'pendingRequiresBm',
+  pendingChiefApprovedById: 'pendingChiefApprovedById',
+  pendingChiefApprovedAt: 'pendingChiefApprovedAt',
+  pendingBmApprovedById: 'pendingBmApprovedById',
+  pendingBmApprovedAt: 'pendingBmApprovedAt',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PmScheduleScalarFieldEnum = (typeof PmScheduleScalarFieldEnum)[keyof typeof PmScheduleScalarFieldEnum]
+
+
+export const PmScheduleLogScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  reason: 'reason',
+  metadata: 'metadata',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PmScheduleLogScalarFieldEnum = (typeof PmScheduleLogScalarFieldEnum)[keyof typeof PmScheduleLogScalarFieldEnum]
 
 
 export const RoleScalarFieldEnum = {

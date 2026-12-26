@@ -1,5 +1,11 @@
 import type { AuthContext } from "@/lib/types/auth";
-import { ROLE_PERMISSIONS, type PermissionCode } from "@/lib/authorization/permissions";
+import {
+  ROLE_PERMISSIONS,
+  WO_PERMISSIONS,
+  WO_PERMISSION_MATRIX,
+  type PermissionCode,
+  type WoPermission,
+} from "@/lib/authorization/permissions";
 
 export class AuthorizationError extends Error {
   status: number;
@@ -26,6 +32,17 @@ const ASSET_GRANULAR_PERMISSION_CODES = [
   "asset.history",
 ] as const;
 
+const WR_PERMISSION_CODES = [
+  "wr:read",
+  "wr:create",
+  "wr:update-own",
+  "wr:correct",
+  "wr:triage",
+  "wr:convert",
+  "wr:export",
+  "wr:history",
+] as const;
+
 /** Default deny: missing context or missing permission => false. */
 export function hasPermission(
   ctx: AuthContext | null | undefined,
@@ -34,6 +51,18 @@ export function hasPermission(
   if (!ctx) return false;
   if (!ctx.mfaVerified) return false;
   if (ctx.permissions.includes(permission)) return true;
+  // DB lama (sebelum migrasi wo:*) hanya punya kode lama modul work order.
+  // Fallback hanya aktif jika belum ada wo:* dan kode lama ada, pakai matriks persis.
+  if ((WO_PERMISSIONS as readonly string[]).includes(permission)) {
+    if (ctx.permissions.some((code) => code.startsWith("wo:"))) return false;
+    if (!ctx.permissions.some((code) => code.startsWith("work_order"))) return false;
+    return WO_PERMISSION_MATRIX[ctx.role].includes(permission as WoPermission);
+  }
+  // DB yang di-seed sebelum modul Work Request hanya punya kode work_request.*.
+  if ((WR_PERMISSION_CODES as readonly string[]).includes(permission)) {
+    if (ctx.permissions.some((code) => code.startsWith("wr:"))) return false;
+    return ROLE_PERMISSIONS[ctx.role].includes(permission as PermissionCode);
+  }
   if (!(ASSET_GRANULAR_PERMISSION_CODES as readonly string[]).includes(permission)) {
     return false;
   }
@@ -143,7 +172,7 @@ export function canAccessWorkOrder(
   workOrder: WorkOrderScopeTarget,
 ): boolean {
   if (!ctx) return false;
-  if (!hasPermission(ctx, "work_order.view")) return false;
+  if (!hasPermission(ctx, "wo:read")) return false;
   if (!canAccessBuilding(ctx, workOrder.buildingId)) return false;
   if (!canAccessFamily(ctx, workOrder.equipmentFamily)) return false;
   if (ctx.role === "TECHNICIAN") {

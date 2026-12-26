@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import type { AuthContext } from "../../lib/types/auth";
+import { readFileSync } from "node:fs";
 import {
   ALL_PERMISSION_CODES,
   ROLE_PERMISSIONS,
   ROLES,
+  WO_PERMISSION_MATRIX,
+  WO_PERMISSIONS,
   type RoleCode,
 } from "../../lib/authorization/permissions";
 import {
@@ -34,6 +37,8 @@ import {
   canAssignScope,
   canDisableUser,
 } from "../../lib/authorization/user-policy";
+import { wrScope } from "../../lib/work-requests/scope";
+import { woScope } from "../../lib/work-orders/scope";
 
 function makeCtx(overrides: Partial<AuthContext> & { role: RoleCode }): AuthContext {
   const { role, ...rest } = overrides;
@@ -74,10 +79,10 @@ test("Permission matrix: every role has a defined set and catalog codes resolve"
     assert.equal(new Set(ROLE_PERMISSIONS[role]).size, ROLE_PERMISSIONS[role].length);
   }
   // Operational approval belongs to CHIEF/BUILDING_MANAGER/SUPERVISOR only.
-  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("work_order.approve"));
-  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("work_order.close"));
-  assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("work_order.verify"));
-  assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("work_order.close"));
+  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("wo:approve"));
+  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("wo:close"));
+  assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("wo:verify"));
+  assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("wo:close"));
   assert.ok(!ROLE_PERMISSIONS.BUILDING_MANAGER.includes("user.create"));
 });
 
@@ -288,17 +293,17 @@ test("AUTHZ-T03: ADMIN cannot approve operational transactions", () => {
 });
 
 test("AUTHZ-T04: creator cannot approve own transaction", () => {
-  const supervisor = makeCtx({ role: "SUPERVISOR", userId: 50, buildingIds: [BUILDING_A] });
+  const chief = makeCtx({ role: "CHIEF", userId: 50 });
   const decision = canApprove(
-    supervisor,
-    { ...txBase, createdByUserId: 50, amount: 1_000_000 },
+    chief,
+    { ...txBase, createdByUserId: 50, amount: 6_000_000 },
     POLICIES,
   );
   assert.deepEqual(decision, { allowed: false, reason: "CREATOR_CANNOT_APPROVE" });
 
   const other = canApprove(
-    supervisor,
-    { ...txBase, createdByUserId: 51, amount: 1_000_000 },
+    chief,
+    { ...txBase, createdByUserId: 51, amount: 6_000_000 },
     POLICIES,
   );
   assert.equal(other.allowed, true);
@@ -324,10 +329,17 @@ test("Approval hierarchy: role must match tier; multi-role tier completes per ro
   const chief = makeCtx({ role: "CHIEF", userId: 2 });
   const bm = makeCtx({ role: "BUILDING_MANAGER", userId: 3, buildingIds: [BUILDING_A] });
   const supervisor = makeCtx({ role: "SUPERVISOR", userId: 4, buildingIds: [BUILDING_A] });
+  const bmNotTier = makeCtx({ role: "BUILDING_MANAGER", userId: 5, buildingIds: [BUILDING_A] });
 
-  // Supervisor cannot approve MEDIUM (CHIEF tier).
+  // Supervisor has no wo:approve permission.
   assert.deepEqual(
     canApprove(supervisor, { ...txBase, amount: 6_000_000 }, POLICIES),
+    { allowed: false, reason: "FORBIDDEN" },
+  );
+
+  // BM cannot approve MEDIUM (CHIEF tier).
+  assert.deepEqual(
+    canApprove(bmNotTier, { ...txBase, amount: 6_000_000 }, POLICIES),
     { allowed: false, reason: "ROLE_NOT_APPROVER" },
   );
 
@@ -488,7 +500,7 @@ test("ADMIN cannot execute operational transitions", () => {
   const admin = makeCtx({ role: "ADMIN" });
   const adminWithPermission = {
     ...admin,
-    permissions: [...admin.permissions, "work_order.close"],
+    permissions: [...admin.permissions, "wo:close"],
   };
   const decision = canTransitionWorkOrder(adminWithPermission, {
     from: "VERIFIED",
@@ -553,7 +565,7 @@ test("AUTHZ-T10: closed work orders immutable without permission + reason", () =
   );
 });
 
-test("AUTHZ-T21: only users with work_order.assign can assign", () => {
+test("AUTHZ-T21: only users with wo:assign can assign", () => {
   const tech = makeCtx({ role: "TECHNICIAN" });
   const supervisor = makeCtx({ role: "SUPERVISOR", buildingIds: [BUILDING_A] });
   const bm = makeCtx({ role: "BUILDING_MANAGER", buildingIds: [BUILDING_A] });
@@ -613,6 +625,70 @@ test("ADMIN cannot deactivate or lock self", () => {
   });
 });
 
+test("WR-RBAC: legacy DB without wr:* falls back to role matrix; DB wins once synced", () => {
+  const legacy = (role: RoleCode) =>
+    makeCtx({
+      role,
+      permissions: ["dashboard.view", "work_request.view", "work_request.create"],
+    });
+
+  for (const role of ROLES) {
+    assert.equal(hasPermission(legacy(role), "wr:read"), true, `${role} can read WR`);
+  }
+  assert.equal(hasPermission(legacy("ADMIN"), "wr:correct"), true);
+  assert.equal(hasPermission(legacy("ADMIN"), "wr:create"), false);
+  assert.equal(hasPermission(legacy("ADMIN"), "wr:triage"), false);
+  assert.equal(hasPermission(legacy("CHIEF"), "wr:triage"), true);
+  assert.equal(hasPermission(legacy("CHIEF"), "wr:export"), true);
+  assert.equal(hasPermission(legacy("CHIEF"), "wr:create"), false);
+  assert.equal(hasPermission(legacy("BUILDING_MANAGER"), "wr:create"), true);
+  assert.equal(hasPermission(legacy("BUILDING_MANAGER"), "wr:triage"), true);
+  assert.equal(hasPermission(legacy("BUILDING_MANAGER"), "wr:convert"), false);
+  assert.equal(hasPermission(legacy("BUILDING_MANAGER"), "wr:export"), false);
+  assert.equal(hasPermission(legacy("SUPERVISOR"), "wr:triage"), true);
+  assert.equal(hasPermission(legacy("SUPERVISOR"), "wr:convert"), true);
+  assert.equal(hasPermission(legacy("SUPERVISOR"), "wr:export"), false);
+  assert.equal(hasPermission(legacy("TECHNICIAN"), "wr:create"), true);
+  assert.equal(hasPermission(legacy("TECHNICIAN"), "wr:update-own"), true);
+  assert.equal(hasPermission(legacy("TECHNICIAN"), "wr:history"), false);
+  assert.equal(hasPermission(legacy("TECHNICIAN"), "wr:triage"), false);
+
+  // Once wr:* exists in DB, DB permissions are authoritative (revocation works).
+  const synced = makeCtx({ role: "CHIEF", permissions: ["wr:read"] });
+  assert.equal(hasPermission(synced, "wr:read"), true);
+  assert.equal(hasPermission(synced, "wr:export"), false);
+});
+
+test("WR-SCOPE: role data scope matches plan", () => {
+  const admin = makeCtx({ role: "ADMIN", userId: 1 });
+  const chief = makeCtx({ role: "CHIEF", userId: 2 });
+  const bm = makeCtx({ role: "BUILDING_MANAGER", userId: 3, buildingIds: [BUILDING_A] });
+  const supervisor = makeCtx({
+    role: "SUPERVISOR",
+    userId: 4,
+    buildingIds: [BUILDING_A],
+  });
+  const tech = makeCtx({
+    role: "TECHNICIAN",
+    userId: 5,
+    buildingIds: [BUILDING_A],
+  });
+
+  assert.deepEqual(wrScope(admin), {});
+  assert.deepEqual(wrScope(chief), {});
+  assert.deepEqual(wrScope(bm), {
+    OR: [{ buildingId: { in: [BUILDING_A] } }, { requesterId: 3 }],
+  });
+  assert.deepEqual(wrScope(supervisor), {
+    OR: [{ buildingId: { in: [BUILDING_A] } }, { requesterId: 4 }],
+  });
+  assert.deepEqual(wrScope(tech), { requesterId: 5 });
+  assert.deepEqual(
+    wrScope(makeCtx({ role: "BUILDING_MANAGER", userId: 6, buildingIds: [] })),
+    { requesterId: 6 },
+  );
+});
+
 test("Scope assignment requires building for scoped roles and valid ids", () => {
   const admin = makeCtx({ role: "ADMIN", userId: 1 });
   assert.deepEqual(
@@ -669,5 +745,348 @@ test("Scope assignment requires building for scoped roles and valid ids", () => 
       familyRestrictions: [],
     }),
     { allowed: false, reason: "SELF_SCOPE_CHANGE_FORBIDDEN" },
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Work Order mandatory security suites (authz.test.ts)
+// ---------------------------------------------------------------------------
+
+test("WO-AUTHZ-001: wo:* absent from real permissions denies every role (no fallback)", () => {
+  for (const role of ROLES) {
+    const ctx = makeCtx({
+      role,
+      permissions: ROLE_PERMISSIONS[role].filter((code) => !code.startsWith("wo:")),
+    });
+    for (const code of WO_PERMISSIONS) {
+      assert.equal(hasPermission(ctx, code), false, `${role} must not fallback ${code}`);
+    }
+  }
+});
+
+test("WO-AUTHZ-002: DB-provided wo:* permission grants access exactly", () => {
+  const ctx = makeCtx({ role: "TECHNICIAN", permissions: ["wo:read"] });
+  assert.equal(hasPermission(ctx, "wo:read"), true);
+  assert.equal(hasPermission(ctx, "wo:execute"), false);
+});
+
+test("WO-AUTHZ-003: unknown permission codes are always denied", () => {
+  const ctx = makeCtx({ role: "ADMIN", permissions: [...WO_PERMISSIONS] });
+  assert.equal(hasPermission(ctx, "wo:unknown"), false);
+  assert.equal(hasPermission(ctx, "wo:*"), false);
+  assert.equal(hasPermission(ctx, "*"), false);
+});
+
+test("WO-AUTHZ-004: unverified MFA session cannot use wo:* permissions", () => {
+  const ctx = makeCtx({ role: "CHIEF", mfaVerified: false });
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(ctx, code), false);
+  }
+});
+
+test("WO-AUTHZ-005: null/undefined auth context is denied for wo:*", () => {
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(null, code), false);
+    assert.equal(hasPermission(undefined, code), false);
+  }
+});
+
+test("WO-AUTHZ-006: ADMIN never receives execute/verify/close/approve permissions", () => {
+  const admin = makeCtx({ role: "ADMIN" });
+  for (const code of ["wo:create", "wo:update", "wo:assign", "wo:execute", "wo:verify", "wo:close", "wo:close-any", "wo:cancel", "wo:cancel-any", "wo:approve"] as const) {
+    assert.equal(hasPermission(admin, code), false, `ADMIN lacks ${code}`);
+  }
+  assert.equal(hasPermission(admin, "wo:correct"), true);
+});
+
+test("WO-AUTHZ-007: legacy asset.* fallback still works but never grants wo:*", () => {
+  const legacyAsset = makeCtx({
+    role: "SUPERVISOR",
+    permissions: ["asset.view"],
+  });
+  assert.equal(hasPermission(legacyAsset, "asset.read"), true);
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(legacyAsset, code), false);
+  }
+});
+
+test("WO-AUTHZ-008: legacy DB with work_order.* falls back to exact WO matrix; wo:* in DB wins", () => {
+  for (const role of ROLES) {
+    const legacy = makeCtx({
+      role,
+      permissions: ["work_order.view", "work_order.reopen", "work_order.correct"],
+    });
+    for (const code of WO_PERMISSIONS) {
+      assert.equal(
+        hasPermission(legacy, code),
+        WO_PERMISSION_MATRIX[role].includes(code),
+        `${role} legacy fallback ${code}`,
+      );
+    }
+  }
+  const synced = makeCtx({ role: "CHIEF", permissions: ["work_order.view", "wo:read"] });
+  assert.equal(hasPermission(synced, "wo:read"), true);
+  assert.equal(hasPermission(synced, "wo:close"), false, "DB wo:* is authoritative");
+});
+
+test("WO-AUTHZ-009: legacy WR fallback still works and wo:* stays DB-only", () => {
+  const legacyWr = makeCtx({ role: "SUPERVISOR", permissions: ["work_request.view"] });
+  assert.equal(hasPermission(legacyWr, "wr:read"), true);
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(legacyWr, code), false);
+  }
+  const noWr = makeCtx({ role: "SUPERVISOR", permissions: ["wr:read"] });
+  assert.equal(hasPermission(noWr, "wr:create"), false);
+});
+
+test("WO-RBAC-001: ADMIN matrix cell is exact", () => {
+  assert.deepEqual([...WO_PERMISSION_MATRIX.ADMIN], ["wo:read", "wo:cost-read", "wo:correct"]);
+});
+
+test("WO-RBAC-002: CHIEF matrix cell is exact", () => {
+  assert.deepEqual(
+    [...WO_PERMISSION_MATRIX.CHIEF].sort(),
+    [
+      "wo:read", "wo:cost-read", "wo:create", "wo:update", "wo:assign", "wo:verify",
+      "wo:close", "wo:close-any", "wo:cancel", "wo:cancel-any", "wo:approve", "wo:correct",
+    ].sort(),
+  );
+});
+
+test("WO-RBAC-003: BUILDING_MANAGER matrix cell is exact", () => {
+  assert.deepEqual(
+    [...WO_PERMISSION_MATRIX.BUILDING_MANAGER],
+    ["wo:read", "wo:cost-read", "wo:approve"],
+  );
+});
+
+test("WO-RBAC-004: SUPERVISOR matrix cell is exact", () => {
+  assert.deepEqual(
+    [...WO_PERMISSION_MATRIX.SUPERVISOR].sort(),
+    [
+      "wo:read", "wo:cost-read", "wo:create", "wo:update", "wo:assign",
+      "wo:verify", "wo:close", "wo:cancel",
+    ].sort(),
+  );
+});
+
+test("WO-RBAC-005: TECHNICIAN matrix cell is exact", () => {
+  assert.deepEqual([...WO_PERMISSION_MATRIX.TECHNICIAN], ["wo:read", "wo:execute"]);
+});
+
+test("WO-RBAC-006: permission catalog defines exactly 13 unique wo:* codes", () => {
+  assert.equal(WO_PERMISSIONS.length, 13);
+  assert.equal(new Set(WO_PERMISSIONS).size, 13);
+  for (const code of WO_PERMISSIONS) {
+    assert.ok(ALL_PERMISSION_CODES.includes(code), `${code} in catalog`);
+  }
+});
+
+test("WO-RBAC-007: ROLE_PERMISSIONS matches WO_PERMISSION_MATRIX for every role", () => {
+  for (const role of ROLES) {
+    const actual = ROLE_PERMISSIONS[role]
+      .filter((code) => code.startsWith("wo:"))
+      .sort();
+    const expected = [...WO_PERMISSION_MATRIX[role]].sort();
+    assert.deepEqual(actual, expected, `${role} wo:* matrix drift`);
+  }
+});
+
+test("WO-RBAC-008: no role holds wildcard or unknown wo:* codes", () => {
+  for (const role of ROLES) {
+    for (const code of ROLE_PERMISSIONS[role]) {
+      if (code.startsWith("wo:")) {
+        assert.ok((WO_PERMISSIONS as readonly string[]).includes(code), `${role} unknown ${code}`);
+        assert.notEqual(code, "wo:*");
+      }
+    }
+  }
+});
+
+test("WO-RBAC-009: migration grant SQL matches WO_PERMISSION_MATRIX", () => {
+  const sql = readFileSync(
+    "prisma/migrations/20261226000100_wo_permissions/migration.sql",
+    "utf8",
+  );
+  for (const role of ROLES) {
+    for (const code of WO_PERMISSIONS) {
+      const expectedGrant = WO_PERMISSION_MATRIX[role].includes(code);
+      const pair = sql.includes(`('${role}', '${code}')`);
+      assert.equal(pair, expectedGrant, `migration grant ${role}/${code}`);
+    }
+  }
+});
+
+test("WO-RBAC-010: permission catalog has no legacy work_order.* entries", () => {
+  assert.equal(
+    ALL_PERMISSION_CODES.some((code) => code.startsWith("work_order.")),
+    false,
+  );
+});
+
+test("WO-RBAC-011: cost/approval read split from operational permissions", () => {
+  for (const role of ROLES) {
+    if (WO_PERMISSION_MATRIX[role].includes("wo:approve")) {
+      assert.ok(WO_PERMISSION_MATRIX[role].includes("wo:cost-read"), `${role} approve needs cost-read`);
+    }
+  }
+  assert.equal(WO_PERMISSION_MATRIX.TECHNICIAN.includes("wo:cost-read"), false);
+});
+
+test("WO-RBAC-012: only SUPERVISOR and CHIEF may create/assign/verify", () => {
+  for (const code of ["wo:create", "wo:assign", "wo:verify"] as const) {
+    const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes(code));
+    assert.deepEqual([...holders].sort(), ["CHIEF", "SUPERVISOR"]);
+  }
+});
+
+test("WO-RBAC-013: close-any and cancel-any belong only to CHIEF", () => {
+  for (const code of ["wo:close-any", "wo:cancel-any"] as const) {
+    const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes(code));
+    assert.deepEqual(holders, ["CHIEF"]);
+  }
+});
+
+test("WO-RBAC-014: approve belongs only to CHIEF and BUILDING_MANAGER", () => {
+  const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes("wo:approve"));
+  assert.deepEqual([...holders].sort(), ["BUILDING_MANAGER", "CHIEF"]);
+});
+
+test("WO-RBAC-015: correct belongs only to ADMIN and CHIEF", () => {
+  const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes("wo:correct"));
+  assert.deepEqual([...holders].sort(), ["ADMIN", "CHIEF"]);
+});
+
+test("WO-RBAC-016: unknown role cannot resolve wo:* permissions", () => {
+  const rogue = {
+    ...makeCtx({ role: "TECHNICIAN" }),
+    role: "ROGUE" as RoleCode,
+    permissions: [],
+  };
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(rogue, code), false);
+  }
+});
+
+test("WO-SCOPE-001: ADMIN scope is global (empty where)", async () => {
+  assert.deepEqual(await woScope(makeCtx({ role: "ADMIN" })), {});
+});
+
+test("WO-SCOPE-002: CHIEF scope is global (empty where)", async () => {
+  assert.deepEqual(await woScope(makeCtx({ role: "CHIEF" })), {});
+});
+
+test("WO-SCOPE-003: BUILDING_MANAGER scope filters by assigned buildings", async () => {
+  assert.deepEqual(
+    await woScope(makeCtx({ role: "BUILDING_MANAGER", buildingIds: [BUILDING_A] })),
+    { buildingId: { in: [BUILDING_A] } },
+  );
+});
+
+test("WO-SCOPE-004: BUILDING_MANAGER family restriction narrows asset family", async () => {
+  assert.deepEqual(
+    await woScope(
+      makeCtx({ role: "BUILDING_MANAGER", buildingIds: [BUILDING_A], familyRestrictions: ["HVAC"] }),
+    ),
+    { buildingId: { in: [BUILDING_A] }, asset: { equipmentType: { equipmentFamily: { in: ["HVAC"] } } } },
+  );
+});
+
+test("WO-SCOPE-005: BUILDING_MANAGER with no buildings sees nothing", async () => {
+  assert.deepEqual(
+    await woScope(makeCtx({ role: "BUILDING_MANAGER", buildingIds: [] })),
+    { id: { in: [] } },
+  );
+});
+
+test("WO-SCOPE-006: SUPERVISOR scope filters by assigned buildings", async () => {
+  assert.deepEqual(
+    await woScope(makeCtx({ role: "SUPERVISOR", buildingIds: [BUILDING_A, BUILDING_B] })),
+    { buildingId: { in: [BUILDING_A, BUILDING_B] } },
+  );
+});
+
+test("WO-SCOPE-007: SUPERVISOR family restriction narrows asset family", async () => {
+  assert.deepEqual(
+    await woScope(
+      makeCtx({ role: "SUPERVISOR", buildingIds: [BUILDING_A], familyRestrictions: ["ELECTRICAL"] }),
+    ),
+    { buildingId: { in: [BUILDING_A] }, asset: { equipmentType: { equipmentFamily: { in: ["ELECTRICAL"] } } } },
+  );
+});
+
+test("WO-SCOPE-008: TECHNICIAN scope is own assigneeId only", async () => {
+  assert.deepEqual(
+    await woScope(makeCtx({ role: "TECHNICIAN", userId: 77, buildingIds: [BUILDING_A] })),
+    { assigneeId: 77 },
+  );
+});
+
+test("WO-SCOPE-009: TECHNICIAN scope ignores building/family lists", async () => {
+  assert.deepEqual(
+    await woScope(
+      makeCtx({ role: "TECHNICIAN", userId: 78, buildingIds: [], familyRestrictions: ["HVAC"] }),
+    ),
+    { assigneeId: 78 },
+  );
+});
+
+test("WO-SCOPE-010: unknown role scope denies all", async () => {
+  const rogue = {
+    ...makeCtx({ role: "TECHNICIAN" }),
+    role: "ROGUE" as RoleCode,
+    globalBuildingScope: false,
+  };
+  assert.deepEqual(await woScope(rogue), { id: { in: [] } });
+});
+
+test("WO-SCOPE-011: scoped role without buildings denies all", async () => {
+  assert.deepEqual(
+    await woScope(makeCtx({ role: "SUPERVISOR", buildingIds: [] })),
+    { id: { in: [] } },
+  );
+});
+
+test("WO-SCOPE-012: BM cannot access work order in another building", () => {
+  const bm = makeCtx({ role: "BUILDING_MANAGER", buildingIds: [BUILDING_A] });
+  assert.equal(canAccessWorkOrder(bm, { buildingId: BUILDING_B }), false);
+  assert.equal(canAccessWorkOrder(bm, { buildingId: BUILDING_A }), true);
+});
+
+test("WO-SCOPE-013: family restriction denies mismatched work order", () => {
+  const sup = makeCtx({
+    role: "SUPERVISOR",
+    buildingIds: [BUILDING_A],
+    familyRestrictions: ["HVAC"],
+  });
+  assert.equal(canAccessWorkOrder(sup, { buildingId: BUILDING_A, equipmentFamily: "HVAC" }), true);
+  assert.equal(canAccessWorkOrder(sup, { buildingId: BUILDING_A, equipmentFamily: "ELEC" }), false);
+});
+
+test("WO-SCOPE-014: TECHNICIAN can access own assigned work order", () => {
+  const tech = makeCtx({ role: "TECHNICIAN", userId: 91, buildingIds: [BUILDING_A] });
+  assert.equal(
+    canAccessWorkOrder(tech, { buildingId: BUILDING_A, assignedToUserId: 91 }),
+    true,
+  );
+});
+
+test("WO-SCOPE-015: TECHNICIAN cannot access another technician's work order", () => {
+  const tech = makeCtx({ role: "TECHNICIAN", userId: 91, buildingIds: [BUILDING_A] });
+  assert.equal(
+    canAccessWorkOrder(tech, { buildingId: BUILDING_A, assignedToUserId: 92 }),
+    false,
+  );
+});
+
+test("WO-SCOPE-016: unassigned work order and out-of-building deny TECHNICIAN", () => {
+  const tech = makeCtx({ role: "TECHNICIAN", userId: 91, buildingIds: [BUILDING_A] });
+  assert.equal(
+    canAccessWorkOrder(tech, { buildingId: BUILDING_A, assignedToUserId: null }),
+    false,
+  );
+  assert.equal(
+    canAccessWorkOrder(tech, { buildingId: BUILDING_B, assignedToUserId: 91 }),
+    false,
   );
 });

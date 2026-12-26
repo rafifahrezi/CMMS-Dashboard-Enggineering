@@ -259,6 +259,7 @@ export type FloorWhereInput = {
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   rooms?: Prisma.RoomListRelationFilter
   assets?: Prisma.AssetListRelationFilter
+  workRequests?: Prisma.WorkRequestListRelationFilter
 }
 
 export type FloorOrderByWithRelationInput = {
@@ -274,6 +275,7 @@ export type FloorOrderByWithRelationInput = {
   building?: Prisma.BuildingOrderByWithRelationInput
   rooms?: Prisma.RoomOrderByRelationAggregateInput
   assets?: Prisma.AssetOrderByRelationAggregateInput
+  workRequests?: Prisma.WorkRequestOrderByRelationAggregateInput
 }
 
 export type FloorWhereUniqueInput = Prisma.AtLeast<{
@@ -294,6 +296,7 @@ export type FloorWhereUniqueInput = Prisma.AtLeast<{
   building?: Prisma.XOR<Prisma.BuildingScalarRelationFilter, Prisma.BuildingWhereInput>
   rooms?: Prisma.RoomListRelationFilter
   assets?: Prisma.AssetListRelationFilter
+  workRequests?: Prisma.WorkRequestListRelationFilter
 }, "id" | "buildingId_floorCode" | "id_buildingId">
 
 export type FloorOrderByWithAggregationInput = {
@@ -339,6 +342,7 @@ export type FloorCreateInput = {
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
   rooms?: Prisma.RoomCreateNestedManyWithoutFloorInput
   assets?: Prisma.AssetCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutFloorInput
 }
 
 export type FloorUncheckedCreateInput = {
@@ -353,6 +357,7 @@ export type FloorUncheckedCreateInput = {
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutFloorInput
 }
 
 export type FloorUpdateInput = {
@@ -366,6 +371,7 @@ export type FloorUpdateInput = {
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutFloorNestedInput
   assets?: Prisma.AssetUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorUncheckedUpdateInput = {
@@ -380,6 +386,7 @@ export type FloorUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
   assets?: Prisma.AssetUncheckedUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorCreateManyInput = {
@@ -559,6 +566,20 @@ export type FloorUpdateOneRequiredWithoutAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FloorUpdateToOneWithWhereWithoutAssetsInput, Prisma.FloorUpdateWithoutAssetsInput>, Prisma.FloorUncheckedUpdateWithoutAssetsInput>
 }
 
+export type FloorCreateNestedOneWithoutWorkRequestsInput = {
+  create?: Prisma.XOR<Prisma.FloorCreateWithoutWorkRequestsInput, Prisma.FloorUncheckedCreateWithoutWorkRequestsInput>
+  connectOrCreate?: Prisma.FloorCreateOrConnectWithoutWorkRequestsInput
+  connect?: Prisma.FloorWhereUniqueInput
+}
+
+export type FloorUpdateOneRequiredWithoutWorkRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.FloorCreateWithoutWorkRequestsInput, Prisma.FloorUncheckedCreateWithoutWorkRequestsInput>
+  connectOrCreate?: Prisma.FloorCreateOrConnectWithoutWorkRequestsInput
+  upsert?: Prisma.FloorUpsertWithoutWorkRequestsInput
+  connect?: Prisma.FloorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FloorUpdateToOneWithWhereWithoutWorkRequestsInput, Prisma.FloorUpdateWithoutWorkRequestsInput>, Prisma.FloorUncheckedUpdateWithoutWorkRequestsInput>
+}
+
 export type FloorCreateWithoutBuildingInput = {
   floorCode: string
   floorName: string
@@ -569,6 +590,7 @@ export type FloorCreateWithoutBuildingInput = {
   updatedAt?: Date | string
   rooms?: Prisma.RoomCreateNestedManyWithoutFloorInput
   assets?: Prisma.AssetCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutFloorInput
 }
 
 export type FloorUncheckedCreateWithoutBuildingInput = {
@@ -582,6 +604,7 @@ export type FloorUncheckedCreateWithoutBuildingInput = {
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutFloorInput
 }
 
 export type FloorCreateOrConnectWithoutBuildingInput = {
@@ -635,6 +658,7 @@ export type FloorCreateWithoutRoomsInput = {
   updatedAt?: Date | string
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
   assets?: Prisma.AssetCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutFloorInput
 }
 
 export type FloorUncheckedCreateWithoutRoomsInput = {
@@ -648,6 +672,7 @@ export type FloorUncheckedCreateWithoutRoomsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutFloorInput
 }
 
 export type FloorCreateOrConnectWithoutRoomsInput = {
@@ -676,6 +701,7 @@ export type FloorUpdateWithoutRoomsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
   assets?: Prisma.AssetUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorUncheckedUpdateWithoutRoomsInput = {
@@ -689,6 +715,7 @@ export type FloorUncheckedUpdateWithoutRoomsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorCreateWithoutAssetsInput = {
@@ -701,6 +728,7 @@ export type FloorCreateWithoutAssetsInput = {
   updatedAt?: Date | string
   building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
   rooms?: Prisma.RoomCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutFloorInput
 }
 
 export type FloorUncheckedCreateWithoutAssetsInput = {
@@ -714,6 +742,7 @@ export type FloorUncheckedCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutFloorInput
 }
 
 export type FloorCreateOrConnectWithoutAssetsInput = {
@@ -742,6 +771,7 @@ export type FloorUpdateWithoutAssetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
   rooms?: Prisma.RoomUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorUncheckedUpdateWithoutAssetsInput = {
@@ -755,6 +785,77 @@ export type FloorUncheckedUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutFloorNestedInput
+}
+
+export type FloorCreateWithoutWorkRequestsInput = {
+  floorCode: string
+  floorName: string
+  legacyFloorId?: string | null
+  floorOrder?: number
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  building: Prisma.BuildingCreateNestedOneWithoutFloorsInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutFloorInput
+  assets?: Prisma.AssetCreateNestedManyWithoutFloorInput
+}
+
+export type FloorUncheckedCreateWithoutWorkRequestsInput = {
+  id?: number
+  buildingId: number
+  floorCode: string
+  floorName: string
+  legacyFloorId?: string | null
+  floorOrder?: number
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutFloorInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutFloorInput
+}
+
+export type FloorCreateOrConnectWithoutWorkRequestsInput = {
+  where: Prisma.FloorWhereUniqueInput
+  create: Prisma.XOR<Prisma.FloorCreateWithoutWorkRequestsInput, Prisma.FloorUncheckedCreateWithoutWorkRequestsInput>
+}
+
+export type FloorUpsertWithoutWorkRequestsInput = {
+  update: Prisma.XOR<Prisma.FloorUpdateWithoutWorkRequestsInput, Prisma.FloorUncheckedUpdateWithoutWorkRequestsInput>
+  create: Prisma.XOR<Prisma.FloorCreateWithoutWorkRequestsInput, Prisma.FloorUncheckedCreateWithoutWorkRequestsInput>
+  where?: Prisma.FloorWhereInput
+}
+
+export type FloorUpdateToOneWithWhereWithoutWorkRequestsInput = {
+  where?: Prisma.FloorWhereInput
+  data: Prisma.XOR<Prisma.FloorUpdateWithoutWorkRequestsInput, Prisma.FloorUncheckedUpdateWithoutWorkRequestsInput>
+}
+
+export type FloorUpdateWithoutWorkRequestsInput = {
+  floorCode?: Prisma.StringFieldUpdateOperationsInput | string
+  floorName?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  building?: Prisma.BuildingUpdateOneRequiredWithoutFloorsNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutFloorNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutFloorNestedInput
+}
+
+export type FloorUncheckedUpdateWithoutWorkRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  floorCode?: Prisma.StringFieldUpdateOperationsInput | string
+  floorName?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyFloorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  floorOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorCreateManyBuildingInput = {
@@ -778,6 +879,7 @@ export type FloorUpdateWithoutBuildingInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUpdateManyWithoutFloorNestedInput
   assets?: Prisma.AssetUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorUncheckedUpdateWithoutBuildingInput = {
@@ -791,6 +893,7 @@ export type FloorUncheckedUpdateWithoutBuildingInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rooms?: Prisma.RoomUncheckedUpdateManyWithoutFloorNestedInput
   assets?: Prisma.AssetUncheckedUpdateManyWithoutFloorNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutFloorNestedInput
 }
 
 export type FloorUncheckedUpdateManyWithoutBuildingInput = {
@@ -812,11 +915,13 @@ export type FloorUncheckedUpdateManyWithoutBuildingInput = {
 export type FloorCountOutputType = {
   rooms: number
   assets: number
+  workRequests: number
 }
 
 export type FloorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rooms?: boolean | FloorCountOutputTypeCountRoomsArgs
   assets?: boolean | FloorCountOutputTypeCountAssetsArgs
+  workRequests?: boolean | FloorCountOutputTypeCountWorkRequestsArgs
 }
 
 /**
@@ -843,6 +948,13 @@ export type FloorCountOutputTypeCountAssetsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.AssetWhereInput
 }
 
+/**
+ * FloorCountOutputType without action
+ */
+export type FloorCountOutputTypeCountWorkRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkRequestWhereInput
+}
+
 
 export type FloorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -857,6 +969,7 @@ export type FloorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   rooms?: boolean | Prisma.Floor$roomsArgs<ExtArgs>
   assets?: boolean | Prisma.Floor$assetsArgs<ExtArgs>
+  workRequests?: boolean | Prisma.Floor$workRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.FloorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["floor"]>
 
@@ -903,6 +1016,7 @@ export type FloorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   building?: boolean | Prisma.BuildingDefaultArgs<ExtArgs>
   rooms?: boolean | Prisma.Floor$roomsArgs<ExtArgs>
   assets?: boolean | Prisma.Floor$assetsArgs<ExtArgs>
+  workRequests?: boolean | Prisma.Floor$workRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.FloorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FloorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -918,6 +1032,7 @@ export type $FloorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     building: Prisma.$BuildingPayload<ExtArgs>
     rooms: Prisma.$RoomPayload<ExtArgs>[]
     assets: Prisma.$AssetPayload<ExtArgs>[]
+    workRequests: Prisma.$WorkRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1326,6 +1441,7 @@ export interface Prisma__FloorClient<T, Null = never, ExtArgs extends runtime.Ty
   building<T extends Prisma.BuildingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BuildingDefaultArgs<ExtArgs>>): Prisma.Prisma__BuildingClient<runtime.Types.Result.GetResult<Prisma.$BuildingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   rooms<T extends Prisma.Floor$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Floor$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assets<T extends Prisma.Floor$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Floor$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workRequests<T extends Prisma.Floor$workRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Floor$workRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1810,6 +1926,30 @@ export type Floor$assetsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
+ * Floor.workRequests
+ */
+export type Floor$workRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkRequest
+   */
+  select?: Prisma.WorkRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkRequest
+   */
+  omit?: Prisma.WorkRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkRequestInclude<ExtArgs> | null
+  where?: Prisma.WorkRequestWhereInput
+  orderBy?: Prisma.WorkRequestOrderByWithRelationInput | Prisma.WorkRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WorkRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkRequestScalarFieldEnum | Prisma.WorkRequestScalarFieldEnum[]
 }
 
 /**

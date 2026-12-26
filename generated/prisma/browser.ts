@@ -53,6 +53,61 @@ export type Division = Prisma.DivisionModel
  */
 export type Asset = Prisma.AssetModel
 /**
+ * Model WorkRequest
+ * 
+ */
+export type WorkRequest = Prisma.WorkRequestModel
+/**
+ * Model WrAttachment
+ * 
+ */
+export type WrAttachment = Prisma.WrAttachmentModel
+/**
+ * Model WorkOrder
+ * 
+ */
+export type WorkOrder = Prisma.WorkOrderModel
+/**
+ * Model WoTask
+ * 
+ */
+export type WoTask = Prisma.WoTaskModel
+/**
+ * Model WoAttachment
+ * 
+ */
+export type WoAttachment = Prisma.WoAttachmentModel
+/**
+ * Model WoStatusLog
+ * 
+ */
+export type WoStatusLog = Prisma.WoStatusLogModel
+/**
+ * Model WoApproval
+ * 
+ */
+export type WoApproval = Prisma.WoApprovalModel
+/**
+ * Model PmTemplate
+ * 
+ */
+export type PmTemplate = Prisma.PmTemplateModel
+/**
+ * Model PmTemplateItem
+ * 
+ */
+export type PmTemplateItem = Prisma.PmTemplateItemModel
+/**
+ * Model PmSchedule
+ * 
+ */
+export type PmSchedule = Prisma.PmScheduleModel
+/**
+ * Model PmScheduleLog
+ * 
+ */
+export type PmScheduleLog = Prisma.PmScheduleLogModel
+/**
  * Model Role
  * 
  */
