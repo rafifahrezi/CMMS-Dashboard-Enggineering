@@ -1,0 +1,272 @@
+[
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_BUILDING_COMPONENT",
+    "equipmentTypeName": "Building Component",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_CEILING",
+    "equipmentTypeName": "Ceiling",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_DOOR",
+    "equipmentTypeName": "Door",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_FLOOR",
+    "equipmentTypeName": "Floor",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_JANITOR_FACILITY",
+    "equipmentTypeName": "Janitor Facility",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_LANDSCAPE_GARDEN",
+    "equipmentTypeName": "Landscape / Garden",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_RAILING",
+    "equipmentTypeName": "Railing",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_TILE_CERAMIC",
+    "equipmentTypeName": "Tile / Ceramic",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_TOILET_SANITARY_FACILITY",
+    "equipmentTypeName": "Toilet / Sanitary Facility",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_BUILDING_COMPONENT_WALL",
+    "equipmentTypeName": "Wall",
+    "equipmentFamily": "Building Component"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_ELECTRICAL_CONTROL_PANEL",
+    "equipmentTypeName": "Electrical / Control Panel",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_ELECTRICAL_EQUIPMENT",
+    "equipmentTypeName": "Electrical Equipment",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_ELECTRICAL_PANEL",
+    "equipmentTypeName": "Electrical Panel",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_GENERATOR_SET",
+    "equipmentTypeName": "Generator Set",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_TRANSFORMER",
+    "equipmentTypeName": "Transformer",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_ELECTRICAL_UPS",
+    "equipmentTypeName": "UPS",
+    "equipmentFamily": "Electrical"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_APAR",
+    "equipmentTypeName": "APAR",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_FIRE_ALARM_SYSTEM",
+    "equipmentTypeName": "Fire Alarm System",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_FIRE_ALARM_SYSTEM_PANEL",
+    "equipmentTypeName": "Fire Alarm System / Panel",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_HEAT_DETECTOR",
+    "equipmentTypeName": "Heat Detector",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_HYDRANT_BOX",
+    "equipmentTypeName": "Hydrant Box",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_HYDRANT_BOX_HYDRANT_PILLAR",
+    "equipmentTypeName": "Hydrant Box + Hydrant Pillar",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_HYDRANT_PILLAR",
+    "equipmentTypeName": "Hydrant Pillar",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_SIAMESE_CONNECTION",
+    "equipmentTypeName": "Siamese Connection",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_SAFETY_SMOKE_DETECTOR",
+    "equipmentTypeName": "Smoke Detector",
+    "equipmentFamily": "Fire & Safety"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_FIGHTING_FIRE_PUMP",
+    "equipmentTypeName": "Fire Pump",
+    "equipmentFamily": "Fire Fighting"
+  },
+  {
+    "equipmentTypeCode": "ET_FIRE_FIGHTING_JOCKEY_PUMP",
+    "equipmentTypeName": "Jockey Pump",
+    "equipmentFamily": "Fire Fighting"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_AHU",
+    "equipmentTypeName": "AHU",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_AIR_CONDITIONER",
+    "equipmentTypeName": "Air Conditioner",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_CHILLED_WATER_PUMP",
+    "equipmentTypeName": "Chilled Water Pump",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_CHILLER",
+    "equipmentTypeName": "Chiller",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_COOLING_TOWER",
+    "equipmentTypeName": "Cooling Tower",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_EXHAUST_FAN",
+    "equipmentTypeName": "Exhaust Fan",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_FCU",
+    "equipmentTypeName": "FCU",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_HVAC_EQUIPMENT",
+    "equipmentTypeName": "HVAC Equipment",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_PRESSURIZATION_FAN",
+    "equipmentTypeName": "Pressurization Fan",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_VRF_INDOOR_UNIT",
+    "equipmentTypeName": "VRF Indoor Unit",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_HVAC_VRF_SYSTEM",
+    "equipmentTypeName": "VRF System",
+    "equipmentFamily": "HVAC"
+  },
+  {
+    "equipmentTypeCode": "ET_IT_ELV_CENTRAL_SOUND_SYSTEM",
+    "equipmentTypeName": "Central Sound System",
+    "equipmentFamily": "IT/ELV"
+  },
+  {
+    "equipmentTypeCode": "ET_IT_ELV_IT_ELV_EQUIPMENT",
+    "equipmentTypeName": "IT / ELV Equipment",
+    "equipmentFamily": "IT/ELV"
+  },
+  {
+    "equipmentTypeCode": "ET_LOCATION_MACHINE_ROOM_LOCATION",
+    "equipmentTypeName": "Machine Room / Location",
+    "equipmentFamily": "Location"
+  },
+  {
+    "equipmentTypeCode": "ET_MECHANICAL_MECHANICAL_EQUIPMENT",
+    "equipmentTypeName": "Mechanical Equipment",
+    "equipmentFamily": "Mechanical"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_DOSING_PUMP",
+    "equipmentTypeName": "Dosing Pump",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_DRAINAGE_DEWATERING_PUMP",
+    "equipmentTypeName": "Drainage / Dewatering Pump",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_MIXER_PUMP",
+    "equipmentTypeName": "Mixer Pump",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_PLUMBING_EQUIPMENT",
+    "equipmentTypeName": "Plumbing Equipment",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_PUMP",
+    "equipmentTypeName": "Pump",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_SUMP_PIT",
+    "equipmentTypeName": "Sump Pit",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_TRANSFER_PUMP",
+    "equipmentTypeName": "Transfer Pump",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_WASTEWATER_TREATMENT",
+    "equipmentTypeName": "Wastewater Treatment",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_PLUMBING_WATER_TANK",
+    "equipmentTypeName": "Water Tank",
+    "equipmentFamily": "Plumbing"
+  },
+  {
+    "equipmentTypeCode": "ET_VERTICAL_TRANSPORTATION_GONDOLA",
+    "equipmentTypeName": "Gondola",
+    "equipmentFamily": "Vertical Transportation"
+  },
+  {
+    "equipmentTypeCode": "ET_VERTICAL_TRANSPORTATION_LIFT",
+    "equipmentTypeName": "Lift",
+    "equipmentFamily": "Vertical Transportation"
+  },
+  {
+    "equipmentTypeCode": "ET_WATER_TREATMENT_FILTRATION_SYSTEM",
+    "equipmentTypeName": "Filtration System",
+    "equipmentFamily": "Water Treatment"
+  }
+]

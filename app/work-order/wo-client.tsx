@@ -1,16 +1,9 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { WoDetailDto } from "@/lib/work-orders/service";
-import {
-  PRIORITY_LABELS,
-  STATUS_LABELS,
-  TYPE_LABELS,
-  WO_PRIORITIES,
-  WO_TYPES,
-  type WoStatus,
-} from "@/lib/work-orders/rules";
+import { STATUS_LABELS, type WoStatus } from "@/lib/work-orders/rules";
 
 type ApiFailure = {
   ok: false;
@@ -101,214 +94,6 @@ function failureMessage(result: ApiFailure): string {
     return `${result.message} Kekurangan: ${missing.map(String).join(", ")}`;
   }
   return result.message;
-}
-
-// ---------------------------------------------------------------------------
-// Create form
-// ---------------------------------------------------------------------------
-
-type AssetOption = {
-  id: number;
-  assetCode: string;
-  assetName: string;
-  status: string;
-  building?: { name?: string } | null;
-  floor?: { name?: string } | null;
-  room?: { name?: string } | null;
-};
-
-export function WoCreateForm({ buildings }: { buildings: { id: number; name: string }[] }) {
-  const router = useRouter();
-  const [assets, setAssets] = useState<AssetOption[]>([]);
-  const [loadingAssets, setLoadingAssets] = useState(true);
-  const [buildingFilter, setBuildingFilter] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [type, setType] = useState("CM");
-
-  useEffect(() => {
-    let alive = true;
-    const params = new URLSearchParams({ pageSize: "100", sort: "assetCode", order: "asc" });
-    if (buildingFilter) params.set("buildingId", buildingFilter);
-    fetch(`/api/assets?${params.toString()}`, { cache: "no-store" })
-      .then(async (response) => {
-        const json: unknown = await response.json().catch(() => null);
-        if (!alive) return;
-        if (!response.ok || !json || typeof json !== "object") {
-          setAssets([]);
-          return;
-        }
-        const data = (json as { data?: unknown }).data;
-        if (Array.isArray(data)) setAssets(data as AssetOption[]);
-      })
-      .catch(() => {
-        if (alive) setAssets([]);
-      })
-      .finally(() => {
-        if (alive) setLoadingAssets(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [buildingFilter]);
-
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    const fd = new FormData(event.currentTarget);
-    const text = (name: string) => String(fd.get(name) ?? "").trim();
-    const assetId = Number.parseInt(text("assetId"), 10);
-    if (!Number.isInteger(assetId) || assetId <= 0) {
-      setError("Pilih aset terlebih dahulu.");
-      return;
-    }
-    const dueAt = text("dueAt");
-    const estimatedCost = text("estimatedCost");
-    const payload: Record<string, unknown> = {
-      type,
-      assetId,
-      title: text("title"),
-      description: text("description") || null,
-      priority: text("priority") || "MEDIUM",
-      dueAt: dueAt ? new Date(dueAt).toISOString() : null,
-      estimatedCost: estimatedCost || null,
-      requiresShutdown: fd.get("requiresShutdown") === "on",
-      isEmergency: fd.get("isEmergency") === "on",
-    };
-    setBusy(true);
-    setError(null);
-    const result = await apiRequest("/api/work-orders", "POST", payload);
-    setBusy(false);
-    if (!result.ok) {
-      setError(failureMessage(result));
-      return;
-    }
-    const created = result.data as { id?: number } | undefined;
-    if (created?.id) router.push(`/work-order/${created.id}`);
-    else router.push("/work-order");
-  }
-
-  return (
-    <form className="asset-panel asset-form wr-mobile-form" onSubmit={submit}>
-      {error && (
-        <div className="alert alert-error" role="alert">
-          {error}
-        </div>
-      )}
-      <fieldset className="form-section">
-        <legend>Identitas Work Order</legend>
-        <div className="form-grid">
-          <div className="form-field">
-            <label htmlFor="wo-title">Judul *</label>
-            <input id="wo-title" name="title" required minLength={3} maxLength={120} />
-          </div>
-          <div className="form-field">
-            <label htmlFor="wo-type">Tipe *</label>
-            <select id="wo-type" value={type} onChange={(e) => setType(e.target.value)}>
-              {WO_TYPES.map((item) => (
-                <option key={item} value={item}>
-                  {TYPE_LABELS[item]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="form-field">
-            <label htmlFor="wo-priority">Prioritas</label>
-            <select id="wo-priority" name="priority" defaultValue="MEDIUM">
-              {WO_PRIORITIES.map((item) => (
-                <option key={item} value={item}>
-                  {PRIORITY_LABELS[item]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="form-field form-field-wide">
-            <label htmlFor="wo-description">Deskripsi masalah / instruksi</label>
-            <textarea id="wo-description" name="description" rows={4} maxLength={2000} />
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset className="form-section">
-        <legend>Aset &amp; Lokasi</legend>
-        <div className="form-grid">
-          <div className="form-field">
-            <label htmlFor="wo-building-filter">Filter gedung aset</label>
-            <select
-              id="wo-building-filter"
-              value={buildingFilter}
-              onChange={(e) => {
-                setLoadingAssets(true);
-                setBuildingFilter(e.target.value);
-              }}
-            >
-              <option value="">Semua gedung</option>
-              {buildings.map((building) => (
-                <option key={building.id} value={building.id}>
-                  {building.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="form-field form-field-wide">
-            <label htmlFor="wo-asset">Aset *</label>
-            <select id="wo-asset" name="assetId" required defaultValue="">
-              <option value="" disabled>
-                {loadingAssets ? "Memuat aset..." : "Pilih aset dalam scope Anda"}
-              </option>
-              {assets.map((asset) => (
-                <option key={asset.id} value={asset.id}>
-                  {asset.assetCode} — {asset.assetName} ({asset.status})
-                  {asset.building?.name ? ` · ${asset.building.name}` : ""}
-                </option>
-              ))}
-            </select>
-            <small className="form-hint">
-              Tipe PM hanya untuk aset ACTIVE. Aset RETIRED ditolak server.
-            </small>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset className="form-section">
-        <legend>Rencana &amp; Approval</legend>
-        <div className="form-grid">
-          <div className="form-field">
-            <label htmlFor="wo-due">Tenggat</label>
-            <input id="wo-due" name="dueAt" type="datetime-local" />
-          </div>
-          <div className="form-field">
-            <label htmlFor="wo-cost">Estimasi biaya (Rp)</label>
-            <input
-              id="wo-cost"
-              name="estimatedCost"
-              inputMode="decimal"
-              placeholder="1250000.00"
-              pattern="^\d{1,12}(\.\d{1,2})?$"
-            />
-            <small className="form-hint">String desimal non-negatif, maks. 2 angka desimal.</small>
-          </div>
-          <div className="form-field wr-check-field">
-            <label htmlFor="wo-shutdown">
-              <input id="wo-shutdown" name="requiresShutdown" type="checkbox" /> Perlu shutdown
-            </label>
-          </div>
-          <div className="form-field wr-check-field">
-            <label htmlFor="wo-emergency">
-              <input id="wo-emergency" name="isEmergency" type="checkbox" /> Darurat (mulai tanpa
-              menunggu approval)
-            </label>
-          </div>
-        </div>
-      </fieldset>
-
-      <div className="form-actions">
-        <button type="submit" className="primary-button" disabled={busy}>
-          {busy ? "Menyimpan..." : "Buat Work Order"}
-        </button>
-      </div>
-    </form>
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -942,10 +727,10 @@ export function WoDetailActions({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {att.kind} · {att.originalName}
+                      {att.kind} Â· {att.originalName}
                     </a>
                     <span className="wr-attachment-meta">
-                      {Math.round(att.sizeBytes / 1024)} KB · {att.uploadedBy.name}
+                      {Math.round(att.sizeBytes / 1024)} KB Â· {att.uploadedBy.name}
                     </span>
                     {att.uploadedById === permissions.userId && !locked && (
                       <button

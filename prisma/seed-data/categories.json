@@ -1,0 +1,26 @@
+[
+  {
+    "categoryCode": "ELEKTRIKAL",
+    "categoryName": "Elektrikal"
+  },
+  {
+    "categoryCode": "IT",
+    "categoryName": "IT"
+  },
+  {
+    "categoryCode": "MEKANIKAL",
+    "categoryName": "Mekanikal"
+  },
+  {
+    "categoryCode": "PLUMBING",
+    "categoryName": "Plumbing"
+  },
+  {
+    "categoryCode": "SIPIL",
+    "categoryName": "Sipil"
+  },
+  {
+    "categoryCode": "TATA_UDARA",
+    "categoryName": "TATA UDARA"
+  }
+]

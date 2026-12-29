@@ -122,6 +122,91 @@ export const PmScheduleStatus = {
 export type PmScheduleStatus = (typeof PmScheduleStatus)[keyof typeof PmScheduleStatus]
 
 
+export const InventoryItemType = {
+  SPARE_PART: 'SPARE_PART',
+  CONSUMABLE: 'CONSUMABLE',
+  TOOL: 'TOOL',
+  MATERIAL: 'MATERIAL',
+  OTHER: 'OTHER'
+} as const
+
+export type InventoryItemType = (typeof InventoryItemType)[keyof typeof InventoryItemType]
+
+
+export const StockMovementType = {
+  IN: 'IN',
+  OUT: 'OUT',
+  ADJUST: 'ADJUST'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const StockMovementStatus = {
+  PENDING: 'PENDING',
+  POSTED: 'POSTED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StockMovementStatus = (typeof StockMovementStatus)[keyof typeof StockMovementStatus]
+
+
+export const StockAdjustmentStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StockAdjustmentStatus = (typeof StockAdjustmentStatus)[keyof typeof StockAdjustmentStatus]
+
+
+export const PurchaseRequestStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PurchaseRequestStatus = (typeof PurchaseRequestStatus)[keyof typeof PurchaseRequestStatus]
+
+
+export const ReservationStatus = {
+  ACTIVE: 'ACTIVE',
+  FULFILLED: 'FULFILLED',
+  RELEASED: 'RELEASED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const StockTransferStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
+  COMPLETED: 'COMPLETED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type StockTransferStatus = (typeof StockTransferStatus)[keyof typeof StockTransferStatus]
+
+
+export const StockCountStatus = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type StockCountStatus = (typeof StockCountStatus)[keyof typeof StockCountStatus]
+
+
 export const MfaMethod = {
   TOTP: 'TOTP'
 } as const

@@ -238,6 +238,16 @@ export type BuildingWhereInput = {
   workRequests?: Prisma.WorkRequestListRelationFilter
   workOrders?: Prisma.WorkOrderListRelationFilter
   pmSchedules?: Prisma.PmScheduleListRelationFilter
+  sparePartsDefault?: Prisma.SparePartListRelationFilter
+  stockBalances?: Prisma.StockBalanceListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  purchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
+  transfersFrom?: Prisma.StockTransferListRelationFilter
+  transfersTo?: Prisma.StockTransferListRelationFilter
+  stockCounts?: Prisma.StockCountListRelationFilter
+  woPartsUsed?: Prisma.WoPartUsedListRelationFilter
 }
 
 export type BuildingOrderByWithRelationInput = {
@@ -254,6 +264,16 @@ export type BuildingOrderByWithRelationInput = {
   workRequests?: Prisma.WorkRequestOrderByRelationAggregateInput
   workOrders?: Prisma.WorkOrderOrderByRelationAggregateInput
   pmSchedules?: Prisma.PmScheduleOrderByRelationAggregateInput
+  sparePartsDefault?: Prisma.SparePartOrderByRelationAggregateInput
+  stockBalances?: Prisma.StockBalanceOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  purchaseRequests?: Prisma.PurchaseRequestOrderByRelationAggregateInput
+  stockAdjustments?: Prisma.StockAdjustmentOrderByRelationAggregateInput
+  stockReservations?: Prisma.StockReservationOrderByRelationAggregateInput
+  transfersFrom?: Prisma.StockTransferOrderByRelationAggregateInput
+  transfersTo?: Prisma.StockTransferOrderByRelationAggregateInput
+  stockCounts?: Prisma.StockCountOrderByRelationAggregateInput
+  woPartsUsed?: Prisma.WoPartUsedOrderByRelationAggregateInput
 }
 
 export type BuildingWhereUniqueInput = Prisma.AtLeast<{
@@ -273,6 +293,16 @@ export type BuildingWhereUniqueInput = Prisma.AtLeast<{
   workRequests?: Prisma.WorkRequestListRelationFilter
   workOrders?: Prisma.WorkOrderListRelationFilter
   pmSchedules?: Prisma.PmScheduleListRelationFilter
+  sparePartsDefault?: Prisma.SparePartListRelationFilter
+  stockBalances?: Prisma.StockBalanceListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  purchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  stockAdjustments?: Prisma.StockAdjustmentListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
+  transfersFrom?: Prisma.StockTransferListRelationFilter
+  transfersTo?: Prisma.StockTransferListRelationFilter
+  stockCounts?: Prisma.StockCountListRelationFilter
+  woPartsUsed?: Prisma.WoPartUsedListRelationFilter
 }, "id" | "buildingCode">
 
 export type BuildingOrderByWithAggregationInput = {
@@ -316,6 +346,16 @@ export type BuildingCreateInput = {
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateInput = {
@@ -332,6 +372,16 @@ export type BuildingUncheckedCreateInput = {
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUpdateInput = {
@@ -347,6 +397,16 @@ export type BuildingUpdateInput = {
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateInput = {
@@ -363,6 +423,16 @@ export type BuildingUncheckedUpdateInput = {
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateManyInput = {
@@ -435,6 +505,11 @@ export type BuildingSumOrderByAggregateInput = {
 export type BuildingScalarRelationFilter = {
   is?: Prisma.BuildingWhereInput
   isNot?: Prisma.BuildingWhereInput
+}
+
+export type BuildingNullableScalarRelationFilter = {
+  is?: Prisma.BuildingWhereInput | null
+  isNot?: Prisma.BuildingWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -531,6 +606,148 @@ export type BuildingUpdateOneRequiredWithoutPmSchedulesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutPmSchedulesInput, Prisma.BuildingUpdateWithoutPmSchedulesInput>, Prisma.BuildingUncheckedUpdateWithoutPmSchedulesInput>
 }
 
+export type BuildingCreateNestedOneWithoutSparePartsDefaultInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedCreateWithoutSparePartsDefaultInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutSparePartsDefaultInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneWithoutSparePartsDefaultNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedCreateWithoutSparePartsDefaultInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutSparePartsDefaultInput
+  upsert?: Prisma.BuildingUpsertWithoutSparePartsDefaultInput
+  disconnect?: Prisma.BuildingWhereInput | boolean
+  delete?: Prisma.BuildingWhereInput | boolean
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutSparePartsDefaultInput, Prisma.BuildingUpdateWithoutSparePartsDefaultInput>, Prisma.BuildingUncheckedUpdateWithoutSparePartsDefaultInput>
+}
+
+export type BuildingCreateNestedOneWithoutStockBalancesInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockBalancesInput, Prisma.BuildingUncheckedCreateWithoutStockBalancesInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockBalancesInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutStockBalancesNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockBalancesInput, Prisma.BuildingUncheckedCreateWithoutStockBalancesInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockBalancesInput
+  upsert?: Prisma.BuildingUpsertWithoutStockBalancesInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutStockBalancesInput, Prisma.BuildingUpdateWithoutStockBalancesInput>, Prisma.BuildingUncheckedUpdateWithoutStockBalancesInput>
+}
+
+export type BuildingCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockMovementsInput, Prisma.BuildingUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockMovementsInput, Prisma.BuildingUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.BuildingUpsertWithoutStockMovementsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.BuildingUpdateWithoutStockMovementsInput>, Prisma.BuildingUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type BuildingCreateNestedOneWithoutPurchaseRequestsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedCreateWithoutPurchaseRequestsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutPurchaseRequestsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutPurchaseRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedCreateWithoutPurchaseRequestsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutPurchaseRequestsInput
+  upsert?: Prisma.BuildingUpsertWithoutPurchaseRequestsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutPurchaseRequestsInput, Prisma.BuildingUpdateWithoutPurchaseRequestsInput>, Prisma.BuildingUncheckedUpdateWithoutPurchaseRequestsInput>
+}
+
+export type BuildingCreateNestedOneWithoutStockAdjustmentsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedCreateWithoutStockAdjustmentsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockAdjustmentsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutStockAdjustmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedCreateWithoutStockAdjustmentsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockAdjustmentsInput
+  upsert?: Prisma.BuildingUpsertWithoutStockAdjustmentsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutStockAdjustmentsInput, Prisma.BuildingUpdateWithoutStockAdjustmentsInput>, Prisma.BuildingUncheckedUpdateWithoutStockAdjustmentsInput>
+}
+
+export type BuildingCreateNestedOneWithoutStockReservationsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockReservationsInput, Prisma.BuildingUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockReservationsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutStockReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockReservationsInput, Prisma.BuildingUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockReservationsInput
+  upsert?: Prisma.BuildingUpsertWithoutStockReservationsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutStockReservationsInput, Prisma.BuildingUpdateWithoutStockReservationsInput>, Prisma.BuildingUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type BuildingCreateNestedOneWithoutTransfersFromInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersFromInput, Prisma.BuildingUncheckedCreateWithoutTransfersFromInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutTransfersFromInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingCreateNestedOneWithoutTransfersToInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersToInput, Prisma.BuildingUncheckedCreateWithoutTransfersToInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutTransfersToInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutTransfersFromNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersFromInput, Prisma.BuildingUncheckedCreateWithoutTransfersFromInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutTransfersFromInput
+  upsert?: Prisma.BuildingUpsertWithoutTransfersFromInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutTransfersFromInput, Prisma.BuildingUpdateWithoutTransfersFromInput>, Prisma.BuildingUncheckedUpdateWithoutTransfersFromInput>
+}
+
+export type BuildingUpdateOneRequiredWithoutTransfersToNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersToInput, Prisma.BuildingUncheckedCreateWithoutTransfersToInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutTransfersToInput
+  upsert?: Prisma.BuildingUpsertWithoutTransfersToInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutTransfersToInput, Prisma.BuildingUpdateWithoutTransfersToInput>, Prisma.BuildingUncheckedUpdateWithoutTransfersToInput>
+}
+
+export type BuildingCreateNestedOneWithoutStockCountsInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockCountsInput, Prisma.BuildingUncheckedCreateWithoutStockCountsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockCountsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutStockCountsNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutStockCountsInput, Prisma.BuildingUncheckedCreateWithoutStockCountsInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutStockCountsInput
+  upsert?: Prisma.BuildingUpsertWithoutStockCountsInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutStockCountsInput, Prisma.BuildingUpdateWithoutStockCountsInput>, Prisma.BuildingUncheckedUpdateWithoutStockCountsInput>
+}
+
+export type BuildingCreateNestedOneWithoutWoPartsUsedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedCreateWithoutWoPartsUsedInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutWoPartsUsedInput
+  connect?: Prisma.BuildingWhereUniqueInput
+}
+
+export type BuildingUpdateOneRequiredWithoutWoPartsUsedNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildingCreateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedCreateWithoutWoPartsUsedInput>
+  connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutWoPartsUsedInput
+  upsert?: Prisma.BuildingUpsertWithoutWoPartsUsedInput
+  connect?: Prisma.BuildingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildingUpdateToOneWithWhereWithoutWoPartsUsedInput, Prisma.BuildingUpdateWithoutWoPartsUsedInput>, Prisma.BuildingUncheckedUpdateWithoutWoPartsUsedInput>
+}
+
 export type BuildingCreateNestedOneWithoutUserBuildingsInput = {
   create?: Prisma.XOR<Prisma.BuildingCreateWithoutUserBuildingsInput, Prisma.BuildingUncheckedCreateWithoutUserBuildingsInput>
   connectOrCreate?: Prisma.BuildingCreateOrConnectWithoutUserBuildingsInput
@@ -557,6 +774,16 @@ export type BuildingCreateWithoutFloorsInput = {
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutFloorsInput = {
@@ -572,6 +799,16 @@ export type BuildingUncheckedCreateWithoutFloorsInput = {
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutFloorsInput = {
@@ -602,6 +839,16 @@ export type BuildingUpdateWithoutFloorsInput = {
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutFloorsInput = {
@@ -617,6 +864,16 @@ export type BuildingUncheckedUpdateWithoutFloorsInput = {
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutAssetsInput = {
@@ -631,6 +888,16 @@ export type BuildingCreateWithoutAssetsInput = {
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutAssetsInput = {
@@ -646,6 +913,16 @@ export type BuildingUncheckedCreateWithoutAssetsInput = {
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutAssetsInput = {
@@ -676,6 +953,16 @@ export type BuildingUpdateWithoutAssetsInput = {
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutAssetsInput = {
@@ -691,6 +978,16 @@ export type BuildingUncheckedUpdateWithoutAssetsInput = {
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutWorkRequestsInput = {
@@ -705,6 +1002,16 @@ export type BuildingCreateWithoutWorkRequestsInput = {
   userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutWorkRequestsInput = {
@@ -720,6 +1027,16 @@ export type BuildingUncheckedCreateWithoutWorkRequestsInput = {
   userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutWorkRequestsInput = {
@@ -750,6 +1067,16 @@ export type BuildingUpdateWithoutWorkRequestsInput = {
   userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutWorkRequestsInput = {
@@ -765,6 +1092,16 @@ export type BuildingUncheckedUpdateWithoutWorkRequestsInput = {
   userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutWorkOrdersInput = {
@@ -779,6 +1116,16 @@ export type BuildingCreateWithoutWorkOrdersInput = {
   userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutWorkOrdersInput = {
@@ -794,6 +1141,16 @@ export type BuildingUncheckedCreateWithoutWorkOrdersInput = {
   userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutWorkOrdersInput = {
@@ -824,6 +1181,16 @@ export type BuildingUpdateWithoutWorkOrdersInput = {
   userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutWorkOrdersInput = {
@@ -839,6 +1206,16 @@ export type BuildingUncheckedUpdateWithoutWorkOrdersInput = {
   userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutPmSchedulesInput = {
@@ -853,6 +1230,16 @@ export type BuildingCreateWithoutPmSchedulesInput = {
   userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutPmSchedulesInput = {
@@ -868,6 +1255,16 @@ export type BuildingUncheckedCreateWithoutPmSchedulesInput = {
   userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutPmSchedulesInput = {
@@ -898,6 +1295,16 @@ export type BuildingUpdateWithoutPmSchedulesInput = {
   userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutPmSchedulesInput = {
@@ -913,6 +1320,1156 @@ export type BuildingUncheckedUpdateWithoutPmSchedulesInput = {
   userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutSparePartsDefaultInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutSparePartsDefaultInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutSparePartsDefaultInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedCreateWithoutSparePartsDefaultInput>
+}
+
+export type BuildingUpsertWithoutSparePartsDefaultInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedUpdateWithoutSparePartsDefaultInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedCreateWithoutSparePartsDefaultInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutSparePartsDefaultInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutSparePartsDefaultInput, Prisma.BuildingUncheckedUpdateWithoutSparePartsDefaultInput>
+}
+
+export type BuildingUpdateWithoutSparePartsDefaultInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutSparePartsDefaultInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutStockBalancesInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutStockBalancesInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutStockBalancesInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockBalancesInput, Prisma.BuildingUncheckedCreateWithoutStockBalancesInput>
+}
+
+export type BuildingUpsertWithoutStockBalancesInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutStockBalancesInput, Prisma.BuildingUncheckedUpdateWithoutStockBalancesInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockBalancesInput, Prisma.BuildingUncheckedCreateWithoutStockBalancesInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutStockBalancesInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutStockBalancesInput, Prisma.BuildingUncheckedUpdateWithoutStockBalancesInput>
+}
+
+export type BuildingUpdateWithoutStockBalancesInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutStockBalancesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutStockMovementsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutStockMovementsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockMovementsInput, Prisma.BuildingUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type BuildingUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutStockMovementsInput, Prisma.BuildingUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockMovementsInput, Prisma.BuildingUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutStockMovementsInput, Prisma.BuildingUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type BuildingUpdateWithoutStockMovementsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutPurchaseRequestsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutPurchaseRequestsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutPurchaseRequestsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedCreateWithoutPurchaseRequestsInput>
+}
+
+export type BuildingUpsertWithoutPurchaseRequestsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedUpdateWithoutPurchaseRequestsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedCreateWithoutPurchaseRequestsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutPurchaseRequestsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutPurchaseRequestsInput, Prisma.BuildingUncheckedUpdateWithoutPurchaseRequestsInput>
+}
+
+export type BuildingUpdateWithoutPurchaseRequestsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutPurchaseRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutStockAdjustmentsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutStockAdjustmentsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutStockAdjustmentsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedCreateWithoutStockAdjustmentsInput>
+}
+
+export type BuildingUpsertWithoutStockAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedUpdateWithoutStockAdjustmentsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedCreateWithoutStockAdjustmentsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutStockAdjustmentsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutStockAdjustmentsInput, Prisma.BuildingUncheckedUpdateWithoutStockAdjustmentsInput>
+}
+
+export type BuildingUpdateWithoutStockAdjustmentsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutStockAdjustmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutStockReservationsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutStockReservationsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutStockReservationsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockReservationsInput, Prisma.BuildingUncheckedCreateWithoutStockReservationsInput>
+}
+
+export type BuildingUpsertWithoutStockReservationsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutStockReservationsInput, Prisma.BuildingUncheckedUpdateWithoutStockReservationsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockReservationsInput, Prisma.BuildingUncheckedCreateWithoutStockReservationsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutStockReservationsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutStockReservationsInput, Prisma.BuildingUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type BuildingUpdateWithoutStockReservationsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutStockReservationsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutTransfersFromInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutTransfersFromInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutTransfersFromInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersFromInput, Prisma.BuildingUncheckedCreateWithoutTransfersFromInput>
+}
+
+export type BuildingCreateWithoutTransfersToInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutTransfersToInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutTransfersToInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersToInput, Prisma.BuildingUncheckedCreateWithoutTransfersToInput>
+}
+
+export type BuildingUpsertWithoutTransfersFromInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutTransfersFromInput, Prisma.BuildingUncheckedUpdateWithoutTransfersFromInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersFromInput, Prisma.BuildingUncheckedCreateWithoutTransfersFromInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutTransfersFromInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutTransfersFromInput, Prisma.BuildingUncheckedUpdateWithoutTransfersFromInput>
+}
+
+export type BuildingUpdateWithoutTransfersFromInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutTransfersFromInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUpsertWithoutTransfersToInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutTransfersToInput, Prisma.BuildingUncheckedUpdateWithoutTransfersToInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutTransfersToInput, Prisma.BuildingUncheckedCreateWithoutTransfersToInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutTransfersToInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutTransfersToInput, Prisma.BuildingUncheckedUpdateWithoutTransfersToInput>
+}
+
+export type BuildingUpdateWithoutTransfersToInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutTransfersToInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutStockCountsInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutStockCountsInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutStockCountsInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockCountsInput, Prisma.BuildingUncheckedCreateWithoutStockCountsInput>
+}
+
+export type BuildingUpsertWithoutStockCountsInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutStockCountsInput, Prisma.BuildingUncheckedUpdateWithoutStockCountsInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutStockCountsInput, Prisma.BuildingUncheckedCreateWithoutStockCountsInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutStockCountsInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutStockCountsInput, Prisma.BuildingUncheckedUpdateWithoutStockCountsInput>
+}
+
+export type BuildingUpdateWithoutStockCountsInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutStockCountsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingCreateWithoutWoPartsUsedInput = {
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingUncheckedCreateWithoutWoPartsUsedInput = {
+  id?: number
+  buildingCode: string
+  buildingName: string
+  description?: string | null
+  status?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutBuildingInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutBuildingInput
+  userBuildings?: Prisma.UserBuildingUncheckedCreateNestedManyWithoutBuildingInput
+  workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
+  pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+}
+
+export type BuildingCreateOrConnectWithoutWoPartsUsedInput = {
+  where: Prisma.BuildingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedCreateWithoutWoPartsUsedInput>
+}
+
+export type BuildingUpsertWithoutWoPartsUsedInput = {
+  update: Prisma.XOR<Prisma.BuildingUpdateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedUpdateWithoutWoPartsUsedInput>
+  create: Prisma.XOR<Prisma.BuildingCreateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedCreateWithoutWoPartsUsedInput>
+  where?: Prisma.BuildingWhereInput
+}
+
+export type BuildingUpdateToOneWithWhereWithoutWoPartsUsedInput = {
+  where?: Prisma.BuildingWhereInput
+  data: Prisma.XOR<Prisma.BuildingUpdateWithoutWoPartsUsedInput, Prisma.BuildingUncheckedUpdateWithoutWoPartsUsedInput>
+}
+
+export type BuildingUpdateWithoutWoPartsUsedInput = {
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+}
+
+export type BuildingUncheckedUpdateWithoutWoPartsUsedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  buildingName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floors?: Prisma.FloorUncheckedUpdateManyWithoutBuildingNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutBuildingNestedInput
+  userBuildings?: Prisma.UserBuildingUncheckedUpdateManyWithoutBuildingNestedInput
+  workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
+  pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingCreateWithoutUserBuildingsInput = {
@@ -927,6 +2484,16 @@ export type BuildingCreateWithoutUserBuildingsInput = {
   workRequests?: Prisma.WorkRequestCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingUncheckedCreateWithoutUserBuildingsInput = {
@@ -942,6 +2509,16 @@ export type BuildingUncheckedCreateWithoutUserBuildingsInput = {
   workRequests?: Prisma.WorkRequestUncheckedCreateNestedManyWithoutBuildingInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBuildingInput
   pmSchedules?: Prisma.PmScheduleUncheckedCreateNestedManyWithoutBuildingInput
+  sparePartsDefault?: Prisma.SparePartUncheckedCreateNestedManyWithoutDefaultBuildingInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBuildingInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBuildingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuildingInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedCreateNestedManyWithoutBuildingInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBuildingInput
+  transfersFrom?: Prisma.StockTransferUncheckedCreateNestedManyWithoutFromBuildingInput
+  transfersTo?: Prisma.StockTransferUncheckedCreateNestedManyWithoutToBuildingInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutBuildingInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutBuildingInput
 }
 
 export type BuildingCreateOrConnectWithoutUserBuildingsInput = {
@@ -972,6 +2549,16 @@ export type BuildingUpdateWithoutUserBuildingsInput = {
   workRequests?: Prisma.WorkRequestUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUpdateManyWithoutBuildingNestedInput
 }
 
 export type BuildingUncheckedUpdateWithoutUserBuildingsInput = {
@@ -987,6 +2574,16 @@ export type BuildingUncheckedUpdateWithoutUserBuildingsInput = {
   workRequests?: Prisma.WorkRequestUncheckedUpdateManyWithoutBuildingNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBuildingNestedInput
   pmSchedules?: Prisma.PmScheduleUncheckedUpdateManyWithoutBuildingNestedInput
+  sparePartsDefault?: Prisma.SparePartUncheckedUpdateManyWithoutDefaultBuildingNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBuildingNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutBuildingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuildingNestedInput
+  stockAdjustments?: Prisma.StockAdjustmentUncheckedUpdateManyWithoutBuildingNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBuildingNestedInput
+  transfersFrom?: Prisma.StockTransferUncheckedUpdateManyWithoutFromBuildingNestedInput
+  transfersTo?: Prisma.StockTransferUncheckedUpdateManyWithoutToBuildingNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutBuildingNestedInput
+  woPartsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutBuildingNestedInput
 }
 
 
@@ -1001,6 +2598,16 @@ export type BuildingCountOutputType = {
   workRequests: number
   workOrders: number
   pmSchedules: number
+  sparePartsDefault: number
+  stockBalances: number
+  stockMovements: number
+  purchaseRequests: number
+  stockAdjustments: number
+  stockReservations: number
+  transfersFrom: number
+  transfersTo: number
+  stockCounts: number
+  woPartsUsed: number
 }
 
 export type BuildingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1010,6 +2617,16 @@ export type BuildingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   workRequests?: boolean | BuildingCountOutputTypeCountWorkRequestsArgs
   workOrders?: boolean | BuildingCountOutputTypeCountWorkOrdersArgs
   pmSchedules?: boolean | BuildingCountOutputTypeCountPmSchedulesArgs
+  sparePartsDefault?: boolean | BuildingCountOutputTypeCountSparePartsDefaultArgs
+  stockBalances?: boolean | BuildingCountOutputTypeCountStockBalancesArgs
+  stockMovements?: boolean | BuildingCountOutputTypeCountStockMovementsArgs
+  purchaseRequests?: boolean | BuildingCountOutputTypeCountPurchaseRequestsArgs
+  stockAdjustments?: boolean | BuildingCountOutputTypeCountStockAdjustmentsArgs
+  stockReservations?: boolean | BuildingCountOutputTypeCountStockReservationsArgs
+  transfersFrom?: boolean | BuildingCountOutputTypeCountTransfersFromArgs
+  transfersTo?: boolean | BuildingCountOutputTypeCountTransfersToArgs
+  stockCounts?: boolean | BuildingCountOutputTypeCountStockCountsArgs
+  woPartsUsed?: boolean | BuildingCountOutputTypeCountWoPartsUsedArgs
 }
 
 /**
@@ -1064,6 +2681,76 @@ export type BuildingCountOutputTypeCountPmSchedulesArgs<ExtArgs extends runtime.
   where?: Prisma.PmScheduleWhereInput
 }
 
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountSparePartsDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SparePartWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountStockBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockBalanceWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequestWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountStockAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockAdjustmentWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountStockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountTransfersFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockTransferWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountTransfersToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockTransferWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCountWhereInput
+}
+
+/**
+ * BuildingCountOutputType without action
+ */
+export type BuildingCountOutputTypeCountWoPartsUsedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoPartUsedWhereInput
+}
+
 
 export type BuildingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1079,6 +2766,16 @@ export type BuildingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   workRequests?: boolean | Prisma.Building$workRequestsArgs<ExtArgs>
   workOrders?: boolean | Prisma.Building$workOrdersArgs<ExtArgs>
   pmSchedules?: boolean | Prisma.Building$pmSchedulesArgs<ExtArgs>
+  sparePartsDefault?: boolean | Prisma.Building$sparePartsDefaultArgs<ExtArgs>
+  stockBalances?: boolean | Prisma.Building$stockBalancesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Building$stockMovementsArgs<ExtArgs>
+  purchaseRequests?: boolean | Prisma.Building$purchaseRequestsArgs<ExtArgs>
+  stockAdjustments?: boolean | Prisma.Building$stockAdjustmentsArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Building$stockReservationsArgs<ExtArgs>
+  transfersFrom?: boolean | Prisma.Building$transfersFromArgs<ExtArgs>
+  transfersTo?: boolean | Prisma.Building$transfersToArgs<ExtArgs>
+  stockCounts?: boolean | Prisma.Building$stockCountsArgs<ExtArgs>
+  woPartsUsed?: boolean | Prisma.Building$woPartsUsedArgs<ExtArgs>
   _count?: boolean | Prisma.BuildingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["building"]>
 
@@ -1120,6 +2817,16 @@ export type BuildingInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   workRequests?: boolean | Prisma.Building$workRequestsArgs<ExtArgs>
   workOrders?: boolean | Prisma.Building$workOrdersArgs<ExtArgs>
   pmSchedules?: boolean | Prisma.Building$pmSchedulesArgs<ExtArgs>
+  sparePartsDefault?: boolean | Prisma.Building$sparePartsDefaultArgs<ExtArgs>
+  stockBalances?: boolean | Prisma.Building$stockBalancesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Building$stockMovementsArgs<ExtArgs>
+  purchaseRequests?: boolean | Prisma.Building$purchaseRequestsArgs<ExtArgs>
+  stockAdjustments?: boolean | Prisma.Building$stockAdjustmentsArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Building$stockReservationsArgs<ExtArgs>
+  transfersFrom?: boolean | Prisma.Building$transfersFromArgs<ExtArgs>
+  transfersTo?: boolean | Prisma.Building$transfersToArgs<ExtArgs>
+  stockCounts?: boolean | Prisma.Building$stockCountsArgs<ExtArgs>
+  woPartsUsed?: boolean | Prisma.Building$woPartsUsedArgs<ExtArgs>
   _count?: boolean | Prisma.BuildingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BuildingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1134,6 +2841,16 @@ export type $BuildingPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     workRequests: Prisma.$WorkRequestPayload<ExtArgs>[]
     workOrders: Prisma.$WorkOrderPayload<ExtArgs>[]
     pmSchedules: Prisma.$PmSchedulePayload<ExtArgs>[]
+    sparePartsDefault: Prisma.$SparePartPayload<ExtArgs>[]
+    stockBalances: Prisma.$StockBalancePayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    purchaseRequests: Prisma.$PurchaseRequestPayload<ExtArgs>[]
+    stockAdjustments: Prisma.$StockAdjustmentPayload<ExtArgs>[]
+    stockReservations: Prisma.$StockReservationPayload<ExtArgs>[]
+    transfersFrom: Prisma.$StockTransferPayload<ExtArgs>[]
+    transfersTo: Prisma.$StockTransferPayload<ExtArgs>[]
+    stockCounts: Prisma.$StockCountPayload<ExtArgs>[]
+    woPartsUsed: Prisma.$WoPartUsedPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1543,6 +3260,16 @@ export interface Prisma__BuildingClient<T, Null = never, ExtArgs extends runtime
   workRequests<T extends Prisma.Building$workRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$workRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workOrders<T extends Prisma.Building$workOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$workOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pmSchedules<T extends Prisma.Building$pmSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$pmSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PmSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sparePartsDefault<T extends Prisma.Building$sparePartsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$sparePartsDefaultArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SparePartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockBalances<T extends Prisma.Building$stockBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$stockBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Building$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseRequests<T extends Prisma.Building$purchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$purchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockAdjustments<T extends Prisma.Building$stockAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$stockAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReservations<T extends Prisma.Building$stockReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$stockReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transfersFrom<T extends Prisma.Building$transfersFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$transfersFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transfersTo<T extends Prisma.Building$transfersToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$transfersToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockCounts<T extends Prisma.Building$stockCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$stockCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  woPartsUsed<T extends Prisma.Building$woPartsUsedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Building$woPartsUsedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoPartUsedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2113,6 +3840,246 @@ export type Building$pmSchedulesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PmScheduleScalarFieldEnum | Prisma.PmScheduleScalarFieldEnum[]
+}
+
+/**
+ * Building.sparePartsDefault
+ */
+export type Building$sparePartsDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SparePart
+   */
+  select?: Prisma.SparePartSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SparePart
+   */
+  omit?: Prisma.SparePartOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SparePartInclude<ExtArgs> | null
+  where?: Prisma.SparePartWhereInput
+  orderBy?: Prisma.SparePartOrderByWithRelationInput | Prisma.SparePartOrderByWithRelationInput[]
+  cursor?: Prisma.SparePartWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SparePartScalarFieldEnum | Prisma.SparePartScalarFieldEnum[]
+}
+
+/**
+ * Building.stockBalances
+ */
+export type Building$stockBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockBalance
+   */
+  select?: Prisma.StockBalanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockBalance
+   */
+  omit?: Prisma.StockBalanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockBalanceInclude<ExtArgs> | null
+  where?: Prisma.StockBalanceWhereInput
+  orderBy?: Prisma.StockBalanceOrderByWithRelationInput | Prisma.StockBalanceOrderByWithRelationInput[]
+  cursor?: Prisma.StockBalanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockBalanceScalarFieldEnum | Prisma.StockBalanceScalarFieldEnum[]
+}
+
+/**
+ * Building.stockMovements
+ */
+export type Building$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * Building.purchaseRequests
+ */
+export type Building$purchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequest
+   */
+  select?: Prisma.PurchaseRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequest
+   */
+  omit?: Prisma.PurchaseRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequestInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequestWhereInput
+  orderBy?: Prisma.PurchaseRequestOrderByWithRelationInput | Prisma.PurchaseRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequestScalarFieldEnum | Prisma.PurchaseRequestScalarFieldEnum[]
+}
+
+/**
+ * Building.stockAdjustments
+ */
+export type Building$stockAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockAdjustment
+   */
+  select?: Prisma.StockAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockAdjustment
+   */
+  omit?: Prisma.StockAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.StockAdjustmentWhereInput
+  orderBy?: Prisma.StockAdjustmentOrderByWithRelationInput | Prisma.StockAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.StockAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockAdjustmentScalarFieldEnum | Prisma.StockAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * Building.stockReservations
+ */
+export type Building$stockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
+}
+
+/**
+ * Building.transfersFrom
+ */
+export type Building$transfersFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransfer
+   */
+  select?: Prisma.StockTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockTransfer
+   */
+  omit?: Prisma.StockTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockTransferInclude<ExtArgs> | null
+  where?: Prisma.StockTransferWhereInput
+  orderBy?: Prisma.StockTransferOrderByWithRelationInput | Prisma.StockTransferOrderByWithRelationInput[]
+  cursor?: Prisma.StockTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockTransferScalarFieldEnum | Prisma.StockTransferScalarFieldEnum[]
+}
+
+/**
+ * Building.transfersTo
+ */
+export type Building$transfersToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockTransfer
+   */
+  select?: Prisma.StockTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockTransfer
+   */
+  omit?: Prisma.StockTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockTransferInclude<ExtArgs> | null
+  where?: Prisma.StockTransferWhereInput
+  orderBy?: Prisma.StockTransferOrderByWithRelationInput | Prisma.StockTransferOrderByWithRelationInput[]
+  cursor?: Prisma.StockTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockTransferScalarFieldEnum | Prisma.StockTransferScalarFieldEnum[]
+}
+
+/**
+ * Building.stockCounts
+ */
+export type Building$stockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCount
+   */
+  select?: Prisma.StockCountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCount
+   */
+  omit?: Prisma.StockCountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCountInclude<ExtArgs> | null
+  where?: Prisma.StockCountWhereInput
+  orderBy?: Prisma.StockCountOrderByWithRelationInput | Prisma.StockCountOrderByWithRelationInput[]
+  cursor?: Prisma.StockCountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCountScalarFieldEnum | Prisma.StockCountScalarFieldEnum[]
+}
+
+/**
+ * Building.woPartsUsed
+ */
+export type Building$woPartsUsedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoPartUsed
+   */
+  select?: Prisma.WoPartUsedSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoPartUsed
+   */
+  omit?: Prisma.WoPartUsedOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoPartUsedInclude<ExtArgs> | null
+  where?: Prisma.WoPartUsedWhereInput
+  orderBy?: Prisma.WoPartUsedOrderByWithRelationInput | Prisma.WoPartUsedOrderByWithRelationInput[]
+  cursor?: Prisma.WoPartUsedWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoPartUsedScalarFieldEnum | Prisma.WoPartUsedScalarFieldEnum[]
 }
 
 /**

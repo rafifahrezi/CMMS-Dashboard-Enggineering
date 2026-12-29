@@ -108,6 +108,71 @@ export type PmSchedule = Prisma.PmScheduleModel
  */
 export type PmScheduleLog = Prisma.PmScheduleLogModel
 /**
+ * Model SparePart
+ * 
+ */
+export type SparePart = Prisma.SparePartModel
+/**
+ * Model StockBalance
+ * 
+ */
+export type StockBalance = Prisma.StockBalanceModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model PartEquipmentType
+ * 
+ */
+export type PartEquipmentType = Prisma.PartEquipmentTypeModel
+/**
+ * Model PurchaseRequest
+ * 
+ */
+export type PurchaseRequest = Prisma.PurchaseRequestModel
+/**
+ * Model PurchaseRequestItem
+ * 
+ */
+export type PurchaseRequestItem = Prisma.PurchaseRequestItemModel
+/**
+ * Model StockAdjustment
+ * 
+ */
+export type StockAdjustment = Prisma.StockAdjustmentModel
+/**
+ * Model StockReservation
+ * 
+ */
+export type StockReservation = Prisma.StockReservationModel
+/**
+ * Model StockTransfer
+ * 
+ */
+export type StockTransfer = Prisma.StockTransferModel
+/**
+ * Model StockTransferItem
+ * 
+ */
+export type StockTransferItem = Prisma.StockTransferItemModel
+/**
+ * Model StockCount
+ * 
+ */
+export type StockCount = Prisma.StockCountModel
+/**
+ * Model StockCountItem
+ * 
+ */
+export type StockCountItem = Prisma.StockCountItemModel
+/**
+ * Model WoPartUsed
+ * 
+ */
+export type WoPartUsed = Prisma.WoPartUsedModel
+/**
  * Model Role
  * 
  */

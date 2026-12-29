@@ -11,6 +11,8 @@ import {
 } from "@/lib/work-orders/rules";
 import { getWo } from "@/lib/work-orders/service";
 import { WoDetailActions, type WoDetailPermissions } from "../wo-client";
+import WoPartsPanel from "../wo-parts-panel";
+import { getInventoryParts } from "@/lib/inventory/page-data";
 
 const dateFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
@@ -83,6 +85,12 @@ export default async function WorkOrderDetailPage({ params }: WorkOrderDetailPag
     role: auth.role,
   };
   const canReadCost = permissions.canReadCost;
+  const canOpenInventory = hasPermission(auth, "inv:read");
+  const canEditParts =
+    !["CLOSED", "CANCELLED", "DONE", "VERIFIED"].includes(wo.status) &&
+    ((wo.assigneeId === auth.userId && hasPermission(auth, "wo:execute")) ||
+      hasPermission(auth, "wo:update"));
+  const partOptions = canEditParts ? await getInventoryParts(true) : [];
   const canOpenWr = hasPermission(auth, "wr:read");
   const canOpenAsset = hasPermission(auth, "asset.read");
   const attachmentsByKind: Record<WoPhotoKind, typeof wo.attachments> = {
@@ -388,7 +396,13 @@ export default async function WorkOrderDetailPage({ params }: WorkOrderDetailPag
               </div>
             </dl>
             <h3>13. Part</h3>
-            <NotRecorded label="Pemakaian part dan stok" />
+            <WoPartsPanel
+              woId={wo.id}
+              partsUsed={wo.partsUsed}
+              partOptions={partOptions}
+              canEdit={canEditParts}
+              canOpenInventory={canOpenInventory}
+            />
             <h3>14. Estimasi &amp; Biaya Aktual</h3>
             {canReadCost ? (
               <dl className="detail-list">

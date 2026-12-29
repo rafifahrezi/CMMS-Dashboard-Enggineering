@@ -28,6 +28,16 @@ model Building {
   workRequests  WorkRequest[]
   workOrders    WorkOrder[]
   pmSchedules   PmSchedule[]
+  sparePartsDefault SparePart[] @relation("PartDefaultBuilding")
+  stockBalances StockBalance[]
+  stockMovements StockMovement[]
+  purchaseRequests PurchaseRequest[]
+  stockAdjustments StockAdjustment[]
+  stockReservations StockReservation[]
+  transfersFrom StockTransfer[] @relation("TransferFromBuilding")
+  transfersTo StockTransfer[] @relation("TransferToBuilding")
+  stockCounts StockCount[]
+  woPartsUsed WoPartUsed[]
 
   @@map("buildings")
 }
@@ -101,6 +111,7 @@ model EquipmentType {
 
   assets      Asset[]
   pmTemplates PmTemplate[]
+  partEquipmentTypes PartEquipmentType[]
 
   @@map("equipment_types")
 }
@@ -314,6 +325,8 @@ model WorkOrder {
   attachments WoAttachment[]
   statusLogs  WoStatusLog[]
   approvals   WoApproval[]
+  partsUsed   WoPartUsed[]
+  reservations StockReservation[]
 
   @@unique([pmScheduleId, pmDueDate], map: "work_orders_pm_window_key")
   @@index([buildingId, status])
@@ -559,6 +572,375 @@ model PmScheduleLog {
 }
 
 // ---------------------------------------------------------------------------
+// Inventory Management
+// ---------------------------------------------------------------------------
+
+enum InventoryItemType {
+  SPARE_PART
+  CONSUMABLE
+  TOOL
+  MATERIAL
+  OTHER
+}
+
+enum StockMovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+enum StockMovementStatus {
+  PENDING
+  POSTED
+  REJECTED
+}
+
+enum StockAdjustmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PurchaseRequestStatus {
+  DRAFT
+  SUBMITTED
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  FULFILLED
+  CANCELLED
+}
+
+enum ReservationStatus {
+  ACTIVE
+  FULFILLED
+  RELEASED
+  CANCELLED
+}
+
+enum StockTransferStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  IN_TRANSIT
+  PARTIALLY_RECEIVED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum StockCountStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model SparePart {
+  id                Int               @id @default(autoincrement())
+  code              String            @unique
+  name              String
+  description       String?
+  category          String?
+  itemType          InventoryItemType @default(SPARE_PART) @map("item_type")
+  unit              String
+  brand             String?
+  partNumber        String?           @map("part_number")
+  minStock          Int               @default(0) @map("min_stock")
+  maxStock          Int?              @map("max_stock")
+  reorderPoint      Int?              @map("reorder_point")
+  defaultBuildingId Int?              @map("default_building_id")
+  storageLocation   String?           @map("storage_location")
+  unitCost          Decimal?          @map("unit_cost") @db.Decimal(14, 2)
+  isActive          Boolean           @default(true) @map("is_active")
+  barcode           String?           @unique
+  createdById       Int?              @map("created_by_id")
+  updatedById       Int?              @map("updated_by_id")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  updatedAt         DateTime          @updatedAt @map("updated_at")
+
+  defaultBuilding       Building?              @relation("PartDefaultBuilding", fields: [defaultBuildingId], references: [id], onDelete: Restrict)
+  createdBy             User?                  @relation("PartCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy             User?                  @relation("PartUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  balances              StockBalance[]
+  movements             StockMovement[]
+  equipmentTypes        PartEquipmentType[]
+  woPartsUsed           WoPartUsed[]
+  purchaseRequestItems  PurchaseRequestItem[]
+  adjustments           StockAdjustment[]
+  reservations          StockReservation[]
+  transferItems         StockTransferItem[]
+  stockCountItems       StockCountItem[]
+
+  @@index([name])
+  @@index([category])
+  @@index([partNumber])
+  @@index([isActive])
+  @@map("spare_parts")
+}
+
+model StockBalance {
+  id          Int      @id @default(autoincrement())
+  partId      Int      @map("part_id")
+  buildingId  Int      @map("building_id")
+  qty         Int      @default(0)
+  reservedQty Int      @default(0) @map("reserved_qty")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  part     SparePart @relation(fields: [partId], references: [id], onDelete: Restrict)
+  building Building  @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+
+  @@unique([partId, buildingId])
+  @@index([buildingId])
+  @@map("stock_balances")
+}
+
+model StockMovement {
+  id                 Int                 @id @default(autoincrement())
+  partId             Int                 @map("part_id")
+  buildingId         Int                 @map("building_id")
+  type               StockMovementType
+  status             StockMovementStatus @default(POSTED)
+  qty                Int
+  reason             String?
+  notes              String?
+  refType            String?             @map("ref_type")
+  refId              String?             @map("ref_id")
+  referenceNumber    String?             @map("reference_number")
+  supplier           String?
+  sourceLocation     String?             @map("source_location")
+  destinationLocation String?            @map("destination_location")
+  occurredAt         DateTime            @default(now()) @map("occurred_at")
+  idempotencyKey     String?             @unique @map("idempotency_key")
+  createdById        Int                 @map("created_by_id")
+  approvedById       Int?                @map("approved_by_id")
+  approvedAt         DateTime?           @map("approved_at")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+
+  part       SparePart         @relation(fields: [partId], references: [id], onDelete: Restrict)
+  building   Building          @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  createdBy  User              @relation("StockMovementCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  approvedBy User?             @relation("StockMovementApprovedBy", fields: [approvedById], references: [id], onDelete: Restrict)
+  adjustment StockAdjustment?
+
+  @@index([partId, buildingId, occurredAt])
+  @@index([buildingId, occurredAt])
+  @@index([type, status])
+  @@index([refType, refId])
+  @@map("stock_movements")
+}
+
+model PartEquipmentType {
+  partId          Int @map("part_id")
+  equipmentTypeId Int @map("equipment_type_id")
+
+  part          SparePart     @relation(fields: [partId], references: [id], onDelete: Cascade)
+  equipmentType EquipmentType @relation(fields: [equipmentTypeId], references: [id], onDelete: Restrict)
+
+  @@id([partId, equipmentTypeId])
+  @@index([equipmentTypeId])
+  @@map("part_equipment_types")
+}
+
+model PurchaseRequest {
+  id                 Int                   @id @default(autoincrement())
+  buildingId         Int                   @map("building_id")
+  status             PurchaseRequestStatus @default(PENDING_APPROVAL)
+  requestedById      Int                   @map("requested_by_id")
+  neededBy           DateTime?             @map("needed_by")
+  notes              String?
+  requiredRole       String?               @map("required_role")
+  totalEstimatedCost Decimal                 @default(0) @map("total_estimated_cost") @db.Decimal(14, 2)
+  approvedById       Int?                  @map("approved_by_id")
+  approvedAt         DateTime?             @map("approved_at")
+  decisionNote       String?               @map("decision_note")
+  createdAt          DateTime              @default(now()) @map("created_at")
+  updatedAt          DateTime              @updatedAt @map("updated_at")
+
+  building    Building              @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  requestedBy User                  @relation("PrRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  approvedBy  User?                 @relation("PrApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  items       PurchaseRequestItem[]
+
+  @@index([buildingId, status])
+  @@index([status, createdAt])
+  @@map("purchase_requests")
+}
+
+model PurchaseRequestItem {
+  id        Int      @id @default(autoincrement())
+  requestId Int      @map("request_id")
+  partId    Int      @map("part_id")
+  qty       Int
+  unitCost  Decimal? @map("unit_cost") @db.Decimal(14, 2)
+  notes     String?
+
+  request PurchaseRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  part    SparePart       @relation(fields: [partId], references: [id], onDelete: Restrict)
+
+  @@unique([requestId, partId])
+  @@map("purchase_request_items")
+}
+
+model StockAdjustment {
+  id             Int                   @id @default(autoincrement())
+  partId         Int                   @map("part_id")
+  buildingId     Int                   @map("building_id")
+  previousQty    Int                   @map("previous_qty")
+  adjustmentQty  Int                   @map("adjustment_qty")
+  newQty         Int                   @map("new_qty")
+  reason         String
+  notes          String?
+  status         StockAdjustmentStatus @default(PENDING)
+  requestedById  Int                   @map("requested_by_id")
+  approvedById   Int?                  @map("approved_by_id")
+  approvedAt     DateTime?             @map("approved_at")
+  decisionNote   String?               @map("decision_note")
+  movementId     Int?                  @unique @map("movement_id")
+  createdAt      DateTime              @default(now()) @map("created_at")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+
+  part        SparePart      @relation(fields: [partId], references: [id], onDelete: Restrict)
+  building    Building       @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  requestedBy User           @relation("AdjRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  approvedBy  User?          @relation("AdjApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  movement    StockMovement? @relation(fields: [movementId], references: [id], onDelete: Restrict)
+
+  @@index([buildingId, status])
+  @@index([status, createdAt])
+  @@map("stock_adjustments")
+}
+
+model StockReservation {
+  id           Int               @id @default(autoincrement())
+  partId       Int               @map("part_id")
+  buildingId   Int               @map("building_id")
+  workOrderId  Int?              @map("work_order_id")
+  qty          Int
+  remainingQty Int               @default(0) @map("remaining_qty")
+  status       ReservationStatus @default(ACTIVE)
+  notes        String?
+  createdById  Int               @map("created_by_id")
+  releasedById Int?              @map("released_by_id")
+  releasedAt   DateTime?         @map("released_at")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  part       SparePart  @relation(fields: [partId], references: [id], onDelete: Restrict)
+  building   Building   @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  workOrder  WorkOrder? @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  createdBy  User       @relation("ResCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  releasedBy User?      @relation("ResReleaser", fields: [releasedById], references: [id], onDelete: Restrict)
+
+  @@index([partId, buildingId, status])
+  @@index([buildingId, status])
+  @@index([workOrderId])
+  @@map("stock_reservations")
+}
+
+model StockTransfer {
+  id            Int                 @id @default(autoincrement())
+  fromBuildingId Int                @map("from_building_id")
+  toBuildingId  Int                 @map("to_building_id")
+  status        StockTransferStatus @default(PENDING_APPROVAL)
+  requestedById Int                 @map("requested_by_id")
+  approvedById  Int?                @map("approved_by_id")
+  approvedAt    DateTime?           @map("approved_at")
+  dispatchedById Int?               @map("dispatched_by_id")
+  dispatchedAt  DateTime?           @map("dispatched_at")
+  receivedById  Int?                @map("received_by_id")
+  receivedAt    DateTime?           @map("received_at")
+  decisionNote  String?             @map("decision_note")
+  notes         String?
+  createdAt     DateTime            @default(now()) @map("created_at")
+  updatedAt     DateTime            @updatedAt @map("updated_at")
+
+  fromBuilding Building            @relation("TransferFromBuilding", fields: [fromBuildingId], references: [id], onDelete: Restrict)
+  toBuilding   Building            @relation("TransferToBuilding", fields: [toBuildingId], references: [id], onDelete: Restrict)
+  requestedBy  User                @relation("TransferRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  approvedBy   User?               @relation("TransferApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  dispatchedBy User?               @relation("TransferDispatcher", fields: [dispatchedById], references: [id], onDelete: Restrict)
+  receivedBy   User?               @relation("TransferReceiver", fields: [receivedById], references: [id], onDelete: Restrict)
+  items        StockTransferItem[]
+
+  @@index([fromBuildingId, status])
+  @@index([toBuildingId, status])
+  @@map("stock_transfers")
+}
+
+model StockTransferItem {
+  id         Int @id @default(autoincrement())
+  transferId Int @map("transfer_id")
+  partId     Int @map("part_id")
+  qty        Int
+
+  transfer StockTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  part     SparePart     @relation(fields: [partId], references: [id], onDelete: Restrict)
+
+  @@unique([transferId, partId])
+  @@map("stock_transfer_items")
+}
+
+model StockCount {
+  id            Int              @id @default(autoincrement())
+  buildingId    Int              @map("building_id")
+  status        StockCountStatus @default(SUBMITTED)
+  requestedById Int              @map("requested_by_id")
+  approvedById  Int?             @map("approved_by_id")
+  approvedAt    DateTime?        @map("approved_at")
+  decisionNote  String?          @map("decision_note")
+  notes         String?
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  building    Building         @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  requestedBy User             @relation("CountRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  approvedBy  User?            @relation("CountApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  items       StockCountItem[]
+
+  @@index([buildingId, status])
+  @@map("stock_counts")
+}
+
+model StockCountItem {
+  id           Int    @id @default(autoincrement())
+  stockCountId Int    @map("stock_count_id")
+  partId       Int    @map("part_id")
+  systemQty    Int    @map("system_qty")
+  countedQty   Int    @map("counted_qty")
+  varianceQty  Int    @map("variance_qty")
+  notes        String?
+
+  stockCount StockCount @relation(fields: [stockCountId], references: [id], onDelete: Cascade)
+  part       SparePart   @relation(fields: [partId], references: [id], onDelete: Restrict)
+
+  @@unique([stockCountId, partId])
+  @@map("stock_count_items")
+}
+
+model WoPartUsed {
+  id          Int      @id @default(autoincrement())
+  workOrderId Int      @map("work_order_id")
+  partId      Int      @map("part_id")
+  buildingId  Int      @map("building_id")
+  qty         Int
+  createdById Int?     @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  part      SparePart @relation(fields: [partId], references: [id], onDelete: Restrict)
+  building  Building  @relation(fields: [buildingId], references: [id], onDelete: Restrict)
+  createdBy User?     @relation("WoPartCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([workOrderId, partId])
+  @@index([partId])
+  @@index([buildingId])
+  @@map("wo_parts_used")
+}
+
+// ---------------------------------------------------------------------------
 // Identity, authentication & authorization
 // ---------------------------------------------------------------------------
 
@@ -682,6 +1064,23 @@ model User {
   pmSchedulesCreated          PmSchedule[]         @relation("PmScheduleCreator")
   pmSchedulesUpdated          PmSchedule[]         @relation("PmScheduleUpdater")
   pmScheduleLogs              PmScheduleLog[]      @relation("PmScheduleLogActor")
+  sparePartsCreated           SparePart[]          @relation("PartCreatedBy")
+  sparePartsUpdated           SparePart[]          @relation("PartUpdatedBy")
+  stockMovementsCreated       StockMovement[]      @relation("StockMovementCreatedBy")
+  stockMovementsApproved      StockMovement[]      @relation("StockMovementApprovedBy")
+  purchaseRequestsRequested   PurchaseRequest[]    @relation("PrRequester")
+  purchaseRequestsApproved    PurchaseRequest[]    @relation("PrApprover")
+  stockAdjustmentsRequested   StockAdjustment[]    @relation("AdjRequester")
+  stockAdjustmentsApproved    StockAdjustment[]    @relation("AdjApprover")
+  stockReservationsCreated    StockReservation[]   @relation("ResCreator")
+  stockReservationsReleased   StockReservation[]   @relation("ResReleaser")
+  stockTransfersRequested     StockTransfer[]      @relation("TransferRequester")
+  stockTransfersApproved      StockTransfer[]      @relation("TransferApprover")
+  stockTransfersDispatched    StockTransfer[]      @relation("TransferDispatcher")
+  stockTransfersReceived      StockTransfer[]      @relation("TransferReceiver")
+  stockCountsRequested        StockCount[]         @relation("CountRequester")
+  stockCountsApproved         StockCount[]         @relation("CountApprover")
+  woPartsUsed                 WoPartUsed[]         @relation("WoPartCreator")
 
   @@index([roleId])
   @@index([isActive])

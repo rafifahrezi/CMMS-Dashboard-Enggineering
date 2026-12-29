@@ -69,6 +69,19 @@ export const ModelName = {
   PmTemplateItem: 'PmTemplateItem',
   PmSchedule: 'PmSchedule',
   PmScheduleLog: 'PmScheduleLog',
+  SparePart: 'SparePart',
+  StockBalance: 'StockBalance',
+  StockMovement: 'StockMovement',
+  PartEquipmentType: 'PartEquipmentType',
+  PurchaseRequest: 'PurchaseRequest',
+  PurchaseRequestItem: 'PurchaseRequestItem',
+  StockAdjustment: 'StockAdjustment',
+  StockReservation: 'StockReservation',
+  StockTransfer: 'StockTransfer',
+  StockTransferItem: 'StockTransferItem',
+  StockCount: 'StockCount',
+  StockCountItem: 'StockCountItem',
+  WoPartUsed: 'WoPartUsed',
   Role: 'Role',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
@@ -443,6 +456,226 @@ export const PmScheduleLogScalarFieldEnum = {
 } as const
 
 export type PmScheduleLogScalarFieldEnum = (typeof PmScheduleLogScalarFieldEnum)[keyof typeof PmScheduleLogScalarFieldEnum]
+
+
+export const SparePartScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  category: 'category',
+  itemType: 'itemType',
+  unit: 'unit',
+  brand: 'brand',
+  partNumber: 'partNumber',
+  minStock: 'minStock',
+  maxStock: 'maxStock',
+  reorderPoint: 'reorderPoint',
+  defaultBuildingId: 'defaultBuildingId',
+  storageLocation: 'storageLocation',
+  unitCost: 'unitCost',
+  isActive: 'isActive',
+  barcode: 'barcode',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SparePartScalarFieldEnum = (typeof SparePartScalarFieldEnum)[keyof typeof SparePartScalarFieldEnum]
+
+
+export const StockBalanceScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  buildingId: 'buildingId',
+  qty: 'qty',
+  reservedQty: 'reservedQty',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockBalanceScalarFieldEnum = (typeof StockBalanceScalarFieldEnum)[keyof typeof StockBalanceScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  buildingId: 'buildingId',
+  type: 'type',
+  status: 'status',
+  qty: 'qty',
+  reason: 'reason',
+  notes: 'notes',
+  refType: 'refType',
+  refId: 'refId',
+  referenceNumber: 'referenceNumber',
+  supplier: 'supplier',
+  sourceLocation: 'sourceLocation',
+  destinationLocation: 'destinationLocation',
+  occurredAt: 'occurredAt',
+  idempotencyKey: 'idempotencyKey',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const PartEquipmentTypeScalarFieldEnum = {
+  partId: 'partId',
+  equipmentTypeId: 'equipmentTypeId'
+} as const
+
+export type PartEquipmentTypeScalarFieldEnum = (typeof PartEquipmentTypeScalarFieldEnum)[keyof typeof PartEquipmentTypeScalarFieldEnum]
+
+
+export const PurchaseRequestScalarFieldEnum = {
+  id: 'id',
+  buildingId: 'buildingId',
+  status: 'status',
+  requestedById: 'requestedById',
+  neededBy: 'neededBy',
+  notes: 'notes',
+  requiredRole: 'requiredRole',
+  totalEstimatedCost: 'totalEstimatedCost',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  decisionNote: 'decisionNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseRequestScalarFieldEnum = (typeof PurchaseRequestScalarFieldEnum)[keyof typeof PurchaseRequestScalarFieldEnum]
+
+
+export const PurchaseRequestItemScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  partId: 'partId',
+  qty: 'qty',
+  unitCost: 'unitCost',
+  notes: 'notes'
+} as const
+
+export type PurchaseRequestItemScalarFieldEnum = (typeof PurchaseRequestItemScalarFieldEnum)[keyof typeof PurchaseRequestItemScalarFieldEnum]
+
+
+export const StockAdjustmentScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  buildingId: 'buildingId',
+  previousQty: 'previousQty',
+  adjustmentQty: 'adjustmentQty',
+  newQty: 'newQty',
+  reason: 'reason',
+  notes: 'notes',
+  status: 'status',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  decisionNote: 'decisionNote',
+  movementId: 'movementId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockAdjustmentScalarFieldEnum = (typeof StockAdjustmentScalarFieldEnum)[keyof typeof StockAdjustmentScalarFieldEnum]
+
+
+export const StockReservationScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  buildingId: 'buildingId',
+  workOrderId: 'workOrderId',
+  qty: 'qty',
+  remainingQty: 'remainingQty',
+  status: 'status',
+  notes: 'notes',
+  createdById: 'createdById',
+  releasedById: 'releasedById',
+  releasedAt: 'releasedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockReservationScalarFieldEnum = (typeof StockReservationScalarFieldEnum)[keyof typeof StockReservationScalarFieldEnum]
+
+
+export const StockTransferScalarFieldEnum = {
+  id: 'id',
+  fromBuildingId: 'fromBuildingId',
+  toBuildingId: 'toBuildingId',
+  status: 'status',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  dispatchedById: 'dispatchedById',
+  dispatchedAt: 'dispatchedAt',
+  receivedById: 'receivedById',
+  receivedAt: 'receivedAt',
+  decisionNote: 'decisionNote',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockTransferScalarFieldEnum = (typeof StockTransferScalarFieldEnum)[keyof typeof StockTransferScalarFieldEnum]
+
+
+export const StockTransferItemScalarFieldEnum = {
+  id: 'id',
+  transferId: 'transferId',
+  partId: 'partId',
+  qty: 'qty'
+} as const
+
+export type StockTransferItemScalarFieldEnum = (typeof StockTransferItemScalarFieldEnum)[keyof typeof StockTransferItemScalarFieldEnum]
+
+
+export const StockCountScalarFieldEnum = {
+  id: 'id',
+  buildingId: 'buildingId',
+  status: 'status',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  decisionNote: 'decisionNote',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockCountScalarFieldEnum = (typeof StockCountScalarFieldEnum)[keyof typeof StockCountScalarFieldEnum]
+
+
+export const StockCountItemScalarFieldEnum = {
+  id: 'id',
+  stockCountId: 'stockCountId',
+  partId: 'partId',
+  systemQty: 'systemQty',
+  countedQty: 'countedQty',
+  varianceQty: 'varianceQty',
+  notes: 'notes'
+} as const
+
+export type StockCountItemScalarFieldEnum = (typeof StockCountItemScalarFieldEnum)[keyof typeof StockCountItemScalarFieldEnum]
+
+
+export const WoPartUsedScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  partId: 'partId',
+  buildingId: 'buildingId',
+  qty: 'qty',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WoPartUsedScalarFieldEnum = (typeof WoPartUsedScalarFieldEnum)[keyof typeof WoPartUsedScalarFieldEnum]
 
 
 export const RoleScalarFieldEnum = {

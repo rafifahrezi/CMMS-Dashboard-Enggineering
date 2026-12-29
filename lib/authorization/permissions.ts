@@ -114,8 +114,20 @@ export const PERMISSION_CATALOG: readonly PermissionDefinition[] = [
   define("inventory", "adjust", "Perform stock adjustment / opname"),
   define("inventory", "adjust.approve", "Approve stock adjustment"),
   define("inventory", "purchase.approve", "Approve purchase request"),
+  { code: "inv:read", module: "inventory", action: "read", description: "View inventory items, stock balances and movements within scope" },
+  { code: "inv:part-manage", module: "inventory", action: "part-manage", description: "Create, update and deactivate inventory master items" },
+  { code: "inv:stock-in", module: "inventory", action: "stock-in", description: "Post stock receiving transactions" },
+  { code: "inv:adjust", module: "inventory", action: "adjust", description: "Request stock adjustments" },
+  { code: "inv:adjust-approve", module: "inventory", action: "adjust-approve", description: "Approve or reject stock adjustments and physical counts" },
+  { code: "inv:opname", module: "inventory", action: "opname", description: "Create physical stock count sessions" },
+  { code: "inv:pr-create", module: "inventory", action: "pr-create", description: "Create purchase requests" },
+  { code: "inv:pr-read", module: "inventory", action: "pr-read", description: "View purchase requests" },
+  { code: "inv:pr-approve", module: "inventory", action: "pr-approve", description: "Approve or reject purchase requests" },
   define("report", "view", "View reports"),
   define("report", "export", "Export reports"),
+  { code: "report:read", module: "report", action: "read", description: "Run reports within authorized scope" },
+  { code: "report:read-self", module: "report", action: "read-self", description: "Run own technician performance report" },
+  { code: "report:export", module: "report", action: "export", description: "Export reports as CSV" },
   define("master_data", "view", "View master data"),
   define("master_data", "create", "Create master data"),
   define("master_data", "update", "Update master data"),
@@ -169,8 +181,17 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "wo:correct",
     "inventory.view",
     "inventory.create",
+    "inv:read",
+    "inv:part-manage",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
     "report.view",
     "report.export",
+    "report:read",
+    "report:export",
     "master_data.view",
     "master_data.create",
     "master_data.update",
@@ -238,8 +259,18 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "inventory.adjust",
     "inventory.adjust.approve",
     "inventory.purchase.approve",
+    "inv:read",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:adjust-approve",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
+    "inv:pr-approve",
     "report.view",
     "report.export",
+    "report:read",
+    "report:export",
     "master_data.view",
     "master_data.update",
     "user.view",
@@ -268,8 +299,13 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "wo:approve",
     "inventory.view",
     "inventory.purchase.approve",
+    "inv:read",
+    "inv:pr-read",
+    "inv:pr-approve",
     "report.view",
     "report.export",
+    "report:read",
+    "report:export",
     "master_data.view",
     "user.view",
   ],
@@ -314,8 +350,16 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "inventory.view",
     "inventory.create",
     "inventory.adjust",
+    "inv:read",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
     "report.view",
     "report.export",
+    "report:read",
+    "report:export",
     "master_data.view",
   ],
   TECHNICIAN: [
@@ -332,8 +376,28 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "wo:read",
     "wo:execute",
     "inventory.view",
+    "inv:read",
     "report.view",
+    "report:read-self",
   ],
+};
+
+/** Report permission codes (3). Legacy report.view/report.export stay intact. */
+export const REPORT_PERMISSIONS = [
+  "report:read",
+  "report:read-self",
+  "report:export",
+] as const;
+
+export type ReportPermission = (typeof REPORT_PERMISSIONS)[number];
+
+/** Expected DB grants for report:* per role (Report.md section 3). */
+export const REPORT_PERMISSION_MATRIX: Record<RoleCode, readonly ReportPermission[]> = {
+  ADMIN: ["report:read", "report:export"],
+  CHIEF: ["report:read", "report:export"],
+  BUILDING_MANAGER: ["report:read", "report:export"],
+  SUPERVISOR: ["report:read", "report:export"],
+  TECHNICIAN: ["report:read-self"],
 };
 
 export function isRoleCode(value: string): value is RoleCode {
@@ -430,4 +494,52 @@ export const PM_PERMISSION_MATRIX: Record<RoleCode, readonly PmPermission[]> = {
     "pm:reschedule",
   ],
   TECHNICIAN: ["pm:read"],
+};
+
+/** Inventory permission codes (9). */
+export const INV_PERMISSIONS = [
+  "inv:read",
+  "inv:part-manage",
+  "inv:stock-in",
+  "inv:adjust",
+  "inv:adjust-approve",
+  "inv:opname",
+  "inv:pr-create",
+  "inv:pr-read",
+  "inv:pr-approve",
+] as const;
+
+export type InvPermission = (typeof INV_PERMISSIONS)[number];
+
+/** Expected DB grants for inv:* per role (Inventory.md role matrix). */
+export const INV_PERMISSION_MATRIX: Record<RoleCode, readonly InvPermission[]> = {
+  ADMIN: [
+    "inv:read",
+    "inv:part-manage",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
+  ],
+  CHIEF: [
+    "inv:read",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:adjust-approve",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
+    "inv:pr-approve",
+  ],
+  BUILDING_MANAGER: ["inv:read", "inv:pr-read", "inv:pr-approve"],
+  SUPERVISOR: [
+    "inv:read",
+    "inv:stock-in",
+    "inv:adjust",
+    "inv:opname",
+    "inv:pr-create",
+    "inv:pr-read",
+  ],
+  TECHNICIAN: ["inv:read"],
 };

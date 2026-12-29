@@ -1,0 +1,42 @@
+[
+  {
+    "buildingCode": "GU",
+    "buildingName": "Gedung Utama",
+    "description": "Lokasi induk Gedung Utama untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "G",
+    "buildingName": "Gedung G",
+    "description": "Lokasi induk Gedung G untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "GSG",
+    "buildingName": "Gedung Serba Guna",
+    "description": "Lokasi induk Gedung Serba Guna untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "SDA",
+    "buildingName": "Gedung SDA",
+    "description": "Lokasi induk Gedung SDA untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "GPM",
+    "buildingName": "Gedung Parkir Mobil",
+    "description": "Lokasi induk Gedung Parkir Mobil untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "GPR",
+    "buildingName": "Gedung Parkir Motor",
+    "description": "Lokasi induk Gedung Parkir Motor untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "KL",
+    "buildingName": "Kantin Layang",
+    "description": "Lokasi induk Kantin Layang untuk CMMS Engineering."
+  },
+  {
+    "buildingCode": "KAW",
+    "buildingName": "Kawasan",
+    "description": "Lokasi induk Kawasan untuk CMMS Engineering."
+  }
+]

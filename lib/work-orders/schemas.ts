@@ -335,3 +335,16 @@ export type AssignWoInput = z.infer<typeof assignSchema>;
 export type ApprovalDecisionInput = z.infer<typeof approvalDecisionSchema>;
 export type TaskCreateInput = z.infer<typeof taskCreateSchema>;
 export type TaskUpdateInput = z.infer<typeof taskUpdateSchema>;
+
+export const woPartCreateSchema = z
+  .object({
+    partId: positiveId,
+    qty: z.number().int().min(1).max(1_000_000_000),
+  })
+  .strict();
+
+export const woPartUpdateSchema = z
+  .object({
+    qty: z.number().int().min(1).max(1_000_000_000),
+  })
+  .strict();

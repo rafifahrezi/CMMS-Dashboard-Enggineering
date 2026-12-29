@@ -27,6 +27,7 @@ import {
   PHOTO_RULES,
   REASON_MIN,
   STATUS_LABELS,
+  TERMINAL_STATUSES,
   findTransition,
   parseWoNumber,
   woNumber,
@@ -37,6 +38,7 @@ import {
   type WoType,
 } from "@/lib/work-orders/rules";
 import { woScope } from "@/lib/work-orders/scope";
+import { consumeStockTx, returnStockTx } from "@/lib/inventory/service";
 import {
   deleteAttachmentFile,
   readAttachmentFile,
@@ -77,6 +79,9 @@ export type WoErrorCode =
   | "WR_ALREADY_CONVERTED"
   | "DUPLICATE_PM_WINDOW"
   | "ATTACHMENT_LIMIT"
+  | "INSUFFICIENT_STOCK"
+  | "PART_INACTIVE"
+  | "INVALID_STATE"
   | "FILE_TOO_LARGE"
   | "UNSUPPORTED_FILE_TYPE"
   | "CONFIG_ERROR";
@@ -109,6 +114,9 @@ const ERROR_STATUS: Record<WoErrorCode, number> = {
   WR_ALREADY_CONVERTED: 409,
   DUPLICATE_PM_WINDOW: 409,
   ATTACHMENT_LIMIT: 409,
+  INSUFFICIENT_STOCK: 409,
+  PART_INACTIVE: 409,
+  INVALID_STATE: 409,
   FILE_TOO_LARGE: 413,
   UNSUPPORTED_FILE_TYPE: 415,
   CONFIG_ERROR: 500,
@@ -304,6 +312,21 @@ const detailSelect = {
     },
     orderBy: { createdAt: "asc" as const },
   },
+  partsUsed: {
+    select: {
+      id: true,
+      partId: true,
+      buildingId: true,
+      qty: true,
+      createdById: true,
+      createdAt: true,
+      updatedAt: true,
+      part: { select: { id: true, code: true, name: true, unit: true } },
+      building: { select: { id: true, buildingCode: true, buildingName: true } },
+      createdBy: { select: { id: true, name: true } },
+    },
+    orderBy: { createdAt: "asc" as const },
+  },
 } as const;
 
 type ListRow = Prisma.WorkOrderGetPayload<{ select: typeof listSelect }>;
@@ -424,6 +447,22 @@ function mapDetailRow(row: DetailRow, canReadCost: boolean) {
       actor: log.actor,
       reason: log.reason,
       createdAt: log.createdAt.toISOString(),
+    })),
+    partsUsed: row.partsUsed.map((part) => ({
+      id: part.id,
+      partId: part.partId,
+      buildingId: part.buildingId,
+      qty: part.qty,
+      createdById: part.createdById,
+      createdAt: part.createdAt.toISOString(),
+      updatedAt: part.updatedAt.toISOString(),
+      part: part.part,
+      building: {
+        id: part.building.id,
+        code: part.building.buildingCode,
+        name: part.building.buildingName,
+      },
+      createdBy: part.createdBy,
     })),
   };
   if (!canReadCost) return detail;
@@ -2167,6 +2206,262 @@ export async function createWoFromPmTx(
     tx,
   );
   return { ok: true, data: { id: created.id } };
+}
+
+// ---------------------------------------------------------------------------
+// Parts used (atomic stock consumption via Inventory service)
+// ---------------------------------------------------------------------------
+
+async function loadWoForPartsTx(
+  tx: Prisma.TransactionClient,
+  actor: AuthContext,
+  woId: number,
+) {
+  const scope = await woScope(actor);
+  const wo = await tx.workOrder.findFirst({
+    where: { AND: [scope, { id: woId }] },
+    select: {
+      id: true,
+      status: true,
+      buildingId: true,
+      assigneeId: true,
+      createdById: true,
+    },
+  });
+  if (!wo) return { ok: false as const, failure: fail("NOT_FOUND", "Work Order tidak ditemukan") };
+  if (TERMINAL_STATUSES.includes(wo.status)) {
+    return {
+      ok: false as const,
+      failure: fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`),
+    };
+  }
+  const isAssignee = wo.assigneeId === actor.userId;
+  const allowed = (isAssignee && can(actor, "wo:execute")) || can(actor, "wo:update");
+  if (!allowed) {
+    return {
+      ok: false as const,
+      failure: fail("FORBIDDEN", "Hanya petugas atau perencana yang dapat mencatat pemakaian part"),
+    };
+  }
+  if (!EDITABLE_PLANNER_STATUSES.includes(wo.status)) {
+    return {
+      ok: false as const,
+      failure: fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} tidak dapat diubah partnya`),
+    };
+  }
+  return { ok: true as const, wo };
+}
+
+function mapPartResultFailure(
+  code: string,
+  message?: string,
+  details?: Record<string, unknown>,
+): WoFailure {
+  if (code === "INSUFFICIENT_STOCK") {
+    return fail("INSUFFICIENT_STOCK", message ?? "Stok tidak mencukupi", details);
+  }
+  if (code === "PART_INACTIVE") return fail("PART_INACTIVE", message ?? "Part tidak aktif", details);
+  if (code === "NOT_FOUND") return fail("NOT_FOUND", message ?? "Part tidak ditemukan", details);
+  return fail("INVALID_INPUT", message ?? "Input part tidak valid", details);
+}
+
+async function fetchPartOrFailTx(
+  tx: Prisma.TransactionClient,
+  partId: number,
+): Promise<
+  | { ok: true; part: { id: number; code: string; name: string; unit: string; isActive: boolean } }
+  | { ok: false; failure: WoFailure }
+> {
+  const part = await tx.sparePart.findUnique({
+    where: { id: partId },
+    select: { id: true, code: true, name: true, unit: true, isActive: true },
+  });
+  if (!part) return { ok: false, failure: fail("NOT_FOUND", "Part tidak ditemukan") };
+  if (!part.isActive) return { ok: false, failure: fail("PART_INACTIVE", "Part tidak aktif") };
+  return { ok: true, part };
+}
+
+export async function addWoPart(
+  actor: AuthContext,
+  woId: number,
+  input: { partId: number; qty: number },
+  meta?: Partial<AuditMeta>,
+): Promise<WoResult<WoDetailDto>> {
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const loaded = await loadWoForPartsTx(tx, actor, woId);
+      if (!loaded.ok) return loaded.failure;
+      const wo = loaded.wo;
+      const partCheck = await fetchPartOrFailTx(tx, input.partId);
+      if (!partCheck.ok) return partCheck.failure;
+      const existing = await tx.woPartUsed.findUnique({
+        where: { workOrderId_partId: { workOrderId: wo.id, partId: input.partId } },
+        select: { id: true },
+      });
+      if (existing) {
+        return fail("INVALID_STATE", "Part sudah tercatat pada Work Order ini", {
+          partId: input.partId,
+        });
+      }
+      const consumed = await consumeStockTx(tx, {
+        partId: input.partId,
+        buildingId: wo.buildingId,
+        qty: input.qty,
+        userId: actor.userId,
+        refType: "WORK_ORDER",
+        refId: String(wo.id),
+        referenceNumber: woNumber(wo.id),
+        reason: `Pemakaian part pada ${woNumber(wo.id)}`,
+      });
+      if (!consumed.ok) return mapPartResultFailure(consumed.code, consumed.message, consumed.details);
+      await tx.woPartUsed.create({
+        data: {
+          workOrderId: wo.id,
+          partId: input.partId,
+          buildingId: wo.buildingId,
+          qty: input.qty,
+          createdById: actor.userId,
+        },
+      });
+      await recordAudit(
+        {
+          actorUserId: actor.userId,
+          action: "WO_PART_ADD",
+          module: "work_order",
+          entityType: "wo_parts_used",
+          entityId: wo.id,
+          newValues: {
+            partId: input.partId,
+            partCode: partCheck.part.code,
+            qty: input.qty,
+            buildingId: wo.buildingId,
+            movementId: consumed.data.movementId,
+          },
+          ...metaFields(meta),
+        },
+        tx,
+      );
+      return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    });
+    return result;
+  } catch (error) {
+    if (error instanceof TxAbort) return error.failure;
+    if (isPrismaError(error, "P2002")) {
+      return fail("INVALID_STATE", "Part sudah tercatat pada Work Order ini");
+    }
+    throw error;
+  }
+}
+
+export async function updateWoPart(
+  actor: AuthContext,
+  woId: number,
+  partId: number,
+  input: { qty: number },
+  meta?: Partial<AuditMeta>,
+): Promise<WoResult<WoDetailDto>> {
+  const result = await prisma.$transaction(async (tx) => {
+    const loaded = await loadWoForPartsTx(tx, actor, woId);
+    if (!loaded.ok) return loaded.failure;
+    const wo = loaded.wo;
+    const row = await tx.woPartUsed.findUnique({
+      where: { workOrderId_partId: { workOrderId: wo.id, partId } },
+      select: { id: true, qty: true },
+    });
+    if (!row) return fail("NOT_FOUND", "Pemakaian part tidak ditemukan");
+    const delta = input.qty - row.qty;
+    if (delta === 0) {
+      return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    }
+    if (delta > 0) {
+      const partCheck = await fetchPartOrFailTx(tx, partId);
+      if (!partCheck.ok) return partCheck.failure;
+      const consumed = await consumeStockTx(tx, {
+        partId,
+        buildingId: wo.buildingId,
+        qty: delta,
+        userId: actor.userId,
+        refType: "WORK_ORDER",
+        refId: String(wo.id),
+        referenceNumber: woNumber(wo.id),
+        reason: `Penambahan pemakaian part pada ${woNumber(wo.id)}`,
+      });
+      if (!consumed.ok) return mapPartResultFailure(consumed.code, consumed.message, consumed.details);
+    } else {
+      const returned = await returnStockTx(tx, {
+        partId,
+        buildingId: wo.buildingId,
+        qty: -delta,
+        userId: actor.userId,
+        refType: "WO_RETURN",
+        refId: String(wo.id),
+        referenceNumber: woNumber(wo.id),
+        reason: `Pengurangan pemakaian part pada ${woNumber(wo.id)}`,
+      });
+      if (!returned.ok) return mapPartResultFailure(returned.code, returned.message, returned.details);
+    }
+    await tx.woPartUsed.update({ where: { id: row.id }, data: { qty: input.qty } });
+    await recordAudit(
+      {
+        actorUserId: actor.userId,
+        action: "WO_PART_UPDATE",
+        module: "work_order",
+        entityType: "wo_parts_used",
+        entityId: wo.id,
+        oldValues: { partId, qty: row.qty },
+        newValues: { partId, qty: input.qty, buildingId: wo.buildingId },
+        ...metaFields(meta),
+      },
+      tx,
+    );
+    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+  });
+  return result;
+}
+
+export async function removeWoPart(
+  actor: AuthContext,
+  woId: number,
+  partId: number,
+  meta?: Partial<AuditMeta>,
+): Promise<WoResult<WoDetailDto>> {
+  const result = await prisma.$transaction(async (tx) => {
+    const loaded = await loadWoForPartsTx(tx, actor, woId);
+    if (!loaded.ok) return loaded.failure;
+    const wo = loaded.wo;
+    const row = await tx.woPartUsed.findUnique({
+      where: { workOrderId_partId: { workOrderId: wo.id, partId } },
+      select: { id: true, qty: true },
+    });
+    if (!row) return fail("NOT_FOUND", "Pemakaian part tidak ditemukan");
+    const returned = await returnStockTx(tx, {
+      partId,
+      buildingId: wo.buildingId,
+      qty: row.qty,
+      userId: actor.userId,
+      refType: "WO_RETURN",
+      refId: String(wo.id),
+      referenceNumber: woNumber(wo.id),
+      reason: `Pembatalan pemakaian part pada ${woNumber(wo.id)}`,
+    });
+    if (!returned.ok) return mapPartResultFailure(returned.code, returned.message, returned.details);
+    await tx.woPartUsed.delete({ where: { id: row.id } });
+    await recordAudit(
+      {
+        actorUserId: actor.userId,
+        action: "WO_PART_REMOVE",
+        module: "work_order",
+        entityType: "wo_parts_used",
+        entityId: wo.id,
+        oldValues: { partId, qty: row.qty },
+        newValues: { removed: true, buildingId: wo.buildingId },
+        ...metaFields(meta),
+      },
+      tx,
+    );
+    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+  });
+  return result;
 }
 
 // ---------------------------------------------------------------------------

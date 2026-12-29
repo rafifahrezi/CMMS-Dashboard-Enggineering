@@ -9,6 +9,10 @@ import {
   ROLES,
   WO_PERMISSION_MATRIX,
   WO_PERMISSIONS,
+  INV_PERMISSION_MATRIX,
+  INV_PERMISSIONS,
+  REPORT_PERMISSION_MATRIX,
+  REPORT_PERMISSIONS,
   type RoleCode,
 } from "../../lib/authorization/permissions";
 import {
@@ -1089,4 +1093,176 @@ test("WO-SCOPE-016: unassigned work order and out-of-building deny TECHNICIAN", 
     canAccessWorkOrder(tech, { buildingId: BUILDING_B, assignedToUserId: 91 }),
     false,
   );
+});
+
+// ---------------------------------------------------------------------------
+// Inventory RBAC
+// ---------------------------------------------------------------------------
+
+test("INV-RBAC-001: ROLE_PERMISSIONS matches INV_PERMISSION_MATRIX for every role", () => {
+  for (const role of ROLES) {
+    const actual = ROLE_PERMISSIONS[role]
+      .filter((code) => code.startsWith("inv:"))
+      .sort();
+    const expected = [...INV_PERMISSION_MATRIX[role]].sort();
+    assert.deepEqual(actual, expected, `${role} inv:* matrix drift`);
+  }
+});
+
+test("INV-RBAC-002: inventory catalog has 9 codes and legacy codes remain intact", () => {
+  assert.equal(INV_PERMISSIONS.length, 9);
+  for (const code of INV_PERMISSIONS) {
+    assert.ok(ALL_PERMISSION_CODES.includes(code), `${code} exists in catalog`);
+    assert.ok(ROLE_PERMISSIONS.TECHNICIAN.includes("inv:read"));
+  }
+  for (const legacy of ["inventory.view", "inventory.create", "inventory.adjust", "inventory.adjust.approve", "inventory.purchase.approve"]) {
+    assert.ok(ALL_PERMISSION_CODES.includes(legacy), `legacy ${legacy} preserved`);
+  }
+});
+
+test("INV-RBAC-003: no role holds wildcard or unknown inv:* codes", () => {
+  for (const role of ROLES) {
+    for (const code of ROLE_PERMISSIONS[role]) {
+      if (code.startsWith("inv:")) {
+        assert.ok((INV_PERMISSIONS as readonly string[]).includes(code), `${role} unknown ${code}`);
+        assert.notEqual(code, "inv:*");
+      }
+    }
+  }
+});
+
+test("INV-RBAC-004: sensitive grants limited to designated roles", () => {
+  assert.deepEqual(
+    ROLES.filter((role) => INV_PERMISSION_MATRIX[role].includes("inv:adjust-approve")),
+    ["CHIEF"],
+  );
+  assert.deepEqual(
+    ROLES.filter((role) => INV_PERMISSION_MATRIX[role].includes("inv:pr-approve")).sort(),
+    ["BUILDING_MANAGER", "CHIEF"],
+  );
+  assert.deepEqual(
+    ROLES.filter((role) => INV_PERMISSION_MATRIX[role].includes("inv:part-manage")),
+    ["ADMIN"],
+  );
+  for (const role of ROLES) {
+    assert.ok(INV_PERMISSION_MATRIX[role].includes("inv:read"), `${role} reads inventory`);
+  }
+});
+
+test("INV-RBAC-005: migration grant SQL matches INV_PERMISSION_MATRIX and is idempotent", () => {
+  const sql = readFileSync(
+    "prisma/migrations/20261226000400_inventory_maintenance/migration.sql",
+    "utf8",
+  );
+  for (const code of INV_PERMISSIONS) {
+    assert.ok(sql.includes(`('${code}'`), `migration defines ${code}`);
+  }
+  for (const role of ROLES) {
+    for (const code of INV_PERMISSIONS) {
+      const expectedGrant = INV_PERMISSION_MATRIX[role].includes(code);
+      const pair = sql.includes(`('${role}', '${code}')`);
+      assert.equal(pair, expectedGrant, `migration grant ${role}/${code}`);
+    }
+  }
+  assert.ok(sql.includes("ON CONFLICT (\"code\") DO NOTHING"));
+  assert.ok(sql.includes("ON CONFLICT (\"role_id\", \"permission_id\") DO NOTHING"));
+  assert.ok(!/DELETE\s+FROM\s+"?permissions/i.test(sql));
+});
+
+test("INV-RBAC-006: WO parts routes require authenticated mutations and Inventory API routes guard permissions", () => {
+  const woCreate = readFileSync("app/api/work-orders/[id]/parts/route.ts", "utf8");
+  const woItem = readFileSync("app/api/work-orders/[id]/parts/[partId]/route.ts", "utf8");
+  assert.ok(woCreate.includes("guardMutation(request)"));
+  assert.ok(!woCreate.includes("guardMutation(request, \""));
+  assert.ok(woItem.includes("guardMutation(request)"));
+  assert.equal((woItem.match(/guardMutation\(request\)/g) ?? []).length, 2);
+
+  const expectedGuards: Array<[string, string]> = [
+    ["app/api/inventory/parts/route.ts", "guard(\"inv:read\""],
+    ["app/api/inventory/parts/[id]/route.ts", "guard(\"inv:read\""],
+    ["app/api/inventory/balances/route.ts", "guard(\"inv:read\""],
+    ["app/api/inventory/low-stock/route.ts", "guard(\"inv:read\""],
+    ["app/api/inventory/movements/route.ts", "guard(\"inv:read\""],
+    ["app/api/inventory/movements/in/route.ts", "guardMutation(request, \"inv:stock-in\""],
+    ["app/api/inventory/movements/adjust/route.ts", "guardMutation(request, \"inv:adjust\""],
+    ["app/api/inventory/adjustments/[id]/approve/route.ts", "guardMutation(request, \"inv:adjust-approve\""],
+    ["app/api/inventory/opname/route.ts", "guardMutation(request, \"inv:opname\""],
+    ["app/api/inventory/purchase-requests/route.ts", "guard(\"inv:pr-read\""],
+    ["app/api/inventory/reports/export/route.ts", "guard(\"inv:read\""],
+  ];
+  for (const [file, needle] of expectedGuards) {
+    assert.ok(readFileSync(file, "utf8").includes(needle), `${file} missing ${needle}`);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Report RBAC
+// ---------------------------------------------------------------------------
+
+test("REPORT-RBAC-001: ROLE_PERMISSIONS matches REPORT_PERMISSION_MATRIX for every role", () => {
+  for (const role of ROLES) {
+    const actual = ROLE_PERMISSIONS[role]
+      .filter((code) => code.startsWith("report:"))
+      .sort();
+    const expected = [...REPORT_PERMISSION_MATRIX[role]].sort();
+    assert.deepEqual(actual, expected, `${role} report:* matrix drift`);
+  }
+});
+
+test("REPORT-RBAC-002: report catalog keeps legacy report.view/report.export and adds exactly 3 codes", () => {
+  assert.deepEqual([...REPORT_PERMISSIONS], ["report:read", "report:read-self", "report:export"]);
+  assert.equal(new Set(REPORT_PERMISSIONS).size, 3);
+  for (const code of REPORT_PERMISSIONS) assert.ok(ALL_PERMISSION_CODES.includes(code), code);
+  for (const legacy of ["report.view", "report.export"]) {
+    assert.ok(ALL_PERMISSION_CODES.includes(legacy), `legacy ${legacy}`);
+  }
+});
+
+test("REPORT-RBAC-003: report:* has no fallback, wildcard, or legacy bypass", () => {
+  for (const role of ROLES) {
+    const legacyOnly = makeCtx({ role, permissions: ["report.view", "report.export"] });
+    for (const code of REPORT_PERMISSIONS) {
+      assert.equal(hasPermission(legacyOnly, code), false, `${role} legacy must not grant ${code}`);
+    }
+    const wildcard = makeCtx({ role, permissions: ["report:*"] });
+    assert.equal(hasPermission(wildcard, "report:read"), false);
+    assert.equal(hasPermission(makeCtx({ role, permissions: [] }), "report:read"), false);
+  }
+  const noMfa = makeCtx({ role: "ADMIN", permissions: [...REPORT_PERMISSIONS], mfaVerified: false });
+  assert.equal(hasPermission(noMfa, "report:read"), false);
+});
+
+test("REPORT-RBAC-004: report permission migration SQL matches matrix and is idempotent", () => {
+  const sql = readFileSync(
+    "prisma/migrations/20261226000500_report_permissions/migration.sql",
+    "utf8",
+  );
+  for (const code of REPORT_PERMISSIONS) {
+    assert.ok(sql.includes(`('${code}'`), `migration defines ${code}`);
+  }
+  for (const role of ROLES) {
+    for (const code of REPORT_PERMISSIONS) {
+      const expectedGrant = REPORT_PERMISSION_MATRIX[role].includes(code);
+      const pair = sql.includes(`('${role}', '${code}')`);
+      assert.equal(pair, expectedGrant, `migration grant ${role}/${code}`);
+    }
+  }
+  assert.ok(sql.includes("ON CONFLICT (\"code\") DO NOTHING"));
+  assert.ok(sql.includes("ON CONFLICT (\"role_id\", \"permission_id\") DO NOTHING"));
+  assert.ok(!/DELETEs+FROMs+"?permissions/i.test(sql));
+});
+
+test("REPORT-RBAC-005: report routes guard auth, no-store, and GET only", () => {
+  const catalog = readFileSync("app/api/reports/route.ts", "utf8");
+  const run = readFileSync("app/api/reports/[key]/route.ts", "utf8");
+  const exp = readFileSync("app/api/reports/[key]/export/route.ts", "utf8");
+  for (const src of [catalog, run, exp]) {
+    assert.ok(src.includes("export async function GET"));
+    assert.ok(!/export async function (POST|PUT|PATCH|DELETE)/.test(src));
+    assert.ok(src.includes("guard(undefined, request)") || src.includes("guard("));
+    assert.ok(src.includes("no-store"));
+  }
+  assert.ok(run.includes("await context.params"));
+  assert.ok(exp.includes("await context.params"));
+  assert.ok(exp.includes("report:export"));
 });

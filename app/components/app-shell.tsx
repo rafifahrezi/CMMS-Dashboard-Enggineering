@@ -4,14 +4,22 @@ import { hasPermission } from "@/lib/authorization/access-control";
 import { ROLE_NAMES } from "@/lib/authorization/permissions";
 import type { AuthContext } from "@/lib/types/auth";
 
-const menu = [
+type MenuItem = {
+  label: string;
+  href: string;
+  icon: string;
+  permission?: string;
+  anyOf?: string[];
+};
+
+const menu: MenuItem[] = [
   { label: "Dashboard", href: "/", icon: "⌂", permission: "dashboard.view" },
   { label: "Asset Management", href: "/assets", icon: "▣", permission: "asset.view" },
   { label: "Maintenance", href: "/maintenance", icon: "↻", permission: "pm:read" },
   { label: "Work Request", href: "/work-request", icon: "◫", permission: "wr:read" },
   { label: "Work Order", href: "/work-order", icon: "✓", permission: "wo:read" },
-  { label: "Inventory", href: "/inventory", icon: "▤", permission: "inventory.view" },
-  { label: "Report", href: "/report", icon: "▥", permission: "report.view" },
+  { label: "Inventory", href: "/inventory", icon: "▤", permission: "inv:read" },
+  { label: "Report", href: "/report", icon: "▥", permission: "report:read", anyOf: ["report:read-self"] },
   { label: "Master Data", href: "/master-data", icon: "⚙", permission: "master_data.view" },
   { label: "User Management", href: "/users", icon: "♙", permission: "user.view" },
   { label: "Profil Saya", href: "/profile", icon: "◉" },
@@ -34,7 +42,10 @@ export default function AppShell({
     .toUpperCase();
 
   const visibleMenu = menu.filter(
-    (item) => !item.permission || hasPermission(auth, item.permission),
+    (item) =>
+      !item.permission ||
+      hasPermission(auth, item.permission) ||
+      Boolean(item.anyOf?.some((code) => hasPermission(auth, code))),
   );
 
   return (

@@ -488,6 +488,8 @@ export type WorkOrderWhereInput = {
   attachments?: Prisma.WoAttachmentListRelationFilter
   statusLogs?: Prisma.WoStatusLogListRelationFilter
   approvals?: Prisma.WoApprovalListRelationFilter
+  partsUsed?: Prisma.WoPartUsedListRelationFilter
+  reservations?: Prisma.StockReservationListRelationFilter
 }
 
 export type WorkOrderOrderByWithRelationInput = {
@@ -535,6 +537,8 @@ export type WorkOrderOrderByWithRelationInput = {
   attachments?: Prisma.WoAttachmentOrderByRelationAggregateInput
   statusLogs?: Prisma.WoStatusLogOrderByRelationAggregateInput
   approvals?: Prisma.WoApprovalOrderByRelationAggregateInput
+  partsUsed?: Prisma.WoPartUsedOrderByRelationAggregateInput
+  reservations?: Prisma.StockReservationOrderByRelationAggregateInput
 }
 
 export type WorkOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -586,6 +590,8 @@ export type WorkOrderWhereUniqueInput = Prisma.AtLeast<{
   attachments?: Prisma.WoAttachmentListRelationFilter
   statusLogs?: Prisma.WoStatusLogListRelationFilter
   approvals?: Prisma.WoApprovalListRelationFilter
+  partsUsed?: Prisma.WoPartUsedListRelationFilter
+  reservations?: Prisma.StockReservationListRelationFilter
 }, "id" | "wrId" | "pmScheduleId_pmDueDate">
 
 export type WorkOrderOrderByWithAggregationInput = {
@@ -702,6 +708,8 @@ export type WorkOrderCreateInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateInput = {
@@ -741,6 +749,8 @@ export type WorkOrderUncheckedCreateInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUpdateInput = {
@@ -779,6 +789,8 @@ export type WorkOrderUpdateInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateInput = {
@@ -818,6 +830,8 @@ export type WorkOrderUncheckedUpdateInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateManyInput = {
@@ -1310,6 +1324,36 @@ export type WorkOrderUncheckedUpdateManyWithoutPmScheduleNestedInput = {
   deleteMany?: Prisma.WorkOrderScalarWhereInput | Prisma.WorkOrderScalarWhereInput[]
 }
 
+export type WorkOrderCreateNestedOneWithoutReservationsInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutReservationsInput, Prisma.WorkOrderUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutReservationsInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+}
+
+export type WorkOrderUpdateOneWithoutReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutReservationsInput, Prisma.WorkOrderUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutReservationsInput
+  upsert?: Prisma.WorkOrderUpsertWithoutReservationsInput
+  disconnect?: Prisma.WorkOrderWhereInput | boolean
+  delete?: Prisma.WorkOrderWhereInput | boolean
+  connect?: Prisma.WorkOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutReservationsInput, Prisma.WorkOrderUpdateWithoutReservationsInput>, Prisma.WorkOrderUncheckedUpdateWithoutReservationsInput>
+}
+
+export type WorkOrderCreateNestedOneWithoutPartsUsedInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedCreateWithoutPartsUsedInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutPartsUsedInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+}
+
+export type WorkOrderUpdateOneRequiredWithoutPartsUsedNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedCreateWithoutPartsUsedInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutPartsUsedInput
+  upsert?: Prisma.WorkOrderUpsertWithoutPartsUsedInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutPartsUsedInput, Prisma.WorkOrderUpdateWithoutPartsUsedInput>, Prisma.WorkOrderUncheckedUpdateWithoutPartsUsedInput>
+}
+
 export type WorkOrderCreateNestedManyWithoutAssigneeInput = {
   create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutAssigneeInput, Prisma.WorkOrderUncheckedCreateWithoutAssigneeInput> | Prisma.WorkOrderCreateWithoutAssigneeInput[] | Prisma.WorkOrderUncheckedCreateWithoutAssigneeInput[]
   connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutAssigneeInput | Prisma.WorkOrderCreateOrConnectWithoutAssigneeInput[]
@@ -1513,6 +1557,8 @@ export type WorkOrderCreateWithoutBuildingInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutBuildingInput = {
@@ -1551,6 +1597,8 @@ export type WorkOrderUncheckedCreateWithoutBuildingInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutBuildingInput = {
@@ -1652,6 +1700,8 @@ export type WorkOrderCreateWithoutAssetInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutAssetInput = {
@@ -1690,6 +1740,8 @@ export type WorkOrderUncheckedCreateWithoutAssetInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutAssetInput = {
@@ -1753,6 +1805,8 @@ export type WorkOrderCreateWithoutWrInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutWrInput = {
@@ -1791,6 +1845,8 @@ export type WorkOrderUncheckedCreateWithoutWrInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutWrInput = {
@@ -1844,6 +1900,8 @@ export type WorkOrderUpdateWithoutWrInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutWrInput = {
@@ -1882,6 +1940,8 @@ export type WorkOrderUncheckedUpdateWithoutWrInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutTasksInput = {
@@ -1919,6 +1979,8 @@ export type WorkOrderCreateWithoutTasksInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutTasksInput = {
@@ -1957,6 +2019,8 @@ export type WorkOrderUncheckedCreateWithoutTasksInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutTasksInput = {
@@ -2010,6 +2074,8 @@ export type WorkOrderUpdateWithoutTasksInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutTasksInput = {
@@ -2048,6 +2114,8 @@ export type WorkOrderUncheckedUpdateWithoutTasksInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutAttachmentsInput = {
@@ -2085,6 +2153,8 @@ export type WorkOrderCreateWithoutAttachmentsInput = {
   tasks?: Prisma.WoTaskCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutAttachmentsInput = {
@@ -2123,6 +2193,8 @@ export type WorkOrderUncheckedCreateWithoutAttachmentsInput = {
   tasks?: Prisma.WoTaskUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutAttachmentsInput = {
@@ -2176,6 +2248,8 @@ export type WorkOrderUpdateWithoutAttachmentsInput = {
   tasks?: Prisma.WoTaskUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutAttachmentsInput = {
@@ -2214,6 +2288,8 @@ export type WorkOrderUncheckedUpdateWithoutAttachmentsInput = {
   tasks?: Prisma.WoTaskUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutStatusLogsInput = {
@@ -2251,6 +2327,8 @@ export type WorkOrderCreateWithoutStatusLogsInput = {
   tasks?: Prisma.WoTaskCreateNestedManyWithoutWoInput
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutStatusLogsInput = {
@@ -2289,6 +2367,8 @@ export type WorkOrderUncheckedCreateWithoutStatusLogsInput = {
   tasks?: Prisma.WoTaskUncheckedCreateNestedManyWithoutWoInput
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutStatusLogsInput = {
@@ -2342,6 +2422,8 @@ export type WorkOrderUpdateWithoutStatusLogsInput = {
   tasks?: Prisma.WoTaskUpdateManyWithoutWoNestedInput
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutStatusLogsInput = {
@@ -2380,6 +2462,8 @@ export type WorkOrderUncheckedUpdateWithoutStatusLogsInput = {
   tasks?: Prisma.WoTaskUncheckedUpdateManyWithoutWoNestedInput
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutApprovalsInput = {
@@ -2417,6 +2501,8 @@ export type WorkOrderCreateWithoutApprovalsInput = {
   tasks?: Prisma.WoTaskCreateNestedManyWithoutWoInput
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutApprovalsInput = {
@@ -2455,6 +2541,8 @@ export type WorkOrderUncheckedCreateWithoutApprovalsInput = {
   tasks?: Prisma.WoTaskUncheckedCreateNestedManyWithoutWoInput
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutApprovalsInput = {
@@ -2508,6 +2596,8 @@ export type WorkOrderUpdateWithoutApprovalsInput = {
   tasks?: Prisma.WoTaskUpdateManyWithoutWoNestedInput
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutApprovalsInput = {
@@ -2546,6 +2636,8 @@ export type WorkOrderUncheckedUpdateWithoutApprovalsInput = {
   tasks?: Prisma.WoTaskUncheckedUpdateManyWithoutWoNestedInput
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutPmScheduleInput = {
@@ -2583,6 +2675,8 @@ export type WorkOrderCreateWithoutPmScheduleInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutPmScheduleInput = {
@@ -2621,6 +2715,8 @@ export type WorkOrderUncheckedCreateWithoutPmScheduleInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutPmScheduleInput = {
@@ -2647,6 +2743,354 @@ export type WorkOrderUpdateWithWhereUniqueWithoutPmScheduleInput = {
 export type WorkOrderUpdateManyWithWhereWithoutPmScheduleInput = {
   where: Prisma.WorkOrderScalarWhereInput
   data: Prisma.XOR<Prisma.WorkOrderUpdateManyMutationInput, Prisma.WorkOrderUncheckedUpdateManyWithoutPmScheduleInput>
+}
+
+export type WorkOrderCreateWithoutReservationsInput = {
+  type: $Enums.WoType
+  title: string
+  description?: string | null
+  pmDueDate?: Date | string | null
+  pmTemplateVersion?: string | null
+  priority?: $Enums.WoPriority
+  status?: $Enums.WoStatus
+  isEmergency?: boolean
+  requiresShutdown?: boolean
+  estimatedCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Date | string | null
+  startedAt?: Date | string | null
+  doneAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  closedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  waitingReason?: string | null
+  completionNote?: string | null
+  reworkCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  asset: Prisma.AssetCreateNestedOneWithoutWorkOrdersInput
+  building: Prisma.BuildingCreateNestedOneWithoutWorkOrdersInput
+  wr?: Prisma.WorkRequestCreateNestedOneWithoutConvertedWoInput
+  pmSchedule?: Prisma.PmScheduleCreateNestedOneWithoutWorkOrdersInput
+  assignee?: Prisma.UserCreateNestedOneWithoutWorkOrdersAssignedInput
+  createdBy: Prisma.UserCreateNestedOneWithoutWorkOrdersCreatedInput
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutWorkOrdersVerifiedInput
+  closedBy?: Prisma.UserCreateNestedOneWithoutWorkOrdersClosedInput
+  tasks?: Prisma.WoTaskCreateNestedManyWithoutWoInput
+  attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
+  statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
+  approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderUncheckedCreateWithoutReservationsInput = {
+  id?: number
+  type: $Enums.WoType
+  title: string
+  description?: string | null
+  assetId: number
+  buildingId: number
+  wrId?: number | null
+  pmScheduleId?: number | null
+  pmDueDate?: Date | string | null
+  pmTemplateVersion?: string | null
+  assigneeId?: number | null
+  createdById: number
+  priority?: $Enums.WoPriority
+  status?: $Enums.WoStatus
+  isEmergency?: boolean
+  requiresShutdown?: boolean
+  estimatedCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Date | string | null
+  startedAt?: Date | string | null
+  doneAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: number | null
+  closedAt?: Date | string | null
+  closedById?: number | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  waitingReason?: string | null
+  completionNote?: string | null
+  reworkCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tasks?: Prisma.WoTaskUncheckedCreateNestedManyWithoutWoInput
+  attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
+  statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
+  approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderCreateOrConnectWithoutReservationsInput = {
+  where: Prisma.WorkOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutReservationsInput, Prisma.WorkOrderUncheckedCreateWithoutReservationsInput>
+}
+
+export type WorkOrderUpsertWithoutReservationsInput = {
+  update: Prisma.XOR<Prisma.WorkOrderUpdateWithoutReservationsInput, Prisma.WorkOrderUncheckedUpdateWithoutReservationsInput>
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutReservationsInput, Prisma.WorkOrderUncheckedCreateWithoutReservationsInput>
+  where?: Prisma.WorkOrderWhereInput
+}
+
+export type WorkOrderUpdateToOneWithWhereWithoutReservationsInput = {
+  where?: Prisma.WorkOrderWhereInput
+  data: Prisma.XOR<Prisma.WorkOrderUpdateWithoutReservationsInput, Prisma.WorkOrderUncheckedUpdateWithoutReservationsInput>
+}
+
+export type WorkOrderUpdateWithoutReservationsInput = {
+  type?: Prisma.EnumWoTypeFieldUpdateOperationsInput | $Enums.WoType
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pmDueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmTemplateVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumWoPriorityFieldUpdateOperationsInput | $Enums.WoPriority
+  status?: Prisma.EnumWoStatusFieldUpdateOperationsInput | $Enums.WoStatus
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresShutdown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  doneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waitingReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reworkCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  asset?: Prisma.AssetUpdateOneRequiredWithoutWorkOrdersNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutWorkOrdersNestedInput
+  wr?: Prisma.WorkRequestUpdateOneWithoutConvertedWoNestedInput
+  pmSchedule?: Prisma.PmScheduleUpdateOneWithoutWorkOrdersNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutWorkOrdersAssignedNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkOrdersCreatedNestedInput
+  verifiedBy?: Prisma.UserUpdateOneWithoutWorkOrdersVerifiedNestedInput
+  closedBy?: Prisma.UserUpdateOneWithoutWorkOrdersClosedNestedInput
+  tasks?: Prisma.WoTaskUpdateManyWithoutWoNestedInput
+  attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
+  statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
+  approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderUncheckedUpdateWithoutReservationsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumWoTypeFieldUpdateOperationsInput | $Enums.WoType
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assetId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  wrId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pmScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pmDueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmTemplateVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assigneeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  priority?: Prisma.EnumWoPriorityFieldUpdateOperationsInput | $Enums.WoPriority
+  status?: Prisma.EnumWoStatusFieldUpdateOperationsInput | $Enums.WoStatus
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresShutdown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  doneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waitingReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reworkCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.WoTaskUncheckedUpdateManyWithoutWoNestedInput
+  attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
+  statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
+  approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderCreateWithoutPartsUsedInput = {
+  type: $Enums.WoType
+  title: string
+  description?: string | null
+  pmDueDate?: Date | string | null
+  pmTemplateVersion?: string | null
+  priority?: $Enums.WoPriority
+  status?: $Enums.WoStatus
+  isEmergency?: boolean
+  requiresShutdown?: boolean
+  estimatedCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Date | string | null
+  startedAt?: Date | string | null
+  doneAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  closedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  waitingReason?: string | null
+  completionNote?: string | null
+  reworkCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  asset: Prisma.AssetCreateNestedOneWithoutWorkOrdersInput
+  building: Prisma.BuildingCreateNestedOneWithoutWorkOrdersInput
+  wr?: Prisma.WorkRequestCreateNestedOneWithoutConvertedWoInput
+  pmSchedule?: Prisma.PmScheduleCreateNestedOneWithoutWorkOrdersInput
+  assignee?: Prisma.UserCreateNestedOneWithoutWorkOrdersAssignedInput
+  createdBy: Prisma.UserCreateNestedOneWithoutWorkOrdersCreatedInput
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutWorkOrdersVerifiedInput
+  closedBy?: Prisma.UserCreateNestedOneWithoutWorkOrdersClosedInput
+  tasks?: Prisma.WoTaskCreateNestedManyWithoutWoInput
+  attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
+  statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
+  approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderUncheckedCreateWithoutPartsUsedInput = {
+  id?: number
+  type: $Enums.WoType
+  title: string
+  description?: string | null
+  assetId: number
+  buildingId: number
+  wrId?: number | null
+  pmScheduleId?: number | null
+  pmDueDate?: Date | string | null
+  pmTemplateVersion?: string | null
+  assigneeId?: number | null
+  createdById: number
+  priority?: $Enums.WoPriority
+  status?: $Enums.WoStatus
+  isEmergency?: boolean
+  requiresShutdown?: boolean
+  estimatedCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Date | string | null
+  startedAt?: Date | string | null
+  doneAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: number | null
+  closedAt?: Date | string | null
+  closedById?: number | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  waitingReason?: string | null
+  completionNote?: string | null
+  reworkCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tasks?: Prisma.WoTaskUncheckedCreateNestedManyWithoutWoInput
+  attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
+  statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
+  approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderCreateOrConnectWithoutPartsUsedInput = {
+  where: Prisma.WorkOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedCreateWithoutPartsUsedInput>
+}
+
+export type WorkOrderUpsertWithoutPartsUsedInput = {
+  update: Prisma.XOR<Prisma.WorkOrderUpdateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedUpdateWithoutPartsUsedInput>
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedCreateWithoutPartsUsedInput>
+  where?: Prisma.WorkOrderWhereInput
+}
+
+export type WorkOrderUpdateToOneWithWhereWithoutPartsUsedInput = {
+  where?: Prisma.WorkOrderWhereInput
+  data: Prisma.XOR<Prisma.WorkOrderUpdateWithoutPartsUsedInput, Prisma.WorkOrderUncheckedUpdateWithoutPartsUsedInput>
+}
+
+export type WorkOrderUpdateWithoutPartsUsedInput = {
+  type?: Prisma.EnumWoTypeFieldUpdateOperationsInput | $Enums.WoType
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pmDueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmTemplateVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumWoPriorityFieldUpdateOperationsInput | $Enums.WoPriority
+  status?: Prisma.EnumWoStatusFieldUpdateOperationsInput | $Enums.WoStatus
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresShutdown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  doneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waitingReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reworkCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  asset?: Prisma.AssetUpdateOneRequiredWithoutWorkOrdersNestedInput
+  building?: Prisma.BuildingUpdateOneRequiredWithoutWorkOrdersNestedInput
+  wr?: Prisma.WorkRequestUpdateOneWithoutConvertedWoNestedInput
+  pmSchedule?: Prisma.PmScheduleUpdateOneWithoutWorkOrdersNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutWorkOrdersAssignedNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkOrdersCreatedNestedInput
+  verifiedBy?: Prisma.UserUpdateOneWithoutWorkOrdersVerifiedNestedInput
+  closedBy?: Prisma.UserUpdateOneWithoutWorkOrdersClosedNestedInput
+  tasks?: Prisma.WoTaskUpdateManyWithoutWoNestedInput
+  attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
+  statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
+  approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderUncheckedUpdateWithoutPartsUsedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumWoTypeFieldUpdateOperationsInput | $Enums.WoType
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assetId?: Prisma.IntFieldUpdateOperationsInput | number
+  buildingId?: Prisma.IntFieldUpdateOperationsInput | number
+  wrId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pmScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pmDueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmTemplateVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assigneeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  priority?: Prisma.EnumWoPriorityFieldUpdateOperationsInput | $Enums.WoPriority
+  status?: Prisma.EnumWoStatusFieldUpdateOperationsInput | $Enums.WoStatus
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresShutdown?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  estimatedCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  actualCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  doneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  waitingReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reworkCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.WoTaskUncheckedUpdateManyWithoutWoNestedInput
+  attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
+  statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
+  approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateWithoutAssigneeInput = {
@@ -2684,6 +3128,8 @@ export type WorkOrderCreateWithoutAssigneeInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutAssigneeInput = {
@@ -2722,6 +3168,8 @@ export type WorkOrderUncheckedCreateWithoutAssigneeInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutAssigneeInput = {
@@ -2769,6 +3217,8 @@ export type WorkOrderCreateWithoutCreatedByInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutCreatedByInput = {
@@ -2807,6 +3257,8 @@ export type WorkOrderUncheckedCreateWithoutCreatedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutCreatedByInput = {
@@ -2854,6 +3306,8 @@ export type WorkOrderCreateWithoutVerifiedByInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutVerifiedByInput = {
@@ -2892,6 +3346,8 @@ export type WorkOrderUncheckedCreateWithoutVerifiedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutVerifiedByInput = {
@@ -2939,6 +3395,8 @@ export type WorkOrderCreateWithoutClosedByInput = {
   attachments?: Prisma.WoAttachmentCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderUncheckedCreateWithoutClosedByInput = {
@@ -2977,6 +3435,8 @@ export type WorkOrderUncheckedCreateWithoutClosedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedCreateNestedManyWithoutWoInput
   statusLogs?: Prisma.WoStatusLogUncheckedCreateNestedManyWithoutWoInput
   approvals?: Prisma.WoApprovalUncheckedCreateNestedManyWithoutWoInput
+  partsUsed?: Prisma.WoPartUsedUncheckedCreateNestedManyWithoutWorkOrderInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWorkOrderInput
 }
 
 export type WorkOrderCreateOrConnectWithoutClosedByInput = {
@@ -3122,6 +3582,8 @@ export type WorkOrderUpdateWithoutBuildingInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutBuildingInput = {
@@ -3160,6 +3622,8 @@ export type WorkOrderUncheckedUpdateWithoutBuildingInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutBuildingInput = {
@@ -3265,6 +3729,8 @@ export type WorkOrderUpdateWithoutAssetInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutAssetInput = {
@@ -3303,6 +3769,8 @@ export type WorkOrderUncheckedUpdateWithoutAssetInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutAssetInput = {
@@ -3408,6 +3876,8 @@ export type WorkOrderUpdateWithoutPmScheduleInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutPmScheduleInput = {
@@ -3446,6 +3916,8 @@ export type WorkOrderUncheckedUpdateWithoutPmScheduleInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutPmScheduleInput = {
@@ -3653,6 +4125,8 @@ export type WorkOrderUpdateWithoutAssigneeInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutAssigneeInput = {
@@ -3691,6 +4165,8 @@ export type WorkOrderUncheckedUpdateWithoutAssigneeInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutAssigneeInput = {
@@ -3762,6 +4238,8 @@ export type WorkOrderUpdateWithoutCreatedByInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutCreatedByInput = {
@@ -3800,6 +4278,8 @@ export type WorkOrderUncheckedUpdateWithoutCreatedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutCreatedByInput = {
@@ -3871,6 +4351,8 @@ export type WorkOrderUpdateWithoutVerifiedByInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutVerifiedByInput = {
@@ -3909,6 +4391,8 @@ export type WorkOrderUncheckedUpdateWithoutVerifiedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutVerifiedByInput = {
@@ -3980,6 +4464,8 @@ export type WorkOrderUpdateWithoutClosedByInput = {
   attachments?: Prisma.WoAttachmentUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateWithoutClosedByInput = {
@@ -4018,6 +4504,8 @@ export type WorkOrderUncheckedUpdateWithoutClosedByInput = {
   attachments?: Prisma.WoAttachmentUncheckedUpdateManyWithoutWoNestedInput
   statusLogs?: Prisma.WoStatusLogUncheckedUpdateManyWithoutWoNestedInput
   approvals?: Prisma.WoApprovalUncheckedUpdateManyWithoutWoNestedInput
+  partsUsed?: Prisma.WoPartUsedUncheckedUpdateManyWithoutWorkOrderNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderUncheckedUpdateManyWithoutClosedByInput = {
@@ -4064,6 +4552,8 @@ export type WorkOrderCountOutputType = {
   attachments: number
   statusLogs: number
   approvals: number
+  partsUsed: number
+  reservations: number
 }
 
 export type WorkOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4071,6 +4561,8 @@ export type WorkOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   attachments?: boolean | WorkOrderCountOutputTypeCountAttachmentsArgs
   statusLogs?: boolean | WorkOrderCountOutputTypeCountStatusLogsArgs
   approvals?: boolean | WorkOrderCountOutputTypeCountApprovalsArgs
+  partsUsed?: boolean | WorkOrderCountOutputTypeCountPartsUsedArgs
+  reservations?: boolean | WorkOrderCountOutputTypeCountReservationsArgs
 }
 
 /**
@@ -4109,6 +4601,20 @@ export type WorkOrderCountOutputTypeCountStatusLogsArgs<ExtArgs extends runtime.
  */
 export type WorkOrderCountOutputTypeCountApprovalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WoApprovalWhereInput
+}
+
+/**
+ * WorkOrderCountOutputType without action
+ */
+export type WorkOrderCountOutputTypeCountPartsUsedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WoPartUsedWhereInput
+}
+
+/**
+ * WorkOrderCountOutputType without action
+ */
+export type WorkOrderCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
 }
 
 
@@ -4157,6 +4663,8 @@ export type WorkOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   attachments?: boolean | Prisma.WorkOrder$attachmentsArgs<ExtArgs>
   statusLogs?: boolean | Prisma.WorkOrder$statusLogsArgs<ExtArgs>
   approvals?: boolean | Prisma.WorkOrder$approvalsArgs<ExtArgs>
+  partsUsed?: boolean | Prisma.WorkOrder$partsUsedArgs<ExtArgs>
+  reservations?: boolean | Prisma.WorkOrder$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workOrder"]>
 
@@ -4295,6 +4803,8 @@ export type WorkOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   attachments?: boolean | Prisma.WorkOrder$attachmentsArgs<ExtArgs>
   statusLogs?: boolean | Prisma.WorkOrder$statusLogsArgs<ExtArgs>
   approvals?: boolean | Prisma.WorkOrder$approvalsArgs<ExtArgs>
+  partsUsed?: boolean | Prisma.WorkOrder$partsUsedArgs<ExtArgs>
+  reservations?: boolean | Prisma.WorkOrder$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4333,6 +4843,8 @@ export type $WorkOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     attachments: Prisma.$WoAttachmentPayload<ExtArgs>[]
     statusLogs: Prisma.$WoStatusLogPayload<ExtArgs>[]
     approvals: Prisma.$WoApprovalPayload<ExtArgs>[]
+    partsUsed: Prisma.$WoPartUsedPayload<ExtArgs>[]
+    reservations: Prisma.$StockReservationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -4773,6 +5285,8 @@ export interface Prisma__WorkOrderClient<T, Null = never, ExtArgs extends runtim
   attachments<T extends Prisma.WorkOrder$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statusLogs<T extends Prisma.WorkOrder$statusLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$statusLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoStatusLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvals<T extends Prisma.WorkOrder$approvalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$approvalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  partsUsed<T extends Prisma.WorkOrder$partsUsedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$partsUsedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WoPartUsedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reservations<T extends Prisma.WorkOrder$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5423,6 +5937,54 @@ export type WorkOrder$approvalsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.WoApprovalScalarFieldEnum | Prisma.WoApprovalScalarFieldEnum[]
+}
+
+/**
+ * WorkOrder.partsUsed
+ */
+export type WorkOrder$partsUsedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WoPartUsed
+   */
+  select?: Prisma.WoPartUsedSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WoPartUsed
+   */
+  omit?: Prisma.WoPartUsedOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WoPartUsedInclude<ExtArgs> | null
+  where?: Prisma.WoPartUsedWhereInput
+  orderBy?: Prisma.WoPartUsedOrderByWithRelationInput | Prisma.WoPartUsedOrderByWithRelationInput[]
+  cursor?: Prisma.WoPartUsedWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WoPartUsedScalarFieldEnum | Prisma.WoPartUsedScalarFieldEnum[]
+}
+
+/**
+ * WorkOrder.reservations
+ */
+export type WorkOrder$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
 }
 
 /**
