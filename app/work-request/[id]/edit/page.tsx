@@ -75,21 +75,26 @@ export default async function WrEditPage({ params }: WrEditPageProps) {
   const buildings = toOptions(buildingsResult);
 
   return (
-    <main id="main-content" className="asset-page wr-page">
+    <main id="main-content" className="asset-page wr-page wrx-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/work-request">Work Request</Link> /{" "}
         <Link href={`/work-request/${wr.id}`}>{wr.wrNumber}</Link> /{" "}
         <span aria-current="page">{isCorrector ? "Koreksi" : "Ubah"}</span>
       </nav>
-      <div className="page-heading asset-page-header">
+      <header className="wrx-page-head">
         <div>
+          <span className="wrx-eyebrow">{isCorrector ? "Koreksi data" : "Ubah laporan"}</span>
           <h1>{isCorrector ? "Koreksi" : "Ubah"} Work Request</h1>
-          <p>{wr.wrNumber} — {wr.building.name}, {wr.floor.name}</p>
+          <p>
+            <span className="wrx-num">{wr.wrNumber}</span> — {wr.building.name}, {wr.floor.name}
+          </p>
         </div>
-        <Link href={`/work-request/${wr.id}`} className="secondary-button">
-          Batal
-        </Link>
-      </div>
+        <div className="wrx-head-actions">
+          <Link href={`/work-request/${wr.id}`} className="secondary-button">
+            Kembali ke Detail
+          </Link>
+        </div>
+      </header>
 
       <WrEditForm wr={wr} buildings={buildings} canCorrect={isCorrector} />
     </main>

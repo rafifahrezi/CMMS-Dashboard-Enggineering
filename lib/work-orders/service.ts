@@ -168,7 +168,9 @@ function decimalStr(value: Prisma.Decimal | null | undefined): string | null {
   return value === null || value === undefined ? null : value.toFixed(2);
 }
 
-function toDecimalOrNull(value: string | null | undefined): Prisma.Decimal | null {
+function toDecimalOrNull(
+  value: string | null | undefined,
+): Prisma.Decimal | null {
   if (value === null || value === undefined) return null;
   return new Prisma.Decimal(value);
 }
@@ -322,7 +324,9 @@ const detailSelect = {
       createdAt: true,
       updatedAt: true,
       part: { select: { id: true, code: true, name: true, unit: true } },
-      building: { select: { id: true, buildingCode: true, buildingName: true } },
+      building: {
+        select: { id: true, buildingCode: true, buildingName: true },
+      },
       createdBy: { select: { id: true, name: true } },
     },
     orderBy: { createdAt: "asc" as const },
@@ -518,15 +522,19 @@ async function buildWoWhere(
   }
   if (filters.type) and.push({ type: filters.type });
   if (filters.priority) and.push({ priority: filters.priority });
-  if (filters.buildingId !== undefined) and.push({ buildingId: filters.buildingId });
+  if (filters.buildingId !== undefined)
+    and.push({ buildingId: filters.buildingId });
   if (filters.assetId !== undefined) and.push({ assetId: filters.assetId });
-  if (filters.assigneeId !== undefined) and.push({ assigneeId: filters.assigneeId });
+  if (filters.assigneeId !== undefined)
+    and.push({ assigneeId: filters.assigneeId });
   if (filters.overdue) {
     and.push({ dueAt: { lt: new Date() }, status: { in: [...OPEN_STATUSES] } });
   }
   if (filters.awaitingMyApproval) {
     const approverRole =
-      actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER" ? actor.role : null;
+      actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
+        ? actor.role
+        : null;
     if (!approverRole) {
       and.push({ id: { in: [] } });
     } else {
@@ -537,7 +545,8 @@ async function buildWoWhere(
   }
   if (filters.q) {
     const q = filters.q;
-    const parsedId = parseWoNumber(q) ?? (/^\d+$/.test(q) ? Number.parseInt(q, 10) : null);
+    const parsedId =
+      parseWoNumber(q) ?? (/^\d+$/.test(q) ? Number.parseInt(q, 10) : null);
     const or: Prisma.WorkOrderWhereInput[] = [
       { title: { contains: q, mode: "insensitive" } },
       { asset: { assetCode: { contains: q, mode: "insensitive" } } },
@@ -616,22 +625,37 @@ async function validateSelectedAsset(
   assetId: number,
   type: WoType,
 ): Promise<
-  | { ok: true; asset: { id: number; assetCode: string; assetName: string; buildingId: number; status: string } }
+  | {
+      ok: true;
+      asset: {
+        id: number;
+        assetCode: string;
+        assetName: string;
+        buildingId: number;
+        status: string;
+      };
+    }
   | { ok: false; failure: WoFailure }
 > {
   const asset = await getSelectableAsset(actor, assetId);
   if (!asset) {
     return {
       ok: false,
-      failure: fail("ASSET_NOT_SELECTABLE", "Aset tidak dapat dipilih", { field: "assetId" }),
+      failure: fail("ASSET_NOT_SELECTABLE", "Aset tidak dapat dipilih", {
+        field: "assetId",
+      }),
     };
   }
   if (type === "PM" && asset.status !== "ACTIVE") {
     return {
       ok: false,
-      failure: fail("ASSET_NOT_SELECTABLE", "WO Preventive hanya untuk aset ACTIVE", {
-        field: "assetId",
-      }),
+      failure: fail(
+        "ASSET_NOT_SELECTABLE",
+        "WO Preventive hanya untuk aset ACTIVE",
+        {
+          field: "assetId",
+        },
+      ),
     };
   }
   return { ok: true, asset };
@@ -715,12 +739,16 @@ export type WoStats = {
 };
 
 /** Scoped KPI counts from real database aggregation. */
-export async function getWoStats(actor: AuthContext): Promise<WoResult<WoStats>> {
+export async function getWoStats(
+  actor: AuthContext,
+): Promise<WoResult<WoStats>> {
   if (!can(actor, "wo:read")) return fail("FORBIDDEN");
   const scope = await woScope(actor);
   const now = new Date();
   const approverRole =
-    actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER" ? actor.role : null;
+    actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
+      ? actor.role
+      : null;
   const [groups, pendingApproval, overdue] = await Promise.all([
     prisma.workOrder.groupBy({
       by: ["status"],
@@ -732,14 +760,21 @@ export async function getWoStats(actor: AuthContext): Promise<WoResult<WoStats>>
         AND: [
           scope,
           approverRole
-            ? { approvals: { some: { status: "PENDING", requiredRole: approverRole } } }
+            ? {
+                approvals: {
+                  some: { status: "PENDING", requiredRole: approverRole },
+                },
+              }
             : { id: { in: [] } },
         ],
       },
     }),
     prisma.workOrder.count({
       where: {
-        AND: [scope, { dueAt: { lt: now }, status: { in: [...OPEN_STATUSES] } }],
+        AND: [
+          scope,
+          { dueAt: { lt: now }, status: { in: [...OPEN_STATUSES] } },
+        ],
       },
     }),
   ]);
@@ -796,18 +831,30 @@ export async function createWo(
   meta?: Partial<AuditMeta>,
 ): Promise<WoResult<WoDetailDto>> {
   if (!can(actor, "wo:create")) return fail("FORBIDDEN");
-  const selected = await validateSelectedAsset(actor, input.assetId, input.type);
+  const selected = await validateSelectedAsset(
+    actor,
+    input.assetId,
+    input.type,
+  );
   if (!selected.ok) return selected.failure;
   const asset = selected.asset;
 
   try {
     const result = await prisma.$transaction(async (tx) => {
       if (input.assigneeId !== undefined && input.assigneeId !== null) {
-        const assignee = await validateAssigneeTx(tx, asset.buildingId, input.assigneeId);
+        const assignee = await validateAssigneeTx(
+          tx,
+          asset.buildingId,
+          input.assigneeId,
+        );
         if (!assignee) {
-          return fail("INVALID_ASSIGNEE", "Petugas tidak valid untuk gedung Work Order", {
-            field: "assigneeId",
-          });
+          return fail(
+            "INVALID_ASSIGNEE",
+            "Petugas tidak valid untuk gedung Work Order",
+            {
+              field: "assigneeId",
+            },
+          );
         }
       }
       const assigneeId = input.assigneeId ?? null;
@@ -874,7 +921,10 @@ export async function createWo(
         },
         tx,
       );
-      return { ok: true as const, data: await fetchDetail(tx, created.id, can(actor, "wo:cost-read")) };
+      return {
+        ok: true as const,
+        data: await fetchDetail(tx, created.id, can(actor, "wo:cost-read")),
+      };
     });
     return result;
   } catch (error) {
@@ -892,7 +942,8 @@ export async function createFromWr(
   if (!can(actor, "wo:create")) return fail("FORBIDDEN");
   const wrResult = await getWr(actor, wrId);
   if (!wrResult.ok) {
-    if (wrResult.code === "NOT_FOUND") return fail("NOT_FOUND", "Work Request tidak ditemukan");
+    if (wrResult.code === "NOT_FOUND")
+      return fail("NOT_FOUND", "Work Request tidak ditemukan");
     return fail("FORBIDDEN");
   }
   const wr = wrResult.data;
@@ -912,24 +963,37 @@ export async function createFromWr(
   if (!selected.ok) return selected.failure;
   const asset = selected.asset;
   if (asset.buildingId !== wr.buildingId) {
-    return fail("ASSET_BUILDING_MISMATCH", "Aset harus berada di gedung Work Request", {
-      field: "assetId",
-    });
+    return fail(
+      "ASSET_BUILDING_MISMATCH",
+      "Aset harus berada di gedung Work Request",
+      {
+        field: "assetId",
+      },
+    );
   }
   const title =
     input.title ??
-    (wr.description.slice(0, 80).trim() || `Work Order WR-${String(wr.id).padStart(6, "0")}`);
+    (wr.description.slice(0, 80).trim() ||
+      `Work Order WR-${String(wr.id).padStart(6, "0")}`);
   const description = input.description ?? wr.description;
   const priority: WoPriority = input.priority ?? wr.priority;
 
   try {
     const result = await prisma.$transaction(async (tx) => {
       if (input.assigneeId !== undefined && input.assigneeId !== null) {
-        const assignee = await validateAssigneeTx(tx, asset.buildingId, input.assigneeId);
+        const assignee = await validateAssigneeTx(
+          tx,
+          asset.buildingId,
+          input.assigneeId,
+        );
         if (!assignee) {
-          return fail("INVALID_ASSIGNEE", "Petugas tidak valid untuk gedung Work Order", {
-            field: "assigneeId",
-          });
+          return fail(
+            "INVALID_ASSIGNEE",
+            "Petugas tidak valid untuk gedung Work Order",
+            {
+              field: "assigneeId",
+            },
+          );
         }
       }
       const assigneeId = input.assigneeId ?? null;
@@ -970,7 +1034,10 @@ export async function createFromWr(
       } catch (error) {
         if (isPrismaError(error, "P2002")) {
           throw new TxAbort(
-            fail("WR_ALREADY_CONVERTED", "Work Request sudah dikonversi menjadi Work Order"),
+            fail(
+              "WR_ALREADY_CONVERTED",
+              "Work Request sudah dikonversi menjadi Work Order",
+            ),
           );
         }
         throw error;
@@ -990,7 +1057,9 @@ export async function createFromWr(
         assetId: wr.assetId === null ? asset.id : undefined,
       });
       if (!converted.ok) {
-        throw new TxAbort(fail("STALE", converted.message ?? "Work Request telah berubah"));
+        throw new TxAbort(
+          fail("STALE", converted.message ?? "Work Request telah berubah"),
+        );
       }
       await recordAudit(
         {
@@ -1016,14 +1085,20 @@ export async function createFromWr(
         },
         tx,
       );
-      return { ok: true as const, data: await fetchDetail(tx, woId, can(actor, "wo:cost-read")) };
+      return {
+        ok: true as const,
+        data: await fetchDetail(tx, woId, can(actor, "wo:cost-read")),
+      };
     });
     return result;
   } catch (error) {
     if (error instanceof TxAbort) return error.failure;
     if (error instanceof ApprovalConfigError) return configFailure();
     if (isPrismaError(error, "P2002")) {
-      return fail("WR_ALREADY_CONVERTED", "Work Request sudah dikonversi menjadi Work Order");
+      return fail(
+        "WR_ALREADY_CONVERTED",
+        "Work Request sudah dikonversi menjadi Work Order",
+      );
     }
     throw error;
   }
@@ -1061,11 +1136,17 @@ export async function updateWo(
       });
       if (!existing) return fail("NOT_FOUND", "Work Order tidak ditemukan");
       if (!EDITABLE_PLANNER_STATUSES.includes(existing.status)) {
-        return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[existing.status]} terkunci`);
+        return fail(
+          "LOCKED",
+          `Work Order berstatus ${STATUS_LABELS[existing.status]} terkunci`,
+        );
       }
       const inputUpdatedAt = new Date(input.updatedAt);
       if (inputUpdatedAt.getTime() !== existing.updatedAt.getTime()) {
-        return fail("STALE", "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.");
+        return fail(
+          "STALE",
+          "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.",
+        );
       }
 
       const data: Prisma.WorkOrderUncheckedUpdateManyInput = {};
@@ -1087,7 +1168,10 @@ export async function updateWo(
           record("description", existing.description, next);
         }
       }
-      if (input.priority !== undefined && input.priority !== existing.priority) {
+      if (
+        input.priority !== undefined &&
+        input.priority !== existing.priority
+      ) {
         data.priority = input.priority;
         record("priority", existing.priority, input.priority);
       }
@@ -1111,7 +1195,11 @@ export async function updateWo(
           data.estimatedCost = next;
           nextEstimatedCost = next;
           approvalsAffected = true;
-          record("estimatedCost", decimalStr(existing.estimatedCost), decimalStr(next));
+          record(
+            "estimatedCost",
+            decimalStr(existing.estimatedCost),
+            decimalStr(next),
+          );
         }
       }
       let nextRequiresShutdown = existing.requiresShutdown;
@@ -1122,9 +1210,16 @@ export async function updateWo(
         data.requiresShutdown = input.requiresShutdown;
         nextRequiresShutdown = input.requiresShutdown;
         approvalsAffected = true;
-        record("requiresShutdown", existing.requiresShutdown, input.requiresShutdown);
+        record(
+          "requiresShutdown",
+          existing.requiresShutdown,
+          input.requiresShutdown,
+        );
       }
-      if (input.isEmergency !== undefined && input.isEmergency !== existing.isEmergency) {
+      if (
+        input.isEmergency !== undefined &&
+        input.isEmergency !== existing.isEmergency
+      ) {
         data.isEmergency = input.isEmergency;
         record("isEmergency", existing.isEmergency, input.isEmergency);
       }
@@ -1139,7 +1234,10 @@ export async function updateWo(
           data,
         });
         if (updateResult.count === 0) {
-          return fail("STALE", "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.");
+          return fail(
+            "STALE",
+            "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.",
+          );
         }
         if (approvalsAffected) {
           await resetRejectedApprovals(tx, existing.id);
@@ -1232,7 +1330,10 @@ export async function correctWo(
           record("description", existing.description, next);
         }
       }
-      if (input.priority !== undefined && input.priority !== existing.priority) {
+      if (
+        input.priority !== undefined &&
+        input.priority !== existing.priority
+      ) {
         data.priority = input.priority;
         record("priority", existing.priority, input.priority);
       }
@@ -1257,7 +1358,11 @@ export async function correctWo(
           data.estimatedCost = next;
           nextEstimatedCost = next;
           approvalsAffected = true;
-          record("estimatedCost", decimalStr(existing.estimatedCost), decimalStr(next));
+          record(
+            "estimatedCost",
+            decimalStr(existing.estimatedCost),
+            decimalStr(next),
+          );
         }
       }
       if (input.actualCost !== undefined) {
@@ -1266,7 +1371,11 @@ export async function correctWo(
           data.actualCost = next;
           nextActualCost = next;
           approvalsAffected = true;
-          record("actualCost", decimalStr(existing.actualCost), decimalStr(next));
+          record(
+            "actualCost",
+            decimalStr(existing.actualCost),
+            decimalStr(next),
+          );
         }
       }
       let nextRequiresShutdown = existing.requiresShutdown;
@@ -1277,9 +1386,16 @@ export async function correctWo(
         data.requiresShutdown = input.requiresShutdown;
         nextRequiresShutdown = input.requiresShutdown;
         approvalsAffected = true;
-        record("requiresShutdown", existing.requiresShutdown, input.requiresShutdown);
+        record(
+          "requiresShutdown",
+          existing.requiresShutdown,
+          input.requiresShutdown,
+        );
       }
-      if (input.isEmergency !== undefined && input.isEmergency !== existing.isEmergency) {
+      if (
+        input.isEmergency !== undefined &&
+        input.isEmergency !== existing.isEmergency
+      ) {
         data.isEmergency = input.isEmergency;
         record("isEmergency", existing.isEmergency, input.isEmergency);
       }
@@ -1301,7 +1417,10 @@ export async function correctWo(
           data,
         });
         if (updateResult.count === 0) {
-          return fail("STALE", "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.");
+          return fail(
+            "STALE",
+            "Work Order telah diperbarui. Tinjau perubahan sebelum melanjutkan.",
+          );
         }
         if (approvalsAffected) {
           await resetRejectedApprovals(tx, existing.id);
@@ -1358,24 +1477,45 @@ export async function assignWo(
     });
     if (!existing) return fail("NOT_FOUND", "Work Order tidak ditemukan");
     if (!ASSIGNABLE_STATUSES.includes(existing.status)) {
-      return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[existing.status]} tidak dapat di-assign`);
+      return fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[existing.status]} tidak dapat di-assign`,
+      );
     }
-    const assignee = await validateAssigneeTx(tx, existing.buildingId, input.assigneeId);
+    const assignee = await validateAssigneeTx(
+      tx,
+      existing.buildingId,
+      input.assigneeId,
+    );
     if (!assignee) {
-      return fail("INVALID_ASSIGNEE", "Petugas tidak valid untuk gedung Work Order", {
-        field: "assigneeId",
-      });
+      return fail(
+        "INVALID_ASSIGNEE",
+        "Petugas tidak valid untuk gedung Work Order",
+        {
+          field: "assigneeId",
+        },
+      );
     }
-    const nextStatus: WoStatus = existing.status === "OPEN" ? "ASSIGNED" : existing.status;
+    const nextStatus: WoStatus =
+      existing.status === "OPEN" ? "ASSIGNED" : existing.status;
     const updateResult = await tx.workOrder.updateMany({
       where: { id: existing.id, status: existing.status },
       data: { assigneeId: input.assigneeId, status: nextStatus },
     });
     if (updateResult.count === 0) {
-      return fail("STALE", "Work Order telah berubah. Muat ulang sebelum melanjutkan.");
+      return fail(
+        "STALE",
+        "Work Order telah berubah. Muat ulang sebelum melanjutkan.",
+      );
     }
     if (nextStatus !== existing.status) {
-      await logStatus(tx, existing.id, existing.status, nextStatus, actor.userId);
+      await logStatus(
+        tx,
+        existing.id,
+        existing.status,
+        nextStatus,
+        actor.userId,
+      );
     }
     await recordAudit(
       {
@@ -1390,7 +1530,10 @@ export async function assignWo(
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, existing.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, existing.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -1433,7 +1576,9 @@ export async function transitionWo(
           reworkCount: true,
           completionNote: true,
           pmScheduleId: true,
-          tasks: { select: { id: true, seq: true, isRequired: true, isDone: true } },
+          tasks: {
+            select: { id: true, seq: true, isRequired: true, isDone: true },
+          },
           attachments: { select: { kind: true } },
           approvals: { select: { requiredRole: true, status: true } },
         },
@@ -1443,7 +1588,10 @@ export async function transitionWo(
       const rule = findTransition(wo.status, input.to);
       if (!rule) {
         if (wo.status === "CLOSED" || wo.status === "CANCELLED") {
-          return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`);
+          return fail(
+            "LOCKED",
+            `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+          );
         }
         return fail(
           "INVALID_TRANSITION",
@@ -1462,17 +1610,26 @@ export async function transitionWo(
         const allowed =
           (isAssignee && can(actor, "wo:execute")) || can(actor, "wo:update");
         if (!allowed) {
-          return fail("FORBIDDEN", "Hanya petugas atau perencana yang dapat melakukan aksi ini");
+          return fail(
+            "FORBIDDEN",
+            "Hanya petugas atau perencana yang dapat melakukan aksi ini",
+          );
         }
       } else {
         if (!can(actor, requiredPermission)) return fail("FORBIDDEN");
         if (rule.actor === "assignee") {
           if (wo.assigneeId !== actor.userId) {
-            return fail("FORBIDDEN", "Hanya petugas yang ditugaskan yang dapat melakukan aksi ini");
+            return fail(
+              "FORBIDDEN",
+              "Hanya petugas yang ditugaskan yang dapat melakukan aksi ini",
+            );
           }
         } else if (rule.actor === "verifier") {
           if (wo.assigneeId === actor.userId) {
-            return fail("FORBIDDEN", "Petugas tidak dapat memverifikasi pekerjaannya sendiri");
+            return fail(
+              "FORBIDDEN",
+              "Petugas tidak dapat memverifikasi pekerjaannya sendiri",
+            );
           }
         }
       }
@@ -1494,7 +1651,9 @@ export async function transitionWo(
           }
         }
         const requiredPhotos = PHOTO_RULES[wo.type as WoType];
-        const kinds = new Set(wo.attachments.map((att) => att.kind as WoPhotoKind));
+        const kinds = new Set(
+          wo.attachments.map((att) => att.kind as WoPhotoKind),
+        );
         for (const kind of requiredPhotos) {
           if (!kinds.has(kind)) missing.push(`photo:${kind}`);
         }
@@ -1506,10 +1665,17 @@ export async function transitionWo(
       }
 
       if (missing.length > 0) {
-        return fail("REQUIREMENTS_INCOMPLETE", "Syarat transisi belum terpenuhi", { missing });
+        return fail(
+          "REQUIREMENTS_INCOMPLETE",
+          "Syarat transisi belum terpenuhi",
+          { missing },
+        );
       }
 
-      if (rule.guards.includes("approval_unless_emergency") && !wo.isEmergency) {
+      if (
+        rule.guards.includes("approval_unless_emergency") &&
+        !wo.isEmergency
+      ) {
         const roles = requiredRoles(wo);
         const missingRoles = approvalMissingFor(wo, wo.approvals);
         if (missingRoles.length > 0) {
@@ -1529,7 +1695,9 @@ export async function transitionWo(
       }
 
       const now = new Date();
-      const data: Prisma.WorkOrderUncheckedUpdateManyInput = { status: rule.to };
+      const data: Prisma.WorkOrderUncheckedUpdateManyInput = {
+        status: rule.to,
+      };
       if (rule.to === "IN_PROGRESS") {
         if (wo.startedAt === null) data.startedAt = now;
         if (wo.status === "WAITING_PART") data.waitingReason = null;
@@ -1565,10 +1733,17 @@ export async function transitionWo(
         data,
       });
       if (updateResult.count === 0) {
-        return fail("STALE", "Work Order telah berubah. Muat ulang sebelum melanjutkan.");
+        return fail(
+          "STALE",
+          "Work Order telah berubah. Muat ulang sebelum melanjutkan.",
+        );
       }
       await logStatus(tx, wo.id, wo.status, rule.to, actor.userId, reason);
-      if (wo.pmScheduleId !== null && (rule.to === "DONE" || (wo.status === "DONE" && rule.to === "IN_PROGRESS"))) {
+      if (
+        wo.pmScheduleId !== null &&
+        (rule.to === "DONE" ||
+          (wo.status === "DONE" && rule.to === "IN_PROGRESS"))
+      ) {
         const latest = await tx.workOrder.aggregate({
           where: { pmScheduleId: wo.pmScheduleId, doneAt: { not: null } },
           _max: { doneAt: true },
@@ -1578,7 +1753,10 @@ export async function transitionWo(
           data: { lastCompletedAt: latest._max.doneAt },
         });
       }
-      return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+      return {
+        ok: true as const,
+        data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+      };
     });
     return result;
   } catch (error) {
@@ -1603,7 +1781,10 @@ export async function decideApproval(
     return fail("INVALID_INPUT", "Role persetujuan tidak valid");
   }
   if (actor.role !== role) {
-    return fail("WRONG_APPROVER_ROLE", "Role Anda tidak berwenang untuk tahap persetujuan ini");
+    return fail(
+      "WRONG_APPROVER_ROLE",
+      "Role Anda tidak berwenang untuk tahap persetujuan ini",
+    );
   }
   const scope = await woScope(actor);
   const result = await prisma.$transaction(async (tx) => {
@@ -1613,7 +1794,10 @@ export async function decideApproval(
     });
     if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
     if (wo.createdById === actor.userId) {
-      return fail("SELF_APPROVAL", "Pembuat Work Order tidak dapat menyetujui Work Order sendiri");
+      return fail(
+        "SELF_APPROVAL",
+        "Pembuat Work Order tidak dapat menyetujui Work Order sendiri",
+      );
     }
     const approval = await tx.woApproval.findFirst({
       where: { woId: wo.id, requiredRole: role },
@@ -1633,7 +1817,10 @@ export async function decideApproval(
       },
     });
     if (updateResult.count === 0) {
-      return fail("STALE", "Persetujuan telah berubah. Muat ulang sebelum melanjutkan.");
+      return fail(
+        "STALE",
+        "Persetujuan telah berubah. Muat ulang sebelum melanjutkan.",
+      );
     }
     await recordAudit(
       {
@@ -1643,12 +1830,19 @@ export async function decideApproval(
         entityType: "work_orders",
         entityId: wo.id,
         oldValues: { requiredRole: role, status: "PENDING" },
-        newValues: { requiredRole: role, status: input.decision, note: input.note ?? null },
+        newValues: {
+          requiredRole: role,
+          status: input.decision,
+          note: input.note ?? null,
+        },
         ...metaFields(meta),
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -1672,7 +1866,10 @@ export async function addTask(
     });
     if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
     if (!EDITABLE_PLANNER_STATUSES.includes(wo.status)) {
-      return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`);
+      return fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+      );
     }
     const aggregate = await tx.woTask.aggregate({
       where: { woId: wo.id },
@@ -1700,7 +1897,10 @@ export async function addTask(
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -1712,8 +1912,10 @@ export async function updateTask(
   input: TaskUpdateInput,
   meta?: Partial<AuditMeta>,
 ): Promise<WoResult<WoDetailDto>> {
-  const executionFields = input.isDone !== undefined || input.note !== undefined;
-  const plannerFields = input.description !== undefined || input.isRequired !== undefined;
+  const executionFields =
+    input.isDone !== undefined || input.note !== undefined;
+  const plannerFields =
+    input.description !== undefined || input.isRequired !== undefined;
   if (!executionFields && !plannerFields) {
     return fail("INVALID_INPUT", "Minimal satu field harus diisi");
   }
@@ -1728,21 +1930,36 @@ export async function updateTask(
     if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
     const task = await tx.woTask.findFirst({
       where: { id: taskId, woId: wo.id },
-      select: { id: true, description: true, isRequired: true, isDone: true, note: true },
+      select: {
+        id: true,
+        description: true,
+        isRequired: true,
+        isDone: true,
+        note: true,
+      },
     });
     if (!task) return fail("NOT_FOUND", "Tugas tidak ditemukan");
 
     if (executionFields) {
       if (wo.assigneeId !== actor.userId) {
-        return fail("FORBIDDEN", "Hanya petugas yang ditugaskan yang dapat memperbarui eksekusi");
+        return fail(
+          "FORBIDDEN",
+          "Hanya petugas yang ditugaskan yang dapat memperbarui eksekusi",
+        );
       }
       if (!EXECUTION_STATUSES.includes(wo.status)) {
-        return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} tidak dapat dieksekusi`);
+        return fail(
+          "LOCKED",
+          `Work Order berstatus ${STATUS_LABELS[wo.status]} tidak dapat dieksekusi`,
+        );
       }
     }
     if (plannerFields) {
       if (!EDITABLE_PLANNER_STATUSES.includes(wo.status)) {
-        return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`);
+        return fail(
+          "LOCKED",
+          `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+        );
       }
     }
 
@@ -1773,8 +1990,12 @@ export async function updateTask(
         },
         newValues: {
           taskId: task.id,
-          ...(input.description !== undefined ? { description: input.description } : {}),
-          ...(input.isRequired !== undefined ? { isRequired: input.isRequired } : {}),
+          ...(input.description !== undefined
+            ? { description: input.description }
+            : {}),
+          ...(input.isRequired !== undefined
+            ? { isRequired: input.isRequired }
+            : {}),
           ...(input.isDone !== undefined ? { isDone: input.isDone } : {}),
           ...(input.note !== undefined ? { note: input.note ?? null } : {}),
         },
@@ -1782,7 +2003,10 @@ export async function updateTask(
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -1802,7 +2026,10 @@ export async function deleteTask(
     });
     if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
     if (!EDITABLE_PLANNER_STATUSES.includes(wo.status)) {
-      return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`);
+      return fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+      );
     }
     const task = await tx.woTask.findFirst({
       where: { id: taskId, woId: wo.id },
@@ -1838,12 +2065,19 @@ export async function deleteTask(
         module: "work_order",
         entityType: "work_orders",
         entityId: wo.id,
-        oldValues: { taskId: task.id, seq: task.seq, description: task.description },
+        oldValues: {
+          taskId: task.id,
+          seq: task.seq,
+          description: task.description,
+        },
         ...metaFields(meta),
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -1888,7 +2122,8 @@ export async function addAttachment(
   file: WoAttachmentFile,
   meta?: Partial<AuditMeta>,
 ): Promise<WoResult<WoDetailDto>> {
-  if (!can(actor, "wo:execute") && !can(actor, "wo:update")) return fail("FORBIDDEN");
+  if (!can(actor, "wo:execute") && !can(actor, "wo:update"))
+    return fail("FORBIDDEN");
   const scope = await woScope(actor);
   const existing = await prisma.workOrder.findFirst({
     where: { AND: [scope, { id: woId }] },
@@ -1897,16 +2132,25 @@ export async function addAttachment(
   if (!existing) return fail("NOT_FOUND", "Work Order tidak ditemukan");
   if (!canUploadInWindow(actor, existing, file.kind)) {
     if (existing.status === "CLOSED" || existing.status === "CANCELLED") {
-      return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[existing.status]} terkunci`);
+      return fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[existing.status]} terkunci`,
+      );
     }
-    return fail("INVALID_TRANSITION", "Status Work Order tidak mengizinkan unggahan lampiran ini");
+    return fail(
+      "INVALID_TRANSITION",
+      "Status Work Order tidak mengizinkan unggahan lampiran ini",
+    );
   }
   if (!validateAttachmentSize(file.buffer.length)) {
     return fail("FILE_TOO_LARGE", "Ukuran file maksimum 5 MB");
   }
   const mimeType = sniffImageMime(file.buffer);
   if (!mimeType) {
-    return fail("UNSUPPORTED_FILE_TYPE", "File harus berupa JPEG, PNG, atau WEBP");
+    return fail(
+      "UNSUPPORTED_FILE_TYPE",
+      "File harus berupa JPEG, PNG, atau WEBP",
+    );
   }
   const originalName = sanitizeOriginalName(file.originalName);
   const storageKey = randomUUID();
@@ -1921,9 +2165,15 @@ export async function addAttachment(
       if (!fresh) return fail("NOT_FOUND", "Work Order tidak ditemukan");
       if (!canUploadInWindow(actor, fresh, file.kind)) {
         if (fresh.status === "CLOSED" || fresh.status === "CANCELLED") {
-          return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[fresh.status]} terkunci`);
+          return fail(
+            "LOCKED",
+            `Work Order berstatus ${STATUS_LABELS[fresh.status]} terkunci`,
+          );
         }
-        return fail("INVALID_TRANSITION", "Status Work Order tidak mengizinkan unggahan lampiran ini");
+        return fail(
+          "INVALID_TRANSITION",
+          "Status Work Order tidak mengizinkan unggahan lampiran ini",
+        );
       }
       const [total, byKind] = await Promise.all([
         tx.woAttachment.count({ where: { woId: fresh.id } }),
@@ -1933,7 +2183,10 @@ export async function addAttachment(
         total >= MAX_ATTACHMENTS_PER_WO ||
         byKind >= MAX_ATTACHMENTS_BY_KIND[file.kind]
       ) {
-        return fail("ATTACHMENT_LIMIT", "Batas jumlah lampiran Work Order tercapai");
+        return fail(
+          "ATTACHMENT_LIMIT",
+          "Batas jumlah lampiran Work Order tercapai",
+        );
       }
       const attachment = await tx.woAttachment.create({
         data: {
@@ -1970,7 +2223,8 @@ export async function addAttachment(
         data: await fetchDetail(tx, fresh.id, can(actor, "wo:cost-read")),
       };
     });
-    if (!result.ok) await deleteAttachmentFile(storageKey).catch(() => undefined);
+    if (!result.ok)
+      await deleteAttachmentFile(storageKey).catch(() => undefined);
     return result;
   } catch (error) {
     await deleteAttachmentFile(storageKey).catch(() => undefined);
@@ -1984,9 +2238,12 @@ export async function removeAttachment(
   attachmentId: number,
   meta?: Partial<AuditMeta>,
 ): Promise<WoResult<WoDetailDto>> {
-  if (!can(actor, "wo:execute") && !can(actor, "wo:update")) return fail("FORBIDDEN");
+  if (!can(actor, "wo:execute") && !can(actor, "wo:update"))
+    return fail("FORBIDDEN");
   const scope = await woScope(actor);
-  type RemoveResult = { ok: true; data: WoDetailDto; storageKey: string } | WoFailure;
+  type RemoveResult =
+    | { ok: true; data: WoDetailDto; storageKey: string }
+    | WoFailure;
   const result: RemoveResult = await prisma.$transaction(async (tx) => {
     const wo = await tx.workOrder.findFirst({
       where: { AND: [scope, { id: woId }] },
@@ -2007,18 +2264,28 @@ export async function removeAttachment(
     });
     if (!attachment) return fail("NOT_FOUND", "Lampiran tidak ditemukan");
     if (attachment.uploadedById !== actor.userId) {
-      return fail("FORBIDDEN", "Hanya pengunggah yang dapat menghapus lampiran ini");
+      return fail(
+        "FORBIDDEN",
+        "Hanya pengunggah yang dapat menghapus lampiran ini",
+      );
     }
     if (!canUploadInWindow(actor, wo, attachment.kind as WoPhotoKind)) {
       if (wo.status === "CLOSED" || wo.status === "CANCELLED") {
-        return fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`);
+        return fail(
+          "LOCKED",
+          `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+        );
       }
-      return fail("INVALID_TRANSITION", "Status Work Order tidak mengizinkan hapus lampiran ini");
+      return fail(
+        "INVALID_TRANSITION",
+        "Status Work Order tidak mengizinkan hapus lampiran ini",
+      );
     }
     const deleted = await tx.woAttachment.deleteMany({
       where: { id: attachment.id, woId: wo.id },
     });
-    if (deleted.count === 0) return fail("NOT_FOUND", "Lampiran tidak ditemukan");
+    if (deleted.count === 0)
+      return fail("NOT_FOUND", "Lampiran tidak ditemukan");
     await recordAudit(
       {
         actorUserId: actor.userId,
@@ -2128,7 +2395,8 @@ export async function createWoFromPmTx(
   const assigneeId = input.assigneeId ?? null;
   if (assigneeId !== null) {
     const assignee = await validateAssigneeTx(tx, asset.buildingId, assigneeId);
-    if (!assignee) return fail("INVALID_ASSIGNEE", "Petugas tidak valid untuk gedung PM");
+    if (!assignee)
+      return fail("INVALID_ASSIGNEE", "Petugas tidak valid untuk gedung PM");
   }
   const estimatedCost = toDecimalOrNull(input.estimatedCost ?? null);
   let created: { id: number };
@@ -2166,7 +2434,10 @@ export async function createWoFromPmTx(
     });
   } catch (error) {
     if (isPrismaError(error, "P2002")) {
-      return fail("DUPLICATE_PM_WINDOW", "Work Order untuk jadwal dan tanggal ini sudah ada");
+      return fail(
+        "DUPLICATE_PM_WINDOW",
+        "Work Order untuk jadwal dan tanggal ini sudah ada",
+      );
     }
     throw error;
   }
@@ -2176,7 +2447,14 @@ export async function createWoFromPmTx(
     estimatedCost,
     actualCost: null,
   });
-  await logStatus(tx, created.id, null, "OPEN", actor.userId, `PM-${String(input.pmScheduleId).padStart(6, "0")}`);
+  await logStatus(
+    tx,
+    created.id,
+    null,
+    "OPEN",
+    actor.userId,
+    `PM-${String(input.pmScheduleId).padStart(6, "0")}`,
+  );
   if (assigneeId) {
     await logStatus(tx, created.id, "OPEN", "ASSIGNED", actor.userId);
   }
@@ -2228,25 +2506,39 @@ async function loadWoForPartsTx(
       createdById: true,
     },
   });
-  if (!wo) return { ok: false as const, failure: fail("NOT_FOUND", "Work Order tidak ditemukan") };
+  if (!wo)
+    return {
+      ok: false as const,
+      failure: fail("NOT_FOUND", "Work Order tidak ditemukan"),
+    };
   if (TERMINAL_STATUSES.includes(wo.status)) {
     return {
       ok: false as const,
-      failure: fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`),
+      failure: fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[wo.status]} terkunci`,
+      ),
     };
   }
   const isAssignee = wo.assigneeId === actor.userId;
-  const allowed = (isAssignee && can(actor, "wo:execute")) || can(actor, "wo:update");
+  const allowed =
+    (isAssignee && can(actor, "wo:execute")) || can(actor, "wo:update");
   if (!allowed) {
     return {
       ok: false as const,
-      failure: fail("FORBIDDEN", "Hanya petugas atau perencana yang dapat mencatat pemakaian part"),
+      failure: fail(
+        "FORBIDDEN",
+        "Hanya petugas atau perencana yang dapat mencatat pemakaian part",
+      ),
     };
   }
   if (!EDITABLE_PLANNER_STATUSES.includes(wo.status)) {
     return {
       ok: false as const,
-      failure: fail("LOCKED", `Work Order berstatus ${STATUS_LABELS[wo.status]} tidak dapat diubah partnya`),
+      failure: fail(
+        "LOCKED",
+        `Work Order berstatus ${STATUS_LABELS[wo.status]} tidak dapat diubah partnya`,
+      ),
     };
   }
   return { ok: true as const, wo };
@@ -2258,10 +2550,16 @@ function mapPartResultFailure(
   details?: Record<string, unknown>,
 ): WoFailure {
   if (code === "INSUFFICIENT_STOCK") {
-    return fail("INSUFFICIENT_STOCK", message ?? "Stok tidak mencukupi", details);
+    return fail(
+      "INSUFFICIENT_STOCK",
+      message ?? "Stok tidak mencukupi",
+      details,
+    );
   }
-  if (code === "PART_INACTIVE") return fail("PART_INACTIVE", message ?? "Part tidak aktif", details);
-  if (code === "NOT_FOUND") return fail("NOT_FOUND", message ?? "Part tidak ditemukan", details);
+  if (code === "PART_INACTIVE")
+    return fail("PART_INACTIVE", message ?? "Part tidak aktif", details);
+  if (code === "NOT_FOUND")
+    return fail("NOT_FOUND", message ?? "Part tidak ditemukan", details);
   return fail("INVALID_INPUT", message ?? "Input part tidak valid", details);
 }
 
@@ -2269,15 +2567,26 @@ async function fetchPartOrFailTx(
   tx: Prisma.TransactionClient,
   partId: number,
 ): Promise<
-  | { ok: true; part: { id: number; code: string; name: string; unit: string; isActive: boolean } }
+  | {
+      ok: true;
+      part: {
+        id: number;
+        code: string;
+        name: string;
+        unit: string;
+        isActive: boolean;
+      };
+    }
   | { ok: false; failure: WoFailure }
 > {
   const part = await tx.sparePart.findUnique({
     where: { id: partId },
     select: { id: true, code: true, name: true, unit: true, isActive: true },
   });
-  if (!part) return { ok: false, failure: fail("NOT_FOUND", "Part tidak ditemukan") };
-  if (!part.isActive) return { ok: false, failure: fail("PART_INACTIVE", "Part tidak aktif") };
+  if (!part)
+    return { ok: false, failure: fail("NOT_FOUND", "Part tidak ditemukan") };
+  if (!part.isActive)
+    return { ok: false, failure: fail("PART_INACTIVE", "Part tidak aktif") };
   return { ok: true, part };
 }
 
@@ -2295,13 +2604,19 @@ export async function addWoPart(
       const partCheck = await fetchPartOrFailTx(tx, input.partId);
       if (!partCheck.ok) return partCheck.failure;
       const existing = await tx.woPartUsed.findUnique({
-        where: { workOrderId_partId: { workOrderId: wo.id, partId: input.partId } },
+        where: {
+          workOrderId_partId: { workOrderId: wo.id, partId: input.partId },
+        },
         select: { id: true },
       });
       if (existing) {
-        return fail("INVALID_STATE", "Part sudah tercatat pada Work Order ini", {
-          partId: input.partId,
-        });
+        return fail(
+          "INVALID_STATE",
+          "Part sudah tercatat pada Work Order ini",
+          {
+            partId: input.partId,
+          },
+        );
       }
       const consumed = await consumeStockTx(tx, {
         partId: input.partId,
@@ -2313,7 +2628,12 @@ export async function addWoPart(
         referenceNumber: woNumber(wo.id),
         reason: `Pemakaian part pada ${woNumber(wo.id)}`,
       });
-      if (!consumed.ok) return mapPartResultFailure(consumed.code, consumed.message, consumed.details);
+      if (!consumed.ok)
+        return mapPartResultFailure(
+          consumed.code,
+          consumed.message,
+          consumed.details,
+        );
       await tx.woPartUsed.create({
         data: {
           workOrderId: wo.id,
@@ -2341,7 +2661,10 @@ export async function addWoPart(
         },
         tx,
       );
-      return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+      return {
+        ok: true as const,
+        data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+      };
     });
     return result;
   } catch (error) {
@@ -2371,7 +2694,10 @@ export async function updateWoPart(
     if (!row) return fail("NOT_FOUND", "Pemakaian part tidak ditemukan");
     const delta = input.qty - row.qty;
     if (delta === 0) {
-      return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+      return {
+        ok: true as const,
+        data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+      };
     }
     if (delta > 0) {
       const partCheck = await fetchPartOrFailTx(tx, partId);
@@ -2386,7 +2712,12 @@ export async function updateWoPart(
         referenceNumber: woNumber(wo.id),
         reason: `Penambahan pemakaian part pada ${woNumber(wo.id)}`,
       });
-      if (!consumed.ok) return mapPartResultFailure(consumed.code, consumed.message, consumed.details);
+      if (!consumed.ok)
+        return mapPartResultFailure(
+          consumed.code,
+          consumed.message,
+          consumed.details,
+        );
     } else {
       const returned = await returnStockTx(tx, {
         partId,
@@ -2398,9 +2729,17 @@ export async function updateWoPart(
         referenceNumber: woNumber(wo.id),
         reason: `Pengurangan pemakaian part pada ${woNumber(wo.id)}`,
       });
-      if (!returned.ok) return mapPartResultFailure(returned.code, returned.message, returned.details);
+      if (!returned.ok)
+        return mapPartResultFailure(
+          returned.code,
+          returned.message,
+          returned.details,
+        );
     }
-    await tx.woPartUsed.update({ where: { id: row.id }, data: { qty: input.qty } });
+    await tx.woPartUsed.update({
+      where: { id: row.id },
+      data: { qty: input.qty },
+    });
     await recordAudit(
       {
         actorUserId: actor.userId,
@@ -2414,7 +2753,10 @@ export async function updateWoPart(
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }
@@ -2444,7 +2786,12 @@ export async function removeWoPart(
       referenceNumber: woNumber(wo.id),
       reason: `Pembatalan pemakaian part pada ${woNumber(wo.id)}`,
     });
-    if (!returned.ok) return mapPartResultFailure(returned.code, returned.message, returned.details);
+    if (!returned.ok)
+      return mapPartResultFailure(
+        returned.code,
+        returned.message,
+        returned.details,
+      );
     await tx.woPartUsed.delete({ where: { id: row.id } });
     await recordAudit(
       {
@@ -2459,7 +2806,10 @@ export async function removeWoPart(
       },
       tx,
     );
-    return { ok: true as const, data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")) };
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
+    };
   });
   return result;
 }

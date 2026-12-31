@@ -37,19 +37,22 @@ export default async function NewWrPage({ searchParams }: NewWrPageProps) {
   const buildings = toOptions(buildingsResult);
 
   return (
-    <main id="main-content" className="asset-page wr-page">
+    <main id="main-content" className="asset-page wr-page wrx-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/work-request">Work Request</Link> / <span aria-current="page">Buat Baru</span>
       </nav>
-      <div className="page-heading asset-page-header">
+      <header className="wrx-page-head">
         <div>
+          <span className="wrx-eyebrow">Work Request baru</span>
           <h1>Buat Work Request</h1>
           <p>Laporkan masalah atau permintaan layanan engineering.</p>
         </div>
-        <Link href="/work-request" className="secondary-button">
-          Kembali ke Daftar
-        </Link>
-      </div>
+        <div className="wrx-head-actions">
+          <Link href="/work-request" className="secondary-button">
+            Kembali ke Daftar
+          </Link>
+        </div>
+      </header>
 
       <WrCreateForm buildings={buildings} initialAssetCode={assetParam?.trim() || undefined} />
     </main>

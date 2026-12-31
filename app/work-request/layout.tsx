@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import AppShell from "@/app/components/app-shell";
 import { requirePageAuth } from "@/lib/auth/page-guard";
+import "./wr.css";
 
 export const dynamic = "force-dynamic";
 

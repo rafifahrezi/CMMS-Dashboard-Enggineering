@@ -37,6 +37,12 @@ const PRIORITY_LABELS: Record<WrPriority, string> = {
   CRITICAL: "Kritis",
 };
 
+const SORT_LABELS: Record<string, string> = {
+  createdAt: "Tanggal dibuat",
+  priority: "Prioritas",
+  status: "Status",
+};
+
 const DEFAULT_FILTERS: WrListFilters = {
   sort: "createdAt",
   order: "desc",
@@ -55,6 +61,24 @@ function buildParams(raw: Record<string, string | string[] | undefined>) {
     if (first !== undefined) params.set(key, first);
   }
   return params;
+}
+
+function StatusPill({ status }: { status: WrStatus }) {
+  return (
+    <span className={`wrx-pill wrx-status-${status.toLowerCase()}`}>
+      <span className="wrx-dot" aria-hidden="true" />
+      {STATUS_LABELS[status]}
+    </span>
+  );
+}
+
+function PriorityBadge({ priority }: { priority: WrPriority }) {
+  return (
+    <span className={`wrx-priority wrx-priority-${priority.toLowerCase()}`}>
+      <span className="wrx-dot" aria-hidden="true" />
+      {PRIORITY_LABELS[priority]}
+    </span>
+  );
 }
 
 export default async function WorkRequestPage({ searchParams }: WorkRequestPageProps) {
@@ -87,7 +111,9 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
   }
   const invalidQuery = !parsed.ok;
   const mineView = Boolean(filters.mine);
-  const reviewView = canTriage && filters.status === "NEW" && filters.sort === "priority";
+  const reviewView = canTriage && !mineView && filters.status === "NEW" && filters.sort === "priority";
+  const reviewTabActive = reviewView;
+  const allTabActive = !mineView && !reviewView;
 
   const [buildingsResult, floorsResult, roomsResult, listResult] = await Promise.all([
     lookupMasterData(auth, "buildings"),
@@ -143,16 +169,16 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
     : "/work-request?mine=true";
 
   return (
-    <main id="main-content" className="asset-page wr-page">
+    <main id="main-content" className="asset-page wr-page wrx-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <span>Engineering</span> / <span>Work Request</span>
       </nav>
-      <div className="page-heading asset-page-header">
+      <header className="wrx-page-head">
         <div>
           <h1>Work Request</h1>
           <p>Kelola dan pantau permintaan layanan engineering.</p>
         </div>
-        <div className="asset-header-actions">
+        <div className="wrx-head-actions">
           {canExport && (
             <a
               href={exportHref}
@@ -168,28 +194,38 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
             </Link>
           )}
         </div>
+      </header>
+
+      <div className="wrx-toolbar">
+        <div className="wr-view-tabs wrx-tabs" role="navigation" aria-label="Tampilan daftar">
+          {canTriage && (
+            <Link
+              href={defaultViewHref}
+              className={`wr-view-tab ${reviewTabActive ? "active" : ""}`}
+              aria-current={reviewTabActive ? "page" : undefined}
+            >
+              Antrean Review
+            </Link>
+          )}
+          <Link
+            href="/work-request?mine=true"
+            className={`wr-view-tab ${mineView ? "active" : ""}`}
+            aria-current={mineView ? "page" : undefined}
+          >
+            Laporan Saya
+          </Link>
+          <Link
+            href="/work-request?status=&sort=createdAt&order=desc"
+            className={`wr-view-tab ${allTabActive ? "active" : ""}`}
+            aria-current={allTabActive ? "page" : undefined}
+          >
+            Semua
+          </Link>
+        </div>
       </div>
 
-      <div className="wr-view-tabs" role="navigation" aria-label="Tampilan daftar">
-        <Link
-          href={defaultViewHref}
-          className={`wr-view-tab ${!mineView && (canTriage ? reviewView : true) ? "active" : ""}`}
-        >
-          {canTriage ? "Antrean Review" : "Laporan Saya"}
-        </Link>
-        <Link
-          href="/work-request?mine=true"
-          className={`wr-view-tab ${mineView ? "active" : ""}`}
-        >
-          Laporan Saya
-        </Link>
-        <Link href="/work-request" className="wr-view-tab">
-          Semua
-        </Link>
-      </div>
-
-      <form className="wr-filter-bar" action="/work-request" method="get">
-        <div className="form-field">
+      <form className="wr-filter-bar wrx-filter-bar" action="/work-request" method="get">
+        <div className="form-field wrx-filter-search">
           <label htmlFor="wr-q">Cari</label>
           <input
             id="wr-q"
@@ -255,16 +291,39 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
             ))}
           </select>
         </div>
-        <div className="form-field wr-check-field">
+        <div className="form-field">
+          <label htmlFor="wr-from">Dari tanggal</label>
+          <input id="wr-from" name="from" type="date" defaultValue={filters.from ?? ""} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="wr-to">Sampai tanggal</label>
+          <input id="wr-to" name="to" type="date" defaultValue={filters.to ?? ""} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="wr-sort">Urutkan</label>
+          <select id="wr-sort" name="sort" defaultValue={filters.sort}>
+            {Object.entries(SORT_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="wr-order">Arah</label>
+          <select id="wr-order" name="order" defaultValue={filters.order}>
+            <option value="desc">Turun</option>
+            <option value="asc">Naik</option>
+          </select>
+        </div>
+        <div className="form-field wr-check-field wrx-check-field">
           <label htmlFor="wr-mine">
             <input id="wr-mine" name="mine" type="checkbox" value="true" defaultChecked={filters.mine} />{" "}
             Hanya laporan saya
           </label>
         </div>
-        <input type="hidden" name="sort" value={filters.sort} />
-        <input type="hidden" name="order" value={filters.order} />
         <input type="hidden" name="pageSize" value={filters.pageSize} />
-        <div className="wr-filter-actions">
+        <div className="wr-filter-actions wrx-filter-actions">
           <button type="submit" className="primary-button">
             Terapkan
           </button>
@@ -282,8 +341,8 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
         </div>
       )}
 
-      <section className="asset-panel wr-panel" aria-labelledby="wr-list-heading">
-        <div className="asset-toolbar">
+      <section className="wrx-card wrx-list-card" aria-labelledby="wr-list-heading">
+        <div className="wrx-list-head">
           <div>
             <h2 id="wr-list-heading">Daftar Work Request</h2>
             <p>
@@ -293,7 +352,7 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
         </div>
 
         {rows.length === 0 ? (
-          <div className="wr-empty">
+          <div className="wr-empty wrx-empty">
             <strong>{hasFilters ? "Tidak ada permintaan yang cocok dengan filter" : "Belum ada Work Request"}</strong>
             <p>
               {hasFilters
@@ -314,69 +373,123 @@ export default async function WorkRequestPage({ searchParams }: WorkRequestPageP
             </div>
           </div>
         ) : (
-          <div className="table-wrap wr-table-wrap" role="region" aria-label="Daftar Work Request" tabIndex={0}>
-            <table className="data-table wr-table">
-              <thead>
-                <tr>
-                  <th scope="col">Permintaan</th>
-                  <th scope="col">Lokasi / Aset</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Prioritas</th>
-                  <th scope="col">Peninjau</th>
-                  <th scope="col">Diajukan</th>
-                  <th scope="col">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const reviewer =
-                    "triagedBy" in row ? row.triagedBy?.name ?? "Belum ditugaskan" : "Belum ditugaskan";
-                  return (
-                    <tr key={row.id}>
-                      <td>
-                        <strong className="wr-number">{row.wrNumber}</strong>
-                        <div className="wr-desc-clamp">{row.description}</div>
-                        <small className="wr-requester">oleh {row.requester.name}</small>
-                      </td>
-                      <td>
-                        <div>{row.building.name}</div>
-                        <small>
-                          {row.floor.name}
-                          {row.room ? ` · ${row.room.name}` : ""}
-                        </small>
-                        <small>
-                          {row.asset ? `Aset ${row.asset.code} — ${row.asset.name}` : "Tidak terkait aset"}
-                        </small>
-                      </td>
-                      <td>
-                        <span className={`wr-badge wr-status-${row.status.toLowerCase()}`}>
-                          {STATUS_LABELS[row.status]}
-                        </span>
-                      </td>
-                      <td>
-                        <span className={`wr-badge wr-priority-${row.priority.toLowerCase()}`}>
-                          {row.priority === "CRITICAL" ? "⚠ " : ""}
-                          {PRIORITY_LABELS[row.priority]}
-                        </span>
-                      </td>
-                      <td>{reviewer}</td>
-                      <td>{dateFormatter.format(new Date(row.createdAt))} WIB</td>
-                      <td>
-                        <Link href={`/work-request/${row.id}`} className="secondary-button wr-detail-link">
-                          Detail
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <>
+            <div className="wrx-table-wrap" role="region" aria-label="Daftar Work Request" tabIndex={0}>
+              <table className="wrx-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Permintaan</th>
+                    <th scope="col">Lokasi / Aset</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Prioritas</th>
+                    <th scope="col">Peninjau</th>
+                    <th scope="col">Diajukan / Diperbarui</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => {
+                    const reviewer =
+                      "triagedBy" in row ? row.triagedBy?.name ?? "Belum ditugaskan" : "Belum ditugaskan";
+                    return (
+                      <tr key={row.id}>
+                        <td>
+                          <div className="wrx-row-title">
+                            <Link href={`/work-request/${row.id}`} className="wr-number wrx-wr-number wrx-num">
+                              {row.wrNumber}
+                            </Link>
+                            {row.convertedWoId !== null && (
+                              <Link href={`/work-order/${row.convertedWoId}`} className="wrx-linked">
+                                WO #{row.convertedWoId}
+                              </Link>
+                            )}
+                          </div>
+                          <div className="wr-desc-clamp wrx-desc-clamp">{row.description}</div>
+                          <small className="wr-requester">oleh {row.requester.name}</small>
+                        </td>
+                        <td>
+                          <div className="wrx-loc-primary">{row.building.name}</div>
+                          <small className="wrx-loc-meta">
+                            {row.floor.name}
+                            {row.room ? ` · ${row.room.name}` : ""}
+                          </small>
+                          <small className="wrx-loc-meta">
+                            {row.asset ? `Aset ${row.asset.code} — ${row.asset.name}` : "Tidak terkait aset"}
+                          </small>
+                        </td>
+                        <td>
+                          <StatusPill status={row.status} />
+                        </td>
+                        <td>
+                          <PriorityBadge priority={row.priority} />
+                        </td>
+                        <td>{reviewer}</td>
+                        <td>
+                          <span className="wrx-num wrx-date">
+                            {dateFormatter.format(new Date(row.createdAt))} WIB
+                          </span>
+                          <small className="wrx-num wrx-loc-meta">
+                            Diperbarui {dateFormatter.format(new Date(row.updatedAt))} WIB
+                          </small>
+                        </td>
+                        <td>
+                          <Link href={`/work-request/${row.id}`} className="secondary-button wrx-row-action">
+                            Detail
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="wrx-cards" aria-label="Ringkasan Work Request">
+              {rows.map((row) => {
+                const reviewer =
+                  "triagedBy" in row ? row.triagedBy?.name ?? "Belum ditugaskan" : "Belum ditugaskan";
+                return (
+                  <li key={row.id} className="wrx-mobile-card">
+                    <div className="wrx-mobile-card-top">
+                      <Link href={`/work-request/${row.id}`} className="wr-number wrx-wr-number wrx-num">
+                        {row.wrNumber}
+                      </Link>
+                      <StatusPill status={row.status} />
+                    </div>
+                    <p className="wrx-mobile-desc">{row.description}</p>
+                    <div className="wrx-mobile-meta">
+                      <span>
+                        {row.building.name} · {row.floor.name}
+                        {row.room ? ` · ${row.room.name}` : ""}
+                      </span>
+                      <span>{row.asset ? `Aset ${row.asset.code} — ${row.asset.name}` : "Tidak terkait aset"}</span>
+                      <span>Peninjau: {reviewer}</span>
+                      <span className="wrx-num">{dateFormatter.format(new Date(row.createdAt))} WIB</span>
+                      <span className="wrx-num">Diperbarui {dateFormatter.format(new Date(row.updatedAt))} WIB</span>
+                    </div>
+                    <div className="wrx-mobile-card-foot">
+                      <span className="wrx-mobile-badges">
+                        <PriorityBadge priority={row.priority} />
+                        {row.convertedWoId !== null && (
+                          <Link href={`/work-order/${row.convertedWoId}`} className="wrx-linked">
+                            WO #{row.convertedWoId}
+                          </Link>
+                        )}
+                      </span>
+                      <Link href={`/work-request/${row.id}`} className="secondary-button wrx-row-action">
+                        Detail
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
 
         {totalPages > 1 && (
-          <div className="pagination-bar">
-            <span>
+          <div className="pagination-bar wrx-pagination">
+            <span className="wrx-num">
               Halaman {currentPage} dari {totalPages}
             </span>
             <div className="pagination-actions">

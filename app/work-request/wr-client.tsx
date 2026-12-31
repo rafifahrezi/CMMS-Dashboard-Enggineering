@@ -308,177 +308,223 @@ export function WrCreateForm({
   }
 
   return (
-    <form className="asset-panel form-grid asset-form wr-mobile-form" onSubmit={submit} noValidate>
+    <form className="wrx-form" onSubmit={submit} noValidate aria-label="Form buat Work Request">
       {prefillNote && (
-        <div className="alert alert-info form-field-full" role="status">
+        <div className="alert alert-info" role="status">
           {prefillNote}
         </div>
       )}
       {error && (
-        <div className="alert alert-error form-field-full" role="alert">
+        <div className="alert alert-error" role="alert">
           {error}
         </div>
       )}
+      <p className="wrx-form-intro">
+        Field bertanda <strong>*</strong> wajib diisi. Work Request dapat dilengkapi lampiran foto setelah tersimpan.
+      </p>
 
-      <div className="form-field form-field-full">
-        <label htmlFor="wr-description">Deskripsi Masalah *</label>
-        <textarea
-          id="wr-description"
-          name="description"
-          rows={4}
-          minLength={DESCRIPTION_MIN}
-          maxLength={DESCRIPTION_MAX}
-          required
-          placeholder="Jelaskan masalah atau permintaan layanan secara detail..."
-          autoComplete="off"
-        />
-        <small>
-          {DESCRIPTION_MIN}–{DESCRIPTION_MAX} karakter.
-        </small>
-      </div>
+      <section className="wrx-form-section" aria-labelledby="wr-create-sec-ident">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">01</span>
+          <div>
+            <h2 id="wr-create-sec-ident">Identifikasi &amp; Klasifikasi</h2>
+            <p>Jelaskan masalah dan tentukan prioritas awal laporan.</p>
+          </div>
+          <span className="wrx-draft-pill">Belum disimpan</span>
+        </div>
+        <div className="form-grid">
+          <div className="form-field form-field-full">
+            <label htmlFor="wr-description">Deskripsi Masalah *</label>
+            <textarea
+              id="wr-description"
+              name="description"
+              rows={4}
+              minLength={DESCRIPTION_MIN}
+              maxLength={DESCRIPTION_MAX}
+              required
+              placeholder="Jelaskan masalah atau permintaan layanan secara detail..."
+              autoComplete="off"
+            />
+            <small>
+              {DESCRIPTION_MIN}–{DESCRIPTION_MAX} karakter. Sertakan kondisi dan dampak masalah.
+            </small>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-priority">Prioritas Diajukan</label>
+            <select id="wr-priority" name="priority" defaultValue="MEDIUM">
+              {WR_PRIORITIES.map((p) => (
+                <option key={p} value={p}>
+                  {PRIORITY_LABELS[p]}
+                </option>
+              ))}
+            </select>
+            <small>Prioritas dapat disesuaikan reviewer saat triage.</small>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-location-note">Catatan Lokasi (opsional)</label>
+            <input
+              id="wr-location-note"
+              name="locationNote"
+              type="text"
+              maxLength={200}
+              placeholder="Contoh: dekat tangga darurat"
+              autoComplete="off"
+            />
+          </div>
+        </div>
+      </section>
 
-      <div className="form-field">
-        <label htmlFor="wr-priority">Prioritas</label>
-        <select id="wr-priority" name="priority" defaultValue="MEDIUM">
-          {WR_PRIORITIES.map((p) => (
-            <option key={p} value={p}>
-              {PRIORITY_LABELS[p]}
-            </option>
-          ))}
-        </select>
-      </div>
+      <section className="wrx-form-section" aria-labelledby="wr-create-sec-loc">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">02</span>
+          <div>
+            <h2 id="wr-create-sec-loc">Lokasi</h2>
+            <p>Gedung dan lantai wajib dipilih; ruang dan catatan bersifat opsional.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          <div className="form-field">
+            <label htmlFor="wr-building">Gedung *</label>
+            <select
+              id="wr-building"
+              name="buildingId"
+              value={buildingId}
+              onChange={(e) => void changeBuilding(e.target.value)}
+              required
+            >
+              <option value="" disabled>
+                Pilih gedung
+              </option>
+              {buildings.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-floor">Lantai *</label>
+            <select
+              id="wr-floor"
+              name="floorId"
+              value={floorId}
+              onChange={(e) => void changeFloor(e.target.value)}
+              disabled={!buildingId}
+              required
+            >
+              <option value="" disabled>
+                Pilih lantai
+              </option>
+              {floors.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+            {!buildingId && <small>Pilih gedung terlebih dahulu.</small>}
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-room">Ruang (opsional)</label>
+            <select
+              id="wr-room"
+              name="roomId"
+              value={roomId}
+              onChange={(e) => setRoomId(e.target.value)}
+              disabled={!floorId}
+            >
+              <option value="">Tanpa ruang</option>
+              {rooms.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+            {!floorId && <small>Pilih lantai untuk menampilkan daftar ruang.</small>}
+          </div>
+        </div>
+      </section>
 
-      <div className="form-field">
-        <label htmlFor="wr-location-note">Catatan Lokasi (opsional)</label>
-        <input
-          id="wr-location-note"
-          name="locationNote"
-          type="text"
-          maxLength={200}
-          placeholder="Contoh: dekat tangga darurat"
-          autoComplete="off"
-        />
-      </div>
+      <section className="wrx-form-section" aria-labelledby="wr-create-sec-asset">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">03</span>
+          <div>
+            <h2 id="wr-create-sec-asset">Aset</h2>
+            <p>Opsional untuk fasilitas umum. Aset harus berada di gedung yang sama.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          <div className="form-field">
+            <label htmlFor="wr-asset-search">Cari Aset</label>
+            <input
+              id="wr-asset-search"
+              type="search"
+              placeholder={floorId ? "Cari kode atau nama aset..." : "Pilih lantai terlebih dahulu"}
+              value={assetQuery}
+              onChange={(e) => onAssetSearch(e.target.value)}
+              disabled={!floorId}
+              autoComplete="off"
+            />
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-asset">Aset Terkait (opsional)</label>
+            <select
+              id="wr-asset"
+              name="assetId"
+              value={assetId}
+              onChange={(e) => setAssetId(e.target.value)}
+              disabled={!floorId}
+            >
+              <option value="">Tidak terkait aset</option>
+              {prefilledAsset && !assets.some((a) => a.id === prefilledAsset.id) && (
+                <option value={prefilledAsset.id}>
+                  {prefilledAsset.assetCode} - {prefilledAsset.assetName}
+                </option>
+              )}
+              {assets.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.assetCode} - {opt.assetName}
+                  {opt.roomName ? ` (${opt.roomName})` : ""}
+                </option>
+              ))}
+            </select>
+            <small>Kosongkan jika laporan tidak terkait aset tertentu.</small>
+          </div>
+        </div>
+      </section>
 
-      <div className="form-field form-field-full">
-        <h3 className="form-section-title">Lokasi</h3>
-      </div>
+      <section className="wrx-form-section" aria-labelledby="wr-create-sec-attach">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">04</span>
+          <div>
+            <h2 id="wr-create-sec-attach">Masalah &amp; Lampiran</h2>
+            <p>Tambahkan foto pendukung agar masalah lebih mudah diverifikasi.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          <div className="form-field form-field-full">
+            <label htmlFor="wr-files">Foto Pendukung (opsional)</label>
+            <input
+              id="wr-files"
+              name="wr-files"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              capture="environment"
+              multiple
+            />
+            <small>
+              JPEG, PNG, atau WEBP. Maksimal 5 file, 5 MB per file. Foto diunggah setelah Work Request tersimpan.
+            </small>
+          </div>
+        </div>
+      </section>
 
-      <div className="form-field">
-        <label htmlFor="wr-building">Gedung *</label>
-        <select
-          id="wr-building"
-          name="buildingId"
-          value={buildingId}
-          onChange={(e) => void changeBuilding(e.target.value)}
-          required
-        >
-          <option value="" disabled>
-            Pilih gedung
-          </option>
-          {buildings.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-floor">Lantai *</label>
-        <select
-          id="wr-floor"
-          name="floorId"
-          value={floorId}
-          onChange={(e) => void changeFloor(e.target.value)}
-          disabled={!buildingId}
-          required
-        >
-          <option value="" disabled>
-            Pilih lantai
-          </option>
-          {floors.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-room">Ruang (opsional)</label>
-        <select
-          id="wr-room"
-          name="roomId"
-          value={roomId}
-          onChange={(e) => setRoomId(e.target.value)}
-          disabled={!floorId}
-        >
-          <option value="">Tanpa ruang</option>
-          {rooms.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field form-field-full">
-        <label htmlFor="wr-asset">Aset Terkait (opsional)</label>
-        <input
-          id="wr-asset-search"
-          type="search"
-          placeholder={floorId ? "Cari kode atau nama aset..." : "Pilih lantai terlebih dahulu"}
-          value={assetQuery}
-          onChange={(e) => onAssetSearch(e.target.value)}
-          disabled={!floorId}
-          autoComplete="off"
-        />
-        <select
-          id="wr-asset"
-          name="assetId"
-          value={assetId}
-          onChange={(e) => setAssetId(e.target.value)}
-          disabled={!floorId}
-        >
-          <option value="">Tidak terkait aset</option>
-          {prefilledAsset && !assets.some((a) => a.id === prefilledAsset.id) && (
-            <option value={prefilledAsset.id}>
-              {prefilledAsset.assetCode} - {prefilledAsset.assetName}
-            </option>
-          )}
-          {assets.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.assetCode} - {opt.assetName}
-              {opt.roomName ? ` (${opt.roomName})` : ""}
-            </option>
-          ))}
-        </select>
-        <small>Aset harus berada di gedung yang sama dengan laporan.</small>
-      </div>
-
-      <div className="form-field form-field-full">
-        <label htmlFor="wr-files">Foto Pendukung (opsional)</label>
-        <input
-          id="wr-files"
-          name="wr-files"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          capture="environment"
-          multiple
-        />
-        <small>
-          JPEG, PNG, atau WEBP. Maksimal 5 file, 5 MB per file. Foto diunggah setelah Work Request tersimpan.
-        </small>
-      </div>
-
-      <div className="form-actions form-field-full">
-        <button type="submit" className="primary-button" disabled={busy}>
-          {busy ? "Mengirim..." : "Kirim Work Request"}
-        </button>
+      <div className="wrx-form-actions">
         <Link href="/work-request" className="secondary-button">
           Batal
         </Link>
+        <button type="submit" className="primary-button" disabled={busy}>
+          {busy ? "Mengirim..." : "Kirim Work Request"}
+        </button>
       </div>
     </form>
   );
@@ -488,7 +534,7 @@ export function WrCreateForm({
 // Detail actions
 // ---------------------------------------------------------------------------
 
-type ModalKind = "approve" | "reject" | "merge" | "link" | "deleteAttachment" | null;
+type ModalKind = "approve" | "reject" | "merge" | "link" | "convert" | "deleteAttachment" | null;
 
 export function WrDetailActions({
   wr,
@@ -527,6 +573,7 @@ export function WrDetailActions({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
   const base = `/api/work-requests/${wr.id}`;
 
   function openModal(next: ModalKind) {
@@ -536,11 +583,19 @@ export function WrDetailActions({
     setPriority(wr.priority);
     setTargetId("");
     setAssetId(wr.asset ? String(wr.asset.id) : "");
+    setDeleteTargetId(null);
     setError(null);
     setNotice(null);
     if (next === "link" && canUseAssetOptions) {
       void fetchAssetOptions(wr.buildingId, wr.floorId).then(setAssetOptions);
     }
+  }
+
+  function askDeleteAttachment(id: number) {
+    setModal("deleteAttachment");
+    setDeleteTargetId(id);
+    setError(null);
+    setNotice(null);
   }
 
   async function run(action: () => Promise<{ ok: true; data: unknown } | { ok: false; code: string; message: string }>, success: string) {
@@ -652,6 +707,7 @@ export function WrDetailActions({
       setError(result.message);
       return;
     }
+    setModal(null);
     const created =
       result.data && typeof result.data === "object" && !Array.isArray(result.data)
         ? (result.data as { id?: number })
@@ -675,16 +731,40 @@ export function WrDetailActions({
       setError(result.message);
       return;
     }
+    setModal(null);
+    setDeleteTargetId(null);
     setNotice("Lampiran dihapus.");
     router.refresh();
+  }
+
+  function submitDeleteAttachment(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (deleteTargetId === null) return;
+    void deleteAttachment(deleteTargetId);
   }
 
   const canDeleteAttachment = () =>
     canDeleteAnyAttachment || (isRequester && wr.status === "NEW");
   const statusLocked = ["CONVERTED", "MERGED", "REJECTED"].includes(wr.status);
+  const deleteTarget = wr.attachments.find((att) => att.id === deleteTargetId) ?? null;
+  const hasTriageAction = canReject || canMerge || canLinkAsset || canConvert;
+  const modalTitle =
+    modal === "approve"
+      ? "Setujui Work Request"
+      : modal === "reject"
+        ? "Tolak Work Request"
+        : modal === "merge"
+          ? "Gabung Duplikat"
+          : modal === "link"
+            ? wr.asset
+              ? "Ubah Aset"
+              : "Tautkan Aset"
+            : modal === "convert"
+              ? "Konversi ke Work Order"
+              : "Hapus Lampiran";
 
   return (
-    <div className="wr-detail-actions">
+    <div className="wr-detail-actions wrx-actions">
       {notice && (
         <div className="alert alert-success" role="status">
           {notice}
@@ -696,7 +776,7 @@ export function WrDetailActions({
         </div>
       )}
 
-      <div className="detail-actions wr-action-row">
+      <div className="detail-actions wr-action-row wrx-action-row">
         {canApprove && (
           <button type="button" className="primary-button" onClick={() => openModal("approve")}>
             Setujui
@@ -722,16 +802,34 @@ export function WrDetailActions({
             type="button"
             className="primary-button"
             disabled={busy}
-            onClick={() => void convertToWo()}
+            onClick={() => openModal("convert")}
           >
-            {busy ? "Mengonversi..." : "Konversi ke WO"}
+            Konversi ke WO
           </button>
         )}
       </div>
 
+      {wr.status === "NEW" && isRequester && !canApprove && hasTriageAction && (
+        <p className="wrx-lock-note">Persetujuan terkunci: pembuat tidak dapat menyetujui Work Request sendiri.</p>
+      )}
+      {statusLocked && (
+        <p className="wrx-lock-note">
+          Work Request berstatus {STATUS_LABELS[wr.status]} terkunci dari perubahan status.
+        </p>
+      )}
+      {!statusLocked &&
+        !canApprove &&
+        !canReject &&
+        !canMerge &&
+        !canLinkAsset &&
+        !canConvert &&
+        wr.status !== "NEW" && (
+          <p className="wrx-lock-note">Tidak ada aksi transisi yang tersedia untuk peran Anda.</p>
+        )}
+
       {canUpload && !statusLocked && (
-        <div className="asset-panel wr-upload-panel">
-          <h2>Unggah Lampiran</h2>
+        <div className="wrx-upload-box">
+          <h3>Unggah Lampiran</h3>
           <p>JPEG, PNG, atau WEBP. Maksimal 5 lampiran, 5 MB per file.</p>
           <input
             type="file"
@@ -750,22 +848,28 @@ export function WrDetailActions({
       )}
 
       {wr.attachments.length > 0 && (
-        <div className="wr-attachment-list-inline">
+        <div className="wrx-attachment-list">
+          <h3 className="wrx-subhead">Lampiran ({wr.attachments.length}/5)</h3>
           {wr.attachments.map((att) => (
-            <div key={att.id} className="wr-attachment-inline">
-              <a
-                href={`${base}/attachments/${att.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="secondary-button"
-              >
-                {att.originalName}
-              </a>
+            <div key={att.id} className="wrx-attachment-row">
+              <div className="wrx-attachment-info">
+                <a
+                  href={`${base}/attachments/${att.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="wrx-attachment-name"
+                >
+                  {att.originalName}
+                </a>
+                <span className="wrx-attachment-meta">
+                  {(att.sizeBytes / 1024).toFixed(1)} KB · {att.uploadedBy.name}
+                </span>
+              </div>
               {canDeleteAttachment() && !statusLocked && (
                 <button
                   type="button"
-                  className="danger-button"
-                  onClick={() => void deleteAttachment(att.id)}
+                  className="wrx-link-danger"
+                  onClick={() => askDeleteAttachment(att.id)}
                   disabled={busy}
                 >
                   Hapus
@@ -784,20 +888,14 @@ export function WrDetailActions({
             if (event.key === "Escape" && !busy) setModal(null);
           }}
         >
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="wr-modal-title">
-            <h2 id="wr-modal-title">
-              {modal === "approve"
-                ? "Setujui Work Request"
-                : modal === "reject"
-                  ? "Tolak Work Request"
-                  : modal === "merge"
-                    ? "Gabung Duplikat"
-                    : "Tautkan Aset"}
-            </h2>
-            <p>
-              {wr.wrNumber} — {wr.building.name}, {wr.floor.name}
-              {wr.room ? `, ${wr.room.name}` : ""}
-            </p>
+          <div className="modal wrx-modal" role="dialog" aria-modal="true" aria-labelledby="wr-modal-title">
+            <h2 id="wr-modal-title">{modalTitle}</h2>
+            {modal !== "convert" && modal !== "deleteAttachment" && (
+              <p>
+                {wr.wrNumber} — {wr.building.name}, {wr.floor.name}
+                {wr.room ? `, ${wr.room.name}` : ""}
+              </p>
+            )}
             {modal === "approve" && (
               <form onSubmit={submitApprove}>
                 <div className="form-field">
@@ -929,6 +1027,70 @@ export function WrDetailActions({
                   </button>
                   <button type="submit" className="primary-button" disabled={busy}>
                     {busy ? "Memproses..." : "Simpan"}
+                  </button>
+                </div>
+              </form>
+            )}
+            {modal === "convert" && (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void convertToWo();
+                }}
+              >
+                <p>
+                  Work Request {wr.wrNumber} akan dikonversi menjadi Work Order baru. Status Work Request
+                  akan terkunci sebagai dikonversi ke WO.
+                </p>
+                <dl className="wrx-modal-summary">
+                  <div>
+                    <dt>Lokasi</dt>
+                    <dd>
+                      {wr.building.name}, {wr.floor.name}
+                      {wr.room ? `, ${wr.room.name}` : ""}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Prioritas</dt>
+                    <dd>{PRIORITY_LABELS[wr.priority]}</dd>
+                  </div>
+                  <div>
+                    <dt>Aset</dt>
+                    <dd>{wr.asset ? `${wr.asset.code} — ${wr.asset.name}` : "Tidak terkait aset"}</dd>
+                  </div>
+                </dl>
+                {error && (
+                  <div className="alert alert-error" role="alert">
+                    {error}
+                  </div>
+                )}
+                <div className="modal-actions">
+                  <button type="button" className="secondary-button" onClick={() => setModal(null)} disabled={busy}>
+                    Batal
+                  </button>
+                  <button type="submit" className="primary-button" disabled={busy} autoFocus>
+                    {busy ? "Mengonversi..." : "Konversi ke WO"}
+                  </button>
+                </div>
+              </form>
+            )}
+            {modal === "deleteAttachment" && (
+              <form onSubmit={submitDeleteAttachment}>
+                <p>
+                  Lampiran {deleteTarget?.originalName ? `"${deleteTarget.originalName}"` : "ini"} akan dihapus
+                  permanen dari Work Request ini.
+                </p>
+                {error && (
+                  <div className="alert alert-error" role="alert">
+                    {error}
+                  </div>
+                )}
+                <div className="modal-actions">
+                  <button type="button" className="secondary-button" onClick={() => setModal(null)} disabled={busy}>
+                    Batal
+                  </button>
+                  <button type="submit" className="danger-button" disabled={busy} autoFocus>
+                    {busy ? "Menghapus..." : "Hapus Lampiran"}
                   </button>
                 </div>
               </form>
@@ -1080,166 +1242,221 @@ export function WrEditForm({
   }
 
   return (
-    <form className="asset-panel form-grid asset-form wr-mobile-form" onSubmit={submit} noValidate>
+    <form className="wrx-form" onSubmit={submit} noValidate aria-label={`Form ${canCorrect ? "koreksi" : "ubah"} Work Request`}>
       {error && (
-        <div className="alert alert-error form-field-full" role="alert">
+        <div className="alert alert-error" role="alert">
           {error}
         </div>
       )}
+      <p className="wrx-form-intro">
+        Field bertanda <strong>*</strong> wajib diisi. Perubahan disimpan atas nama Anda dan tercatat di audit trail.
+      </p>
 
-      <div className="form-field form-field-full">
-        <label htmlFor="wr-edit-description">Deskripsi Masalah *</label>
-        <textarea
-          id="wr-edit-description"
-          name="description"
-          rows={4}
-          minLength={DESCRIPTION_MIN}
-          maxLength={DESCRIPTION_MAX}
-          required
-          defaultValue={wr.description}
-        />
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-edit-priority">Prioritas</label>
-        <select id="wr-edit-priority" name="priority" defaultValue={wr.priority}>
-          {WR_PRIORITIES.map((p) => (
-            <option key={p} value={p}>
-              {PRIORITY_LABELS[p]}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-edit-location-note">Catatan Lokasi (opsional)</label>
-        <input
-          id="wr-edit-location-note"
-          name="locationNote"
-          type="text"
-          maxLength={200}
-          defaultValue={wr.locationNote ?? ""}
-        />
-      </div>
-
-      <div className="form-field form-field-full">
-        <h3 className="form-section-title">Lokasi</h3>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-edit-building">Gedung *</label>
-        <select
-          id="wr-edit-building"
-          name="buildingId"
-          value={buildingId}
-          onChange={(e) => changeBuilding(e.target.value)}
-          required
-        >
-          <option value="" disabled>
-            Pilih gedung
-          </option>
-          {buildings.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-edit-floor">Lantai *</label>
-        <select
-          id="wr-edit-floor"
-          name="floorId"
-          value={floorId}
-          onChange={(e) => changeFloor(e.target.value)}
-          disabled={!buildingId}
-          required
-        >
-          <option value="" disabled>
-            Pilih lantai
-          </option>
-          {floors.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="wr-edit-room">Ruang (opsional)</label>
-        <select
-          id="wr-edit-room"
-          name="roomId"
-          value={roomId}
-          onChange={(e) => setRoomId(e.target.value)}
-          disabled={!floorId}
-        >
-          <option value="">Tanpa ruang</option>
-          {rooms.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="form-field form-field-full">
-        <label htmlFor="wr-edit-asset">Aset Terkait (opsional)</label>
-        <input
-          id="wr-edit-asset-search"
-          type="search"
-          placeholder="Cari kode atau nama aset..."
-          value={assetQuery}
-          onChange={(e) => onAssetSearch(e.target.value)}
-          disabled={!floorId}
-          autoComplete="off"
-        />
-        <select
-          id="wr-edit-asset"
-          name="assetId"
-          value={assetId}
-          onChange={(e) => setAssetId(e.target.value)}
-          disabled={!floorId}
-        >
-          <option value="">Tidak terkait aset</option>
-          {wr.asset && !assets.some((a) => a.id === wr.asset?.id) && (
-            <option value={wr.asset.id}>
-              {wr.asset.code} - {wr.asset.name}
-            </option>
-          )}
-          {assets.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.assetCode} - {opt.assetName}
-              {opt.roomName ? ` (${opt.roomName})` : ""}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {canCorrect && (
-        <div className="form-field form-field-full">
-          <label htmlFor="wr-correction-reason">Alasan Koreksi (wajib) *</label>
-          <textarea
-            id="wr-correction-reason"
-            name="correctionReason"
-            rows={3}
-            minLength={5}
-            maxLength={500}
-            required
-          />
-          <small>Koreksi data oleh Admin wajib menyertakan alasan.</small>
+      <section className="wrx-form-section" aria-labelledby="wr-edit-sec-ident">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">01</span>
+          <div>
+            <h2 id="wr-edit-sec-ident">Identifikasi &amp; Klasifikasi</h2>
+            <p>Perbarui deskripsi masalah dan prioritas laporan.</p>
+          </div>
+          <span className="wrx-draft-pill">{canCorrect ? "Mode koreksi" : "Mode ubah"}</span>
         </div>
-      )}
+        <div className="form-grid">
+          <div className="form-field form-field-full">
+            <label htmlFor="wr-edit-description">Deskripsi Masalah *</label>
+            <textarea
+              id="wr-edit-description"
+              name="description"
+              rows={4}
+              minLength={DESCRIPTION_MIN}
+              maxLength={DESCRIPTION_MAX}
+              required
+              defaultValue={wr.description}
+            />
+            <small>
+              {DESCRIPTION_MIN}–{DESCRIPTION_MAX} karakter.
+            </small>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-edit-priority">Prioritas</label>
+            <select id="wr-edit-priority" name="priority" defaultValue={wr.priority}>
+              {WR_PRIORITIES.map((p) => (
+                <option key={p} value={p}>
+                  {PRIORITY_LABELS[p]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-edit-location-note">Catatan Lokasi (opsional)</label>
+            <input
+              id="wr-edit-location-note"
+              name="locationNote"
+              type="text"
+              maxLength={200}
+              defaultValue={wr.locationNote ?? ""}
+            />
+          </div>
+        </div>
+      </section>
 
-      <div className="form-actions form-field-full">
-        <button type="submit" className="primary-button" disabled={busy}>
-          {busy ? "Menyimpan..." : "Simpan Perubahan"}
-        </button>
+      <section className="wrx-form-section" aria-labelledby="wr-edit-sec-loc">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">02</span>
+          <div>
+            <h2 id="wr-edit-sec-loc">Lokasi</h2>
+            <p>Gedung dan lantai wajib dipilih; ruang bersifat opsional.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          <div className="form-field">
+            <label htmlFor="wr-edit-building">Gedung *</label>
+            <select
+              id="wr-edit-building"
+              name="buildingId"
+              value={buildingId}
+              onChange={(e) => changeBuilding(e.target.value)}
+              required
+            >
+              <option value="" disabled>
+                Pilih gedung
+              </option>
+              {buildings.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-edit-floor">Lantai *</label>
+            <select
+              id="wr-edit-floor"
+              name="floorId"
+              value={floorId}
+              onChange={(e) => changeFloor(e.target.value)}
+              disabled={!buildingId}
+              required
+            >
+              <option value="" disabled>
+                Pilih lantai
+              </option>
+              {floors.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+            {!buildingId && <small>Pilih gedung terlebih dahulu.</small>}
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-edit-room">Ruang (opsional)</label>
+            <select
+              id="wr-edit-room"
+              name="roomId"
+              value={roomId}
+              onChange={(e) => setRoomId(e.target.value)}
+              disabled={!floorId}
+            >
+              <option value="">Tanpa ruang</option>
+              {rooms.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.code ? `${opt.code} - ${opt.name}` : opt.name}
+                </option>
+              ))}
+            </select>
+            {!floorId && <small>Pilih lantai untuk menampilkan daftar ruang.</small>}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrx-form-section" aria-labelledby="wr-edit-sec-asset">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">03</span>
+          <div>
+            <h2 id="wr-edit-sec-asset">Aset</h2>
+            <p>Opsional untuk fasilitas umum. Aset harus berada di gedung yang sama.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          <div className="form-field">
+            <label htmlFor="wr-edit-asset-search">Cari Aset</label>
+            <input
+              id="wr-edit-asset-search"
+              type="search"
+              placeholder={floorId ? "Cari kode atau nama aset..." : "Pilih lantai terlebih dahulu"}
+              value={assetQuery}
+              onChange={(e) => onAssetSearch(e.target.value)}
+              disabled={!floorId}
+              autoComplete="off"
+            />
+          </div>
+          <div className="form-field">
+            <label htmlFor="wr-edit-asset">Aset Terkait (opsional)</label>
+            <select
+              id="wr-edit-asset"
+              name="assetId"
+              value={assetId}
+              onChange={(e) => setAssetId(e.target.value)}
+              disabled={!floorId}
+            >
+              <option value="">Tidak terkait aset</option>
+              {wr.asset && !assets.some((a) => a.id === wr.asset?.id) && (
+                <option value={wr.asset.id}>
+                  {wr.asset.code} - {wr.asset.name}
+                </option>
+              )}
+              {assets.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.assetCode} - {opt.assetName}
+                  {opt.roomName ? ` (${opt.roomName})` : ""}
+                </option>
+              ))}
+            </select>
+            <small>Kosongkan jika laporan tidak terkait aset tertentu.</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrx-form-section" aria-labelledby="wr-edit-sec-attach">
+        <div className="wrx-form-section-head">
+          <span className="wrx-section-num wrx-num" aria-hidden="true">04</span>
+          <div>
+            <h2 id="wr-edit-sec-attach">Masalah &amp; Lampiran</h2>
+            <p>Lampiran foto dikelola dari halaman detail Work Request.</p>
+          </div>
+        </div>
+        <div className="form-grid">
+          {canCorrect ? (
+            <div className="form-field form-field-full">
+              <label htmlFor="wr-correction-reason">Alasan Koreksi (wajib) *</label>
+              <textarea
+                id="wr-correction-reason"
+                name="correctionReason"
+                rows={3}
+                minLength={5}
+                maxLength={500}
+                required
+              />
+              <small>Koreksi data oleh Admin wajib menyertakan alasan.</small>
+            </div>
+          ) : (
+            <p className="wrx-empty-inline form-field-full">
+              {wr.attachments.length > 0
+                ? `${wr.attachments.length} lampiran terpasang. Buka halaman detail untuk menambah atau menghapus lampiran.`
+                : "Belum ada lampiran. Buka halaman detail untuk mengunggah foto pendukung."}
+            </p>
+          )}
+        </div>
+      </section>
+
+      <div className="wrx-form-actions">
         <Link href={`/work-request/${wr.id}`} className="secondary-button">
           Batal
         </Link>
+        <button type="submit" className="primary-button" disabled={busy}>
+          {busy ? "Menyimpan..." : "Simpan Perubahan"}
+        </button>
       </div>
     </form>
   );
