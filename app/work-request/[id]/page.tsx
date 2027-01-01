@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+
 import AccessDenied from "@/app/components/access-denied";
 import { requirePageAuth } from "@/lib/auth/page-guard";
 import { hasPermission } from "@/lib/authorization/access-control";
@@ -10,6 +12,10 @@ import {
   type WrPriority,
 } from "@/lib/work-requests/rules";
 import { WrDetailActions } from "../wr-client";
+import "./wrx-detail.css";
+
+/** Jumlah catatan riwayat per halaman (maksimum yang diizinkan API). */
+const HISTORY_PAGE_SIZE = 50;
 
 const dateFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
@@ -30,22 +36,40 @@ const ACTION_LABELS: Record<string, string> = {
   WR_ATTACHMENT_DELETE: "Lampiran dihapus",
 };
 
+/** Warna titik timeline menurut kategori aksi (default: netral). */
+const TIMELINE_TONE: Record<string, string> = {
+  WR_APPROVE: "wrx-tone-positive",
+  WR_REJECT: "wrx-tone-negative",
+  WR_CONVERT: "wrx-tone-info",
+};
+
 type WrDetailPageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+function parseHistoryPages(raw: string | string[] | undefined): number {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  const parsed = value ? Number.parseInt(value, 10) : 1;
+  return /^\d+$/.test(value ?? "") && Number.isInteger(parsed) && parsed > 1
+    ? Math.min(parsed, 20)
+    : 1;
+}
 
 function parseId(raw: string): number | null {
   const parsed = Number.parseInt(raw, 10);
   return /^\d+$/.test(raw) && Number.isInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+function formatDateTime(value: string | Date): string {
+  return `${dateFormatter.format(new Date(value))} WIB`;
 }
 
-function asPriority(value: unknown): WrPriority | null {
-  return typeof value === "string" && value in PRIORITY_LABELS ? (value as WrPriority) : null;
+function isoDateTime(value: string | Date): string {
+  return new Date(value).toISOString();
 }
+
+/* ————————————————————— Komponen presentasi kecil ————————————————————— */
 
 function StatusPill({ status }: { status: keyof typeof STATUS_LABELS }) {
   return (
@@ -65,7 +89,50 @@ function PriorityBadge({ priority }: { priority: WrPriority }) {
   );
 }
 
-export default async function WrDetailPage({ params }: WrDetailPageProps) {
+function DetailRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="detail-row">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+function MetaItem({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="wrx-meta-item">
+      <dt className="wrx-meta-label">{label}</dt>
+      <dd className="wrx-meta-value">{children}</dd>
+    </div>
+  );
+}
+
+type PanelProps = {
+  id: string;
+  title: string;
+  children: ReactNode;
+  actions?: ReactNode;
+  className?: string;
+};
+
+function Panel({ id, title, children, actions, className }: PanelProps) {
+  return (
+    <section
+      className={["wrx-panel", className].filter(Boolean).join(" ")}
+      aria-labelledby={id}
+    >
+      <div className="wrx-panel-head">
+        <h2 id={id}>{title}</h2>
+        {actions}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/* ————————————————————————————— Halaman ————————————————————————————— */
+
+export default async function WrDetailPage({ params, searchParams }: WrDetailPageProps) {
   const auth = await requirePageAuth();
   if (!hasPermission(auth, "wr:read")) {
     return (
@@ -98,7 +165,10 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
   const canEditOwn = isRequester && hasPermission(auth, "wr:update-own") && wr.status === "NEW";
   const canEditCorrect = canCorrect && wr.status !== "CONVERTED";
   const canEdit = canEditOwn || canEditCorrect;
-  const canApprove = canTriage && wr.status === "NEW" && wr.requesterId !== auth.userId;
+  const canApprove =
+    canTriage &&
+    wr.status === "NEW" &&
+    (auth.role === "ADMIN" || wr.requesterId !== auth.userId);
   const canReject = canTriage && (wr.status === "NEW" || wr.status === "APPROVED");
   const canMerge = canTriage && wr.status === "NEW";
   const canConvert = hasPermission(auth, "wr:convert") && wr.status === "APPROVED";
@@ -108,18 +178,21 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
     (isRequester && wr.status === "NEW") ||
     (canTriage && (wr.status === "NEW" || wr.status === "APPROVED"));
 
-  const historyResult = canViewHistory
-    ? await getWrHistory(auth, wr.id, { page: 1, pageSize: 50 })
-    : null;
-  const historyRows = historyResult?.ok ? historyResult.data.rows : [];
-  const historyTotal = historyResult?.ok ? historyResult.data.total : 0;
+  const rawSearch = await searchParams;
+  const historyPages = parseHistoryPages(rawSearch.riwayat);
 
-  const requestedPriority =
-    historyRows
-      .slice()
-      .reverse()
-      .map((row) => (row.action === "WR_APPROVE" && isRecord(row.before) ? asPriority(row.before.priority) : null))
-      .find((value): value is WrPriority => value !== null) ?? wr.priority;
+  const historyResults = canViewHistory
+    ? await Promise.all(
+        Array.from({ length: historyPages }, (_, index) =>
+          getWrHistory(auth, wr.id, { page: index + 1, pageSize: HISTORY_PAGE_SIZE }),
+        ),
+      )
+    : [];
+  const okHistory = historyResults.filter((item) => item.ok);
+  const historyRows = okHistory.flatMap((item) => (item.ok ? item.data.rows : []));
+  const historyTotal = okHistory[0]?.ok ? okHistory[0].data.total : 0;
+
+  const requestedPriority = wr.requestedPriority;
   const validatedPriority: WrPriority | null =
     wr.status === "APPROVED" || wr.status === "CONVERTED" ? wr.priority : null;
   const triagedBy = "triagedBy" in wr ? wr.triagedBy : null;
@@ -130,40 +203,52 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
   return (
     <main id="main-content" className="asset-page wr-page wrx-page wrx-detail-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/work-request">Work Request</Link> / <span aria-current="page">{wr.wrNumber}</span>
+        <ol className="wrx-crumbs" role="list">
+          <li>
+            <Link href="/work-request">Work Request</Link>
+          </li>
+          <li>
+            <span className="wrx-crumb-current" aria-current="page">
+              {wr.wrNumber}
+            </span>
+          </li>
+        </ol>
       </nav>
 
+      {/* ————— Header ringkasan: status, prioritas, WO terhubung ————— */}
       <header className="wrx-detail-head">
         <div className="wrx-detail-head-main">
           <div className="wrx-detail-title-row">
-            <h1 className="wrx-num">{wr.wrNumber}</h1>
+            <h1 className="wrx-num wrx-detail-title">
+              <span className="sr-only">Work Request </span>
+              {wr.wrNumber}
+            </h1>
             <StatusPill status={wr.status} />
           </div>
           <p className="wrx-detail-desc">{wr.description}</p>
-          <div className="wrx-detail-meta">
-            <span className="wrx-priority-line">
-              <span className="wrx-meta-label">Prioritas diajukan</span>
+          <dl className="wrx-meta-strip">
+            <MetaItem label="Prioritas diajukan">
               <PriorityBadge priority={requestedPriority} />
-            </span>
-            <span className="wrx-priority-line">
-              <span className="wrx-meta-label">Prioritas tervalidasi</span>
+            </MetaItem>
+            <MetaItem label="Prioritas tervalidasi">
               {validatedPriority ? (
                 <PriorityBadge priority={validatedPriority} />
               ) : (
-                <span className="wrx-muted">{wr.status === "NEW" ? "Menunggu review" : "Tidak divalidasi"}</span>
+                <span className="wrx-muted">
+                  {wr.status === "NEW" ? "Menunggu review" : "Tidak divalidasi"}
+                </span>
               )}
-            </span>
-            <span className="wrx-priority-line">
-              <span className="wrx-meta-label">Work Order</span>
+            </MetaItem>
+            <MetaItem label="Work Order">
               {wr.convertedWoId !== null ? (
-                <Link href={`/work-order/${wr.convertedWoId}`} className="wrx-linked">
+                <Link href={`/work-order/${wr.convertedWoId}`} className="wrx-linked wrx-num">
                   WO #{wr.convertedWoId}
                 </Link>
               ) : (
                 <span className="wrx-muted">Belum terhubung</span>
               )}
-            </span>
-          </div>
+            </MetaItem>
+          </dl>
         </div>
         <div className="wrx-head-actions">
           <Link href="/work-request" className="secondary-button">
@@ -178,87 +263,63 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
       </header>
 
       <div className="wrx-detail-grid">
+        {/* ————— Kolom utama ————— */}
         <div className="wrx-detail-main">
-          <section className="wrx-panel" aria-labelledby="requester-heading">
-            <div className="wrx-panel-head">
-              <div>
-                <span className="wrx-eyebrow">Laporan asli</span>
-                <h2 id="requester-heading">Original Requester Input</h2>
-              </div>
-              <span className="wrx-num wrx-muted">{wr.requester.name}</span>
-            </div>
+          <Panel id="requester-heading" title="Laporan Pemohon">
             <dl className="detail-list wrx-detail-list">
-              <div className="detail-row">
-                <dt>Deskripsi masalah</dt>
-                <dd className="wrx-pre">{wr.description}</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Pelapor</dt>
-                <dd>{wr.requester.name}</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Diajukan</dt>
-                <dd className="wrx-num">{dateFormatter.format(new Date(wr.createdAt))} WIB</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Diperbarui</dt>
-                <dd className="wrx-num">{dateFormatter.format(new Date(wr.updatedAt))} WIB</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Lokasi</dt>
-                <dd>
-                  {wr.building.name}, {wr.floor.name}
-                  {wr.room ? `, ${wr.room.name}` : ""}
-                </dd>
-              </div>
+              <DetailRow label="Pelapor">{wr.requester.name}</DetailRow>
+              <DetailRow label="Diajukan">
+                <time className="wrx-num" dateTime={isoDateTime(wr.createdAt)}>
+                  {formatDateTime(wr.createdAt)}
+                </time>
+              </DetailRow>
+              <DetailRow label="Diperbarui">
+                <time className="wrx-num" dateTime={isoDateTime(wr.updatedAt)}>
+                  {formatDateTime(wr.updatedAt)}
+                </time>
+              </DetailRow>
+              <DetailRow label="Lokasi">
+                {wr.building.name}, {wr.floor.name}
+                {wr.room ? `, ${wr.room.name}` : ""}
+              </DetailRow>
               {wr.locationNote && (
-                <div className="detail-row">
-                  <dt>Catatan Lokasi</dt>
-                  <dd>{wr.locationNote}</dd>
-                </div>
+                <DetailRow label="Catatan Lokasi">{wr.locationNote}</DetailRow>
               )}
-              <div className="detail-row">
-                <dt>Aset Terkait</dt>
-                <dd>
-                  {wr.asset ? (
-                    <Link href={`/assets/${encodeURIComponent(wr.asset.code)}`} className="asset-link">
-                      {wr.asset.code} — {wr.asset.name}
-                    </Link>
-                  ) : (
-                    <span className="wrx-muted">Tidak terkait aset</span>
-                  )}
-                </dd>
-              </div>
-              <div className="detail-row">
-                <dt>Prioritas diajukan</dt>
-                <dd>
-                  <PriorityBadge priority={requestedPriority} />
-                </dd>
-              </div>
-              <div className="detail-row">
-                <dt>Lampiran</dt>
-                <dd className="wrx-num">{wr.attachments.length} dari 5</dd>
-              </div>
+              <DetailRow label="Aset Terkait">
+                {wr.asset ? (
+                  <Link
+                    href={`/assets/${encodeURIComponent(wr.asset.code)}`}
+                    className="asset-link"
+                  >
+                    {wr.asset.code} — {wr.asset.name}
+                  </Link>
+                ) : (
+                  <span className="wrx-muted">Tidak terkait aset</span>
+                )}
+              </DetailRow>
+              <DetailRow label="Lampiran">
+                <span className="wrx-num">{wr.attachments.length} dari 5</span>
+              </DetailRow>
             </dl>
-          </section>
+          </Panel>
 
-          <section className="wrx-panel" aria-labelledby="resolution-heading">
-            <div className="wrx-panel-head">
-              <div>
-                <span className="wrx-eyebrow">Tindak lanjut</span>
-                <h2 id="resolution-heading">Resolution / WO Integration</h2>
-              </div>
-            </div>
+          <Panel id="resolution-heading" title="Tindak Lanjut & Integrasi WO">
             <div className="wrx-resolution-list">
               {wr.status === "CONVERTED" && wr.convertedWoId !== null && (
                 <div className="wrx-resolution-item">
                   <strong>Work Request telah dikonversi</strong>
                   <p>
-                    Work Order terkait:{" "}
-                    <Link href={`/work-order/${wr.convertedWoId}`} className="wrx-linked">
-                      WO #{wr.convertedWoId}
-                    </Link>
-                    {convertedAt ? ` · ${dateFormatter.format(new Date(convertedAt))} WIB` : ""}
+                    {convertedAt ? (
+                      <>
+                        Dikonversi pada{" "}
+                        <time className="wrx-num" dateTime={isoDateTime(convertedAt)}>
+                          {formatDateTime(convertedAt)}
+                        </time>
+                        .
+                      </>
+                    ) : (
+                      "Tindak lanjut tercatat pada Work Order terkait."
+                    )}
                   </p>
                 </div>
               )}
@@ -266,7 +327,10 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
                 <div className="wrx-resolution-item">
                   <strong>Digabung ke Work Request lain</strong>
                   <p>
-                    <Link href={`/work-request/${wr.mergedInto.id}`} className="wrx-linked">
+                    <Link
+                      href={`/work-request/${wr.mergedInto.id}`}
+                      className="wrx-linked wrx-num"
+                    >
                       {wr.mergedInto.wrNumber}
                     </Link>{" "}
                     <span className="wrx-muted">({STATUS_LABELS[wr.mergedInto.status]})</span>
@@ -276,10 +340,10 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
               {wr.duplicates.length > 0 && (
                 <div className="wrx-resolution-item">
                   <strong>Digabung ke Work Request ini</strong>
-                  <ul className="wr-duplicate-list">
+                  <ul className="wr-duplicate-list" role="list">
                     {wr.duplicates.map((dup) => (
                       <li key={dup.id}>
-                        <Link href={`/work-request/${dup.id}`} className="wr-number">
+                        <Link href={`/work-request/${dup.id}`} className="wr-number wrx-num">
                           {dup.wrNumber}
                         </Link>
                         <StatusPill status={dup.status} />
@@ -299,71 +363,35 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
                 </p>
               )}
             </div>
-          </section>
+          </Panel>
         </div>
 
+        {/* ————— Kolom samping: hasil review + aksi ————— */}
         <aside className="wrx-detail-side">
-          <section className="wrx-panel" aria-labelledby="triage-heading">
-            <div className="wrx-panel-head">
-              <div>
-                <span className="wrx-eyebrow">Validasi reviewer</span>
-                <h2 id="triage-heading">Reviewer Triage &amp; Assessment</h2>
-              </div>
-            </div>
+          <Panel id="review-heading" title="Triage & Keputusan">
             <dl className="detail-list wrx-detail-list">
-              <div className="detail-row">
-                <dt>Status</dt>
-                <dd>
-                  <StatusPill status={wr.status} />
-                </dd>
-              </div>
-              <div className="detail-row">
-                <dt>Prioritas diajukan</dt>
-                <dd>
-                  <PriorityBadge priority={requestedPriority} />
-                </dd>
-              </div>
-              <div className="detail-row">
-                <dt>Prioritas tervalidasi</dt>
-                <dd>
-                  {validatedPriority ? (
-                    <PriorityBadge priority={validatedPriority} />
-                  ) : (
-                    <span className="wrx-muted">
-                      {wr.status === "NEW" ? "Menunggu review" : "Tidak divalidasi"}
-                    </span>
-                  )}
-                </dd>
-              </div>
-              <div className="detail-row">
-                <dt>Ditriase oleh</dt>
-                <dd>
-                  {triagedBy ? (
-                    <>
-                      {triagedBy.name}
-                      {triagedAt ? (
-                        <span className="wrx-num wrx-block-meta">
-                          {dateFormatter.format(new Date(triagedAt))} WIB
-                        </span>
-                      ) : null}
-                    </>
-                  ) : (
-                    <span className="wrx-muted">Belum ditriase</span>
-                  )}
-                </dd>
-              </div>
+              <DetailRow label="Reviewer">
+                {triagedBy ? (
+                  <>
+                    {triagedBy.name}
+                    {triagedAt ? (
+                      <span className="wrx-num wrx-block-meta">
+                        <time dateTime={isoDateTime(triagedAt)}>
+                          {formatDateTime(triagedAt)}
+                        </time>
+                      </span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span className="wrx-muted">Belum ditriase</span>
+                )}
+              </DetailRow>
             </dl>
-          </section>
-
-          <section className="wrx-panel" aria-labelledby="approval-heading">
-            <div className="wrx-panel-head">
-              <div>
-                <span className="wrx-eyebrow">Keputusan</span>
-                <h2 id="approval-heading">Approval Record</h2>
-              </div>
-            </div>
             {wr.decisionNote ? (
-              <div className={`wrx-decision-note ${wr.status === "REJECTED" ? "wrx-decision-rejected" : ""}`}>
+              <div
+                className={`wrx-decision-note${wr.status === "REJECTED" ? " wrx-decision-rejected" : ""
+                  }`}
+              >
                 <span className="wrx-meta-label">
                   {wr.status === "REJECTED" ? "Alasan penolakan" : "Catatan keputusan"}
                 </span>
@@ -374,31 +402,13 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
                 {wr.status === "NEW" ? "Belum ada keputusan approval." : "Tidak ada catatan keputusan."}
               </p>
             )}
-            <dl className="detail-list wrx-detail-list wrx-approval-meta">
-              <div className="detail-row">
-                <dt>Keputusan</dt>
-                <dd>{STATUS_LABELS[wr.status]}</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Aktor review</dt>
-                <dd>{triagedBy?.name ?? <span className="wrx-muted">Belum ada</span>}</dd>
-              </div>
-              <div className="detail-row">
-                <dt>Waktu review</dt>
-                <dd className="wrx-num">
-                  {triagedAt ? `${dateFormatter.format(new Date(triagedAt))} WIB` : "—"}
-                </dd>
-              </div>
-            </dl>
-          </section>
+          </Panel>
 
-          <section className="wrx-panel wrx-action-panel" aria-labelledby="actions-heading">
-            <div className="wrx-panel-head">
-              <div>
-                <span className="wrx-eyebrow">Aksi kontekstual</span>
-                <h2 id="actions-heading">Tindakan</h2>
-              </div>
-            </div>
+          <Panel
+            id="actions-heading"
+            title="Tindakan"
+            className="wrx-action-panel"
+          >
             <WrDetailActions
               wr={wr}
               canApprove={canApprove}
@@ -411,41 +421,48 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
               canUseAssetOptions={hasPermission(auth, "asset.view")}
               isRequester={isRequester}
             />
-          </section>
+          </Panel>
         </aside>
 
-        <section className="wrx-panel wrx-timeline-panel" aria-labelledby="history-heading">
-          <div className="wrx-panel-head">
-            <div>
-              <span className="wrx-eyebrow">Audit trail</span>
-              <h2 id="history-heading">Timeline &amp; Riwayat Perubahan</h2>
-            </div>
-            {canViewHistory && (
+        {/* ————— Timeline audit (lebar penuh) ————— */}
+        <Panel
+          id="history-heading"
+          title="Timeline & Riwayat Perubahan"
+          className="wrx-timeline-panel"
+          actions={
+            canViewHistory ? (
               <Link
                 href={`/api/work-requests/${wr.id}/history`}
                 className="wrx-raw-link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Lihat JSON
+                Unduh riwayat (JSON) <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (buka di tab baru)</span>
               </Link>
-            )}
-          </div>
+            ) : undefined
+          }
+        >
           {!canViewHistory ? (
             <p className="wrx-empty-inline">Anda tidak memiliki izin melihat riwayat audit.</p>
           ) : chronologicalHistory.length === 0 ? (
             <p className="wrx-empty-inline">Belum ada riwayat audit.</p>
           ) : (
             <>
-              <ol className="wrx-timeline">
+              <ol className="wrx-timeline" role="list">
                 {chronologicalHistory.map((row) => (
                   <li key={row.id}>
-                    <span className="wrx-timeline-dot" aria-hidden="true" />
+                    <span
+                      className={["wrx-timeline-dot", TIMELINE_TONE[row.action]]
+                        .filter(Boolean)
+                        .join(" ")}
+                      aria-hidden="true"
+                    />
                     <div className="wrx-timeline-body">
                       <div className="wrx-timeline-top">
                         <strong>{ACTION_LABELS[row.action] ?? row.action}</strong>
-                        <time className="wrx-num" dateTime={row.createdAt}>
-                          {dateFormatter.format(new Date(row.createdAt))} WIB
+                        <time className="wrx-num" dateTime={isoDateTime(row.createdAt)}>
+                          {formatDateTime(row.createdAt)}
                         </time>
                       </div>
                       <span className="wrx-timeline-actor">{row.actorName ?? "Sistem"}</span>
@@ -455,13 +472,21 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
                 ))}
               </ol>
               {historyTotal > chronologicalHistory.length && (
-                <p className="wrx-empty-inline">
-                  Menampilkan {chronologicalHistory.length} dari {historyTotal} catatan terbaru.
-                </p>
+                <div className="wrx-timeline-more">
+                  <p className="wrx-empty-inline">
+                    Menampilkan {chronologicalHistory.length} dari {historyTotal} catatan terbaru.
+                  </p>
+                  <Link
+                    href={`?riwayat=${historyPages + 1}#history-heading`}
+                    className="secondary-button"
+                  >
+                    Muat lebih banyak
+                  </Link>
+                </div>
               )}
             </>
           )}
-        </section>
+        </Panel>
       </div>
     </main>
   );

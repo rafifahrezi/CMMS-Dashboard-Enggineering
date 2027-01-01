@@ -13,6 +13,7 @@
     "postinstall": "prisma skills sync || exit 0",
     "seed": "tsx prisma/seed.ts",
     "test:security": "node --import tsx --test tests/security/authn.test.ts tests/security/authz.test.ts tests/security/assets.test.ts tests/security/users-unit.test.ts tests/security/master-data-unit.test.ts tests/security/reports-unit.test.ts tests/security/wo-create-form-unit.test.ts",
+    "test:session": "node --import tsx --test tests/security/session-redirect.test.ts",
     "test:integration": "node --import tsx --test tests/security/auth-integration.test.ts tests/security/master-data.test.ts tests/security/assets-integration.test.ts tests/security/wo-integration.test.ts tests/security/pm-integration.test.ts tests/security/inventory-integration.test.ts tests/security/reports-integration.test.ts"
   },
   "dependencies": {

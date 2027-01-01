@@ -1,3 +1,4 @@
+import type { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
   authConfig,
@@ -20,11 +21,14 @@ export async function setSessionCookie(
   store.set(authConfig.cookieName, token, buildSessionCookieOptions(maxAge));
 }
 
-export async function clearSessionCookie(): Promise<void> {
+export async function clearSessionCookie(
+  response?: NextResponse,
+): Promise<void> {
+  const options = buildSessionCookieOptions(0);
+  if (response) {
+    response.cookies.set(authConfig.cookieName, "", options);
+    return;
+  }
   const store = await cookies();
-  store.set(
-    authConfig.cookieName,
-    "",
-    buildSessionCookieOptions(0),
-  );
+  store.set(authConfig.cookieName, "", options);
 }

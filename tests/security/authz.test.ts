@@ -82,9 +82,10 @@ test("Permission matrix: every role has a defined set and catalog codes resolve"
     }
     assert.equal(new Set(ROLE_PERMISSIONS[role]).size, ROLE_PERMISSIONS[role].length);
   }
-  // Operational approval belongs to CHIEF/BUILDING_MANAGER/SUPERVISOR only.
-  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("wo:approve"));
-  assert.ok(!ROLE_PERMISSIONS.ADMIN.includes("wo:close"));
+  // ADMIN has full operational access by explicit policy override.
+  assert.ok(ROLE_PERMISSIONS.ADMIN.includes("wo:approve"));
+  assert.ok(ROLE_PERMISSIONS.ADMIN.includes("wo:close"));
+  assert.ok(ROLE_PERMISSIONS.ADMIN.includes("wo:execute"));
   assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("wo:verify"));
   assert.ok(!ROLE_PERMISSIONS.TECHNICIAN.includes("wo:close"));
   assert.ok(!ROLE_PERMISSIONS.BUILDING_MANAGER.includes("user.create"));
@@ -290,10 +291,11 @@ test("Approval tiers come from policy rows, not hardcoded thresholds", () => {
   assert.equal(evaluateApprovalPolicy({ ...txBase, amount: 1_000_000 }, inactive), null);
 });
 
-test("AUTHZ-T03: ADMIN cannot approve operational transactions", () => {
+test("AUTHZ-T03: ADMIN can approve operational transactions", () => {
   const admin = makeCtx({ role: "ADMIN", userId: 1 });
   const decision = canApprove(admin, { ...txBase, amount: 1_000_000 }, POLICIES);
-  assert.deepEqual(decision, { allowed: false, reason: "ADMIN_CANNOT_APPROVE_OPERATIONAL" });
+  assert.equal(decision.allowed, true);
+  if (decision.allowed) assert.equal(decision.policyCode, "WO_LOW");
 });
 
 test("AUTHZ-T04: creator cannot approve own transaction", () => {
@@ -498,20 +500,14 @@ test("AUTHZ-T06: SUPERVISOR closes verified work order within scope only", () =>
   );
 });
 
-test("ADMIN cannot execute operational transitions", () => {
-  // Defense in depth: even if a permission were granted by mistake, the
-  // role-level SoD rule still blocks ADMIN from executing operations.
+test("ADMIN can execute operational transitions", () => {
   const admin = makeCtx({ role: "ADMIN" });
-  const adminWithPermission = {
-    ...admin,
-    permissions: [...admin.permissions, "wo:close"],
-  };
-  const decision = canTransitionWorkOrder(adminWithPermission, {
+  const decision = canTransitionWorkOrder(admin, {
     from: "VERIFIED",
     to: "CLOSED",
     buildingId: BUILDING_A,
   });
-  assert.deepEqual(decision, { allowed: false, reason: "ADMIN_CANNOT_EXECUTE_OPERATIONS" });
+  assert.deepEqual(decision, { allowed: true });
 });
 
 test("AUTHZ-T10: closed work orders immutable without permission + reason", () => {
@@ -640,8 +636,8 @@ test("WR-RBAC: legacy DB without wr:* falls back to role matrix; DB wins once sy
     assert.equal(hasPermission(legacy(role), "wr:read"), true, `${role} can read WR`);
   }
   assert.equal(hasPermission(legacy("ADMIN"), "wr:correct"), true);
-  assert.equal(hasPermission(legacy("ADMIN"), "wr:create"), false);
-  assert.equal(hasPermission(legacy("ADMIN"), "wr:triage"), false);
+  assert.equal(hasPermission(legacy("ADMIN"), "wr:create"), true);
+  assert.equal(hasPermission(legacy("ADMIN"), "wr:triage"), true);
   assert.equal(hasPermission(legacy("CHIEF"), "wr:triage"), true);
   assert.equal(hasPermission(legacy("CHIEF"), "wr:export"), true);
   assert.equal(hasPermission(legacy("CHIEF"), "wr:create"), false);
@@ -795,12 +791,11 @@ test("WO-AUTHZ-005: null/undefined auth context is denied for wo:*", () => {
   }
 });
 
-test("WO-AUTHZ-006: ADMIN never receives execute/verify/close/approve permissions", () => {
+test("WO-AUTHZ-006: ADMIN receives every wo:* permission", () => {
   const admin = makeCtx({ role: "ADMIN" });
-  for (const code of ["wo:create", "wo:update", "wo:assign", "wo:execute", "wo:verify", "wo:close", "wo:close-any", "wo:cancel", "wo:cancel-any", "wo:approve"] as const) {
-    assert.equal(hasPermission(admin, code), false, `ADMIN lacks ${code}`);
+  for (const code of WO_PERMISSIONS) {
+    assert.equal(hasPermission(admin, code), true, `ADMIN has ${code}`);
   }
-  assert.equal(hasPermission(admin, "wo:correct"), true);
 });
 
 test("WO-AUTHZ-007: legacy asset.* fallback still works but never grants wo:*", () => {
@@ -844,7 +839,10 @@ test("WO-AUTHZ-009: legacy WR fallback still works and wo:* stays DB-only", () =
 });
 
 test("WO-RBAC-001: ADMIN matrix cell is exact", () => {
-  assert.deepEqual([...WO_PERMISSION_MATRIX.ADMIN], ["wo:read", "wo:cost-read", "wo:correct"]);
+  assert.deepEqual(
+    [...WO_PERMISSION_MATRIX.ADMIN].sort(),
+    [...WO_PERMISSIONS].sort(),
+  );
 });
 
 test("WO-RBAC-002: CHIEF matrix cell is exact", () => {
@@ -908,10 +906,10 @@ test("WO-RBAC-008: no role holds wildcard or unknown wo:* codes", () => {
 });
 
 test("WO-RBAC-009: migration grant SQL matches WO_PERMISSION_MATRIX", () => {
-  const sql = readFileSync(
-    "prisma/migrations/20261226000100_wo_permissions/migration.sql",
-    "utf8",
-  );
+  const sql = [
+    readFileSync("prisma/migrations/20261226000100_wo_permissions/migration.sql", "utf8"),
+    readFileSync("prisma/migrations/20261231000100_admin_full_wo_wr/migration.sql", "utf8"),
+  ].join("\n");
   for (const role of ROLES) {
     for (const code of WO_PERMISSIONS) {
       const expectedGrant = WO_PERMISSION_MATRIX[role].includes(code);
@@ -937,23 +935,23 @@ test("WO-RBAC-011: cost/approval read split from operational permissions", () =>
   assert.equal(WO_PERMISSION_MATRIX.TECHNICIAN.includes("wo:cost-read"), false);
 });
 
-test("WO-RBAC-012: only SUPERVISOR and CHIEF may create/assign/verify", () => {
+test("WO-RBAC-012: ADMIN, SUPERVISOR and CHIEF may create/assign/verify", () => {
   for (const code of ["wo:create", "wo:assign", "wo:verify"] as const) {
     const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes(code));
-    assert.deepEqual([...holders].sort(), ["CHIEF", "SUPERVISOR"]);
+    assert.deepEqual([...holders].sort(), ["ADMIN", "CHIEF", "SUPERVISOR"]);
   }
 });
 
-test("WO-RBAC-013: close-any and cancel-any belong only to CHIEF", () => {
+test("WO-RBAC-013: close-any and cancel-any belong to ADMIN and CHIEF", () => {
   for (const code of ["wo:close-any", "wo:cancel-any"] as const) {
     const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes(code));
-    assert.deepEqual(holders, ["CHIEF"]);
+    assert.deepEqual([...holders].sort(), ["ADMIN", "CHIEF"]);
   }
 });
 
-test("WO-RBAC-014: approve belongs only to CHIEF and BUILDING_MANAGER", () => {
+test("WO-RBAC-014: approve belongs to ADMIN, CHIEF and BUILDING_MANAGER", () => {
   const holders = ROLES.filter((role) => WO_PERMISSION_MATRIX[role].includes("wo:approve"));
-  assert.deepEqual([...holders].sort(), ["BUILDING_MANAGER", "CHIEF"]);
+  assert.deepEqual([...holders].sort(), ["ADMIN", "BUILDING_MANAGER", "CHIEF"]);
 });
 
 test("WO-RBAC-015: correct belongs only to ADMIN and CHIEF", () => {

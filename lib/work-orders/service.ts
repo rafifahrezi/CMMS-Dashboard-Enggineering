@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { hasPermission } from "@/lib/authorization/access-control";
@@ -40,12 +39,9 @@ import {
 import { woScope } from "@/lib/work-orders/scope";
 import { consumeStockTx, returnStockTx } from "@/lib/inventory/service";
 import {
-  deleteAttachmentFile,
-  readAttachmentFile,
   sanitizeOriginalName,
   sniffImageMime,
   validateAttachmentSize,
-  writeAttachmentFile,
 } from "@/lib/work-orders/attachments";
 import type {
   ApprovalDecisionInput,
@@ -531,16 +527,20 @@ async function buildWoWhere(
     and.push({ dueAt: { lt: new Date() }, status: { in: [...OPEN_STATUSES] } });
   }
   if (filters.awaitingMyApproval) {
-    const approverRole =
-      actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
-        ? actor.role
-        : null;
-    if (!approverRole) {
-      and.push({ id: { in: [] } });
+    if (actor.role === "ADMIN") {
+      and.push({ approvals: { some: { status: "PENDING" } } });
     } else {
-      and.push({
-        approvals: { some: { status: "PENDING", requiredRole: approverRole } },
-      });
+      const approverRole =
+        actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
+          ? actor.role
+          : null;
+      if (!approverRole) {
+        and.push({ id: { in: [] } });
+      } else {
+        and.push({
+          approvals: { some: { status: "PENDING", requiredRole: approverRole } },
+        });
+      }
     }
   }
   if (filters.q) {
@@ -746,9 +746,21 @@ export async function getWoStats(
   const scope = await woScope(actor);
   const now = new Date();
   const approverRole =
-    actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
-      ? actor.role
-      : null;
+    actor.role === "ADMIN"
+      ? "ADMIN"
+      : actor.role === "CHIEF" || actor.role === "BUILDING_MANAGER"
+        ? actor.role
+        : null;
+  const pendingApprovalWhere =
+    actor.role === "ADMIN"
+      ? { approvals: { some: { status: "PENDING" as const } } }
+      : approverRole
+        ? {
+            approvals: {
+              some: { status: "PENDING" as const, requiredRole: approverRole },
+            },
+          }
+        : { id: { in: [] } };
   const [groups, pendingApproval, overdue] = await Promise.all([
     prisma.workOrder.groupBy({
       by: ["status"],
@@ -757,16 +769,7 @@ export async function getWoStats(
     }),
     prisma.workOrder.count({
       where: {
-        AND: [
-          scope,
-          approverRole
-            ? {
-                approvals: {
-                  some: { status: "PENDING", requiredRole: approverRole },
-                },
-              }
-            : { id: { in: [] } },
-        ],
+        AND: [scope, pendingApprovalWhere],
       },
     }),
     prisma.workOrder.count({
@@ -1618,14 +1621,14 @@ export async function transitionWo(
       } else {
         if (!can(actor, requiredPermission)) return fail("FORBIDDEN");
         if (rule.actor === "assignee") {
-          if (wo.assigneeId !== actor.userId) {
+          if (wo.assigneeId !== actor.userId && actor.role !== "ADMIN") {
             return fail(
               "FORBIDDEN",
               "Hanya petugas yang ditugaskan yang dapat melakukan aksi ini",
             );
           }
         } else if (rule.actor === "verifier") {
-          if (wo.assigneeId === actor.userId) {
+          if (wo.assigneeId === actor.userId && actor.role !== "ADMIN") {
             return fail(
               "FORBIDDEN",
               "Petugas tidak dapat memverifikasi pekerjaannya sendiri",
@@ -1780,7 +1783,8 @@ export async function decideApproval(
   if (role !== "BUILDING_MANAGER" && role !== "CHIEF") {
     return fail("INVALID_INPUT", "Role persetujuan tidak valid");
   }
-  if (actor.role !== role) {
+  const isAdmin = actor.role === "ADMIN";
+  if (actor.role !== role && !isAdmin) {
     return fail(
       "WRONG_APPROVER_ROLE",
       "Role Anda tidak berwenang untuk tahap persetujuan ini",
@@ -1793,7 +1797,7 @@ export async function decideApproval(
       select: { id: true, createdById: true, status: true, buildingId: true },
     });
     if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
-    if (wo.createdById === actor.userId) {
+    if (wo.createdById === actor.userId && !isAdmin) {
       return fail(
         "SELF_APPROVAL",
         "Pembuat Work Order tidak dapat menyetujui Work Order sendiri",
@@ -1941,7 +1945,7 @@ export async function updateTask(
     if (!task) return fail("NOT_FOUND", "Tugas tidak ditemukan");
 
     if (executionFields) {
-      if (wo.assigneeId !== actor.userId) {
+      if (wo.assigneeId !== actor.userId && actor.role !== "ADMIN") {
         return fail(
           "FORBIDDEN",
           "Hanya petugas yang ditugaskan yang dapat memperbarui eksekusi",
@@ -2098,6 +2102,7 @@ function canUploadInWindow(
   wo: { status: WoStatus; assigneeId: number | null },
   kind: WoPhotoKind,
 ): boolean {
+  if (actor.role === "ADMIN") return !TERMINAL_STATUSES.includes(wo.status);
   const canExecute = can(actor, "wo:execute");
   const canUpdate = can(actor, "wo:update");
   const isAssignee = wo.assigneeId === actor.userId;
@@ -2153,83 +2158,73 @@ export async function addAttachment(
     );
   }
   const originalName = sanitizeOriginalName(file.originalName);
-  const storageKey = randomUUID();
 
-  await writeAttachmentFile(storageKey, file.buffer);
-  try {
-    const result = await prisma.$transaction(async (tx) => {
-      const fresh = await tx.workOrder.findFirst({
-        where: { AND: [scope, { id: woId }] },
-        select: { id: true, status: true, assigneeId: true },
-      });
-      if (!fresh) return fail("NOT_FOUND", "Work Order tidak ditemukan");
-      if (!canUploadInWindow(actor, fresh, file.kind)) {
-        if (fresh.status === "CLOSED" || fresh.status === "CANCELLED") {
-          return fail(
-            "LOCKED",
-            `Work Order berstatus ${STATUS_LABELS[fresh.status]} terkunci`,
-          );
-        }
+  return prisma.$transaction(async (tx) => {
+    const fresh = await tx.workOrder.findFirst({
+      where: { AND: [scope, { id: woId }] },
+      select: { id: true, status: true, assigneeId: true },
+    });
+    if (!fresh) return fail("NOT_FOUND", "Work Order tidak ditemukan");
+    if (!canUploadInWindow(actor, fresh, file.kind)) {
+      if (fresh.status === "CLOSED" || fresh.status === "CANCELLED") {
         return fail(
-          "INVALID_TRANSITION",
-          "Status Work Order tidak mengizinkan unggahan lampiran ini",
+          "LOCKED",
+          `Work Order berstatus ${STATUS_LABELS[fresh.status]} terkunci`,
         );
       }
-      const [total, byKind] = await Promise.all([
-        tx.woAttachment.count({ where: { woId: fresh.id } }),
-        tx.woAttachment.count({ where: { woId: fresh.id, kind: file.kind } }),
-      ]);
-      if (
-        total >= MAX_ATTACHMENTS_PER_WO ||
-        byKind >= MAX_ATTACHMENTS_BY_KIND[file.kind]
-      ) {
-        return fail(
-          "ATTACHMENT_LIMIT",
-          "Batas jumlah lampiran Work Order tercapai",
-        );
-      }
-      const attachment = await tx.woAttachment.create({
-        data: {
-          woId: fresh.id,
+      return fail(
+        "INVALID_TRANSITION",
+        "Status Work Order tidak mengizinkan unggahan lampiran ini",
+      );
+    }
+    const [total, byKind] = await Promise.all([
+      tx.woAttachment.count({ where: { woId: fresh.id } }),
+      tx.woAttachment.count({ where: { woId: fresh.id, kind: file.kind } }),
+    ]);
+    if (
+      total >= MAX_ATTACHMENTS_PER_WO ||
+      byKind >= MAX_ATTACHMENTS_BY_KIND[file.kind]
+    ) {
+      return fail(
+        "ATTACHMENT_LIMIT",
+        "Batas jumlah lampiran Work Order tercapai",
+      );
+    }
+    const attachment = await tx.woAttachment.create({
+      data: {
+        woId: fresh.id,
+        kind: file.kind,
+        data: new Uint8Array(file.buffer),
+        originalName,
+        mimeType,
+        sizeBytes: file.buffer.length,
+        uploadedById: actor.userId,
+      },
+      select: { id: true },
+    });
+    await recordAudit(
+      {
+        actorUserId: actor.userId,
+        action: "WO_ATTACHMENT_ADD",
+        module: "work_order",
+        entityType: "work_orders",
+        entityId: fresh.id,
+        newValues: {
+          attachmentId: attachment.id,
           kind: file.kind,
-          storageKey,
           originalName,
           mimeType,
           sizeBytes: file.buffer.length,
-          uploadedById: actor.userId,
         },
-        select: { id: true },
-      });
-      await recordAudit(
-        {
-          actorUserId: actor.userId,
-          action: "WO_ATTACHMENT_ADD",
-          module: "work_order",
-          entityType: "work_orders",
-          entityId: fresh.id,
-          newValues: {
-            attachmentId: attachment.id,
-            kind: file.kind,
-            originalName,
-            mimeType,
-            sizeBytes: file.buffer.length,
-          },
-          ...metaFields(meta),
-        },
-        tx,
-      );
-      return {
-        ok: true as const,
-        data: await fetchDetail(tx, fresh.id, can(actor, "wo:cost-read")),
-      };
-    });
-    if (!result.ok)
-      await deleteAttachmentFile(storageKey).catch(() => undefined);
-    return result;
-  } catch (error) {
-    await deleteAttachmentFile(storageKey).catch(() => undefined);
-    throw error;
-  }
+        ...metaFields(meta),
+      },
+      tx,
+    );
+    return {
+      ok: true as const,
+      data: await fetchDetail(tx, fresh.id, can(actor, "wo:cost-read")),
+    };
+  });
 }
 
 export async function removeAttachment(
@@ -2241,10 +2236,7 @@ export async function removeAttachment(
   if (!can(actor, "wo:execute") && !can(actor, "wo:update"))
     return fail("FORBIDDEN");
   const scope = await woScope(actor);
-  type RemoveResult =
-    | { ok: true; data: WoDetailDto; storageKey: string }
-    | WoFailure;
-  const result: RemoveResult = await prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (tx) => {
     const wo = await tx.workOrder.findFirst({
       where: { AND: [scope, { id: woId }] },
       select: { id: true, status: true, assigneeId: true },
@@ -2255,7 +2247,6 @@ export async function removeAttachment(
       select: {
         id: true,
         kind: true,
-        storageKey: true,
         originalName: true,
         mimeType: true,
         sizeBytes: true,
@@ -2263,7 +2254,7 @@ export async function removeAttachment(
       },
     });
     if (!attachment) return fail("NOT_FOUND", "Lampiran tidak ditemukan");
-    if (attachment.uploadedById !== actor.userId) {
+    if (attachment.uploadedById !== actor.userId && actor.role !== "ADMIN") {
       return fail(
         "FORBIDDEN",
         "Hanya pengunggah yang dapat menghapus lampiran ini",
@@ -2307,12 +2298,8 @@ export async function removeAttachment(
     return {
       ok: true,
       data: await fetchDetail(tx, wo.id, can(actor, "wo:cost-read")),
-      storageKey: attachment.storageKey,
     };
   });
-  if (!result.ok) return result;
-  await deleteAttachmentFile(result.storageKey).catch(() => undefined);
-  return { ok: true, data: result.data };
 }
 
 export async function getAttachment(
@@ -2334,22 +2321,17 @@ export async function getAttachment(
   if (!wo) return fail("NOT_FOUND", "Work Order tidak ditemukan");
   const attachment = await prisma.woAttachment.findFirst({
     where: { id: attachmentId, woId: wo.id },
-    select: { storageKey: true, mimeType: true, originalName: true },
+    select: { data: true, mimeType: true, originalName: true },
   });
   if (!attachment) return fail("NOT_FOUND", "Lampiran tidak ditemukan");
-  try {
-    const buffer = await readAttachmentFile(attachment.storageKey);
-    return {
-      ok: true,
-      data: {
-        buffer,
-        mimeType: attachment.mimeType,
-        originalName: attachment.originalName,
-      },
-    };
-  } catch {
-    return fail("NOT_FOUND", "File lampiran tidak ditemukan");
-  }
+  return {
+    ok: true,
+    data: {
+      buffer: Buffer.from(attachment.data),
+      mimeType: attachment.mimeType,
+      originalName: attachment.originalName,
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------

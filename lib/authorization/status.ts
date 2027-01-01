@@ -94,7 +94,7 @@ export function canTransitionWorkOrder(
     return { allowed: false, reason: "FORBIDDEN" };
   }
   if (ctx.role === "ADMIN") {
-    return { allowed: false, reason: "ADMIN_CANNOT_EXECUTE_OPERATIONS" };
+    return { allowed: true };
   }
   if (ctx.role === "TECHNICIAN" && input.to === "CLOSED") {
     return { allowed: false, reason: "TECHNICIAN_CANNOT_CLOSE" };

@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { getClientMeta } from "@/lib/auth/config";
 import { login } from "@/lib/auth/login";
-import { setSessionCookie } from "@/lib/auth/cookies";
+import { readSessionCookie, setSessionCookie } from "@/lib/auth/cookies";
+import { hashToken } from "@/lib/auth/tokens";
+import { prisma } from "@/lib/prisma";
 import { jsonError, jsonOk, readJsonBody } from "@/lib/http";
 import { csrfRejected, isSameOriginRequest } from "@/lib/security/csrf";
 
@@ -37,6 +39,12 @@ export async function POST(request: Request) {
     );
   }
 
+  const previousToken = await readSessionCookie();
+  if (previousToken) {
+    await prisma.session.deleteMany({
+      where: { tokenHash: hashToken(previousToken) },
+    });
+  }
   await setSessionCookie(result.token, parsed.data.rememberMe === true);
 
   if (result.status === "mfa_required") {

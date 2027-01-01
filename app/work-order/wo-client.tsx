@@ -174,9 +174,10 @@ export function WoDetailActions({
   );
   const base = `/api/work-orders/${wo.id}`;
 
+  const isAdmin = permissions.role === "ADMIN";
   const isAssignee = wo.assigneeId === permissions.userId;
   const locked = wo.status === "CLOSED" || wo.status === "CANCELLED";
-  const canExecuteStatus = permissions.canExecute && isAssignee;
+  const canExecuteStatus = permissions.canExecute && (isAssignee || isAdmin);
   const execStatus =
     wo.status === "IN_PROGRESS" || wo.status === "WAITING_PART" || wo.status === "ASSIGNED"
       ? wo.status
@@ -373,8 +374,9 @@ export function WoDetailActions({
       ? wo.approvals.filter(
           (approval) =>
             approval.status === "PENDING" &&
-            approval.requiredRole === permissions.role &&
-            wo.createdById !== permissions.userId,
+            (isAdmin ||
+              (approval.requiredRole === permissions.role &&
+                wo.createdById !== permissions.userId)),
         )
       : [];
 
@@ -732,7 +734,7 @@ export function WoDetailActions({
                     <span className="wr-attachment-meta">
                       {Math.round(att.sizeBytes / 1024)} KB Â· {att.uploadedBy.name}
                     </span>
-                    {att.uploadedById === permissions.userId && !locked && (
+                    {(isAdmin || att.uploadedById === permissions.userId) && !locked && (
                       <button
                         type="button"
                         className="danger-button"
@@ -750,7 +752,7 @@ export function WoDetailActions({
         </section>
       )}
 
-      {permissions.canUpdate && permissions.canExecute === false && wo.status === "ASSIGNED" && (
+      {permissions.canUpdate && !canExecuteStatus && !locked && (
         <section className="asset-panel wo-inline-panel">
           <h2>Foto / Lampiran Lain</h2>
           <div className="form-field">

@@ -29,8 +29,9 @@ export const BUILDING_SCOPED_ROLES: readonly RoleCode[] = [
 /** Privileged roles that must authenticate with TOTP MFA. */
 export const MFA_REQUIRED_ROLES: readonly RoleCode[] = ["ADMIN", "CHIEF"];
 
-/** Roles allowed to approve operational transactions (ADMIN is excluded by policy). */
+/** Roles allowed to approve operational transactions. */
 export const OPERATIONAL_APPROVER_ROLES: readonly RoleCode[] = [
+  "ADMIN",
   "CHIEF",
   "BUILDING_MANAGER",
   "SUPERVISOR",
@@ -173,11 +174,30 @@ export const ROLE_PERMISSIONS: Record<RoleCode, readonly PermissionCode[]> = {
     "pm:reschedule",
     "pm:generate",
     "work_request.view",
+    "work_request.create",
+    "work_request.triage",
+    "work_request.approve",
+    "work_request.convert",
     "wr:read",
+    "wr:create",
+    "wr:update-own",
     "wr:correct",
+    "wr:triage",
+    "wr:convert",
+    "wr:export",
     "wr:history",
     "wo:read",
     "wo:cost-read",
+    "wo:create",
+    "wo:update",
+    "wo:assign",
+    "wo:execute",
+    "wo:verify",
+    "wo:close",
+    "wo:close-any",
+    "wo:cancel",
+    "wo:cancel-any",
+    "wo:approve",
     "wo:correct",
     "inventory.view",
     "inventory.create",
@@ -425,7 +445,21 @@ export type WoPermission = (typeof WO_PERMISSIONS)[number];
 
 /** Expected DB grants for wo:* per role (work-order.md section 1). */
 export const WO_PERMISSION_MATRIX: Record<RoleCode, readonly WoPermission[]> = {
-  ADMIN: ["wo:read", "wo:cost-read", "wo:correct"],
+  ADMIN: [
+    "wo:read",
+    "wo:cost-read",
+    "wo:create",
+    "wo:update",
+    "wo:assign",
+    "wo:execute",
+    "wo:verify",
+    "wo:close",
+    "wo:close-any",
+    "wo:cancel",
+    "wo:cancel-any",
+    "wo:approve",
+    "wo:correct",
+  ],
   CHIEF: [
     "wo:read",
     "wo:cost-read",

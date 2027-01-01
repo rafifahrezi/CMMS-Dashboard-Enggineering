@@ -1004,7 +1004,7 @@ test("PM-INT-004/005: generate due creates WO via WO service, advances nextDue, 
     data: ["BEFORE", "AFTER"].map((kind) => ({
       woId: wo.id,
       kind: kind as "BEFORE" | "AFTER",
-      storageKey: `pm-test-${tag}-${kind}`,
+      data: new Uint8Array([0xff, 0xd8, 0xff, 0x00]),
       originalName: `${kind.toLowerCase()}.jpg`,
       mimeType: "image/jpeg",
       sizeBytes: 8,

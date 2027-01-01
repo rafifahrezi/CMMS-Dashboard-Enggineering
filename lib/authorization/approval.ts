@@ -95,7 +95,7 @@ export type ApprovalDecision =
 
 /**
  * Separation-of-duties + approval hierarchy check.
- * ADMIN never approves operational transactions; creators never approve their own.
+ * Creators never approve their own transactions except ADMIN (full override).
  */
 export function canApprove(
   ctx: AuthContext | null | undefined,
@@ -105,10 +105,8 @@ export function canApprove(
 ): ApprovalDecision {
   if (!ctx) return { allowed: false, reason: "UNAUTHENTICATED" };
   if (!ctx.mfaVerified) return { allowed: false, reason: "MFA_REQUIRED" };
-  if (ctx.role === "ADMIN") {
-    return { allowed: false, reason: "ADMIN_CANNOT_APPROVE_OPERATIONAL" };
-  }
-  if (tx.createdByUserId === ctx.userId) {
+  const isAdmin = ctx.role === "ADMIN";
+  if (tx.createdByUserId === ctx.userId && !isAdmin) {
     return { allowed: false, reason: "CREATOR_CANNOT_APPROVE" };
   }
   if (!canAccessBuilding(ctx, tx.buildingId)) {
@@ -122,13 +120,13 @@ export function canApprove(
   }
   const match = evaluateApprovalPolicy(tx, policies);
   if (!match) return { allowed: false, reason: "NO_APPROVAL_POLICY" };
-  if (!match.requiredRoles.includes(ctx.role)) {
+  if (!isAdmin && !match.requiredRoles.includes(ctx.role)) {
     return { allowed: false, reason: "ROLE_NOT_APPROVER" };
   }
   if (existingApprovals.some((a) => a.approverUserId === ctx.userId)) {
     return { allowed: false, reason: "ALREADY_APPROVED" };
   }
-  if (existingApprovals.some((a) => a.role === ctx.role)) {
+  if (!isAdmin && existingApprovals.some((a) => a.role === ctx.role)) {
     return { allowed: false, reason: "ROLE_ALREADY_APPROVED" };
   }
   const remainingRoles = match.requiredRoles.filter(
@@ -138,7 +136,9 @@ export function canApprove(
     allowed: true,
     policyCode: match.policy.code,
     requiredRoles: match.requiredRoles,
-    remainingRoles: remainingRoles.filter((role) => role !== ctx.role),
+    remainingRoles: isAdmin
+      ? remainingRoles
+      : remainingRoles.filter((role) => role !== ctx.role),
   };
 }
 

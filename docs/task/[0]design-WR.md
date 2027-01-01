@@ -25,7 +25,7 @@ Approved business/security policies and the existing validated design system tak
   --------------------------------------------------------------------------------------------------------------------------------
   Persona                 Primary job                                        Landing emphasis
   ----------------------- -------------------------------------------------- -----------------------------------------------------
-  ADMIN                   Administrative visibility and authorized support   Register, history; no implicit operational approval
+  ADMIN                   Full operational override (WO + WR)                Register, history, approval, execution
 
   CHIEF                   Oversee engineering and authorized decisions       Review/approval queues, escalation
 
@@ -338,25 +338,25 @@ Proposed permission matrix:
 
   Submit Request          Authorized              Authorized    Authorized          Authorized                  Authorized
 
-  Review Request          No by default           Yes           Conditional         Scoped                      No
+  Review Request          Yes (full override)     Yes           Conditional         Scoped                      No
 
-  Assign Reviewer         No by default           Yes           Scoped              Conditional                 No
+  Assign Reviewer         Yes (full override)     Yes           Scoped              Conditional                 No
 
-  Validate Priority       No by default           Yes           Scoped              Scoped                      No
+  Validate Priority       Yes (full override)     Yes           Scoped              Scoped                      No
 
-  Request Information     No by default           Yes           Scoped              Scoped                      No
+  Request Information     Yes (full override)     Yes           Scoped              Scoped                      No
 
-  Approve Request         No                      Authorized    Conditional         Routine only, if approved   No
+  Approve Request         Yes (full override)     Authorized    Conditional         Routine only, if approved   No
 
-  Reject Request          No                      Authorized    Conditional         Conditional                 No
+  Reject Request          Yes (full override)     Authorized    Conditional         Conditional                 No
 
-  Convert to Work Order   No by default           Authorized    Conditional         Conditional                 No
+  Convert to Work Order   Yes (full override)     Authorized    Conditional         Conditional                 No
 
-  Cancel Own Request      Conditional             Conditional   Conditional         Conditional                 Conditional
+  Cancel Own Request      Yes (full override)     Conditional   Conditional         Conditional                 Conditional
 
-  Resolve Request         No by default           Authorized    Conditional         Conditional                 No
+  Resolve Request         Yes (full override)     Authorized    Conditional         Conditional                 No
 
-  Close Request           No by default           Authorized    Conditional         Conditional                 No
+  Close Request           Yes (full override)     Authorized    Conditional         Conditional                 No
 
   Export Requests         Authorized              Authorized    Scoped              Conditional                 No by default
 

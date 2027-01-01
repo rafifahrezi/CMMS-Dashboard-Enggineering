@@ -22,7 +22,7 @@ Berdasarkan keterangan Anda (belum saya verifikasi di repo):
 |---|---|---|
 | Migrasi data (`INSERT ... ON CONFLICT DO NOTHING`) | **Dipilih** | Data referensi harus ada di semua lingkungan, termasuk production. `seed.ts` tidak dijalankan di production. |
 | Memperluas fallback ke `wo:*` | **Tidak** | Dua sumber kebenaran. Jika fallback memberi izin saat DB menolak, pencabutan izin lewat DB menjadi sia-sia. Fallback juga menyembunyikan seed yang gagal. |
-| Wildcard `wo:*` atau bypass ADMIN | **Tidak** | Admin sengaja **tanpa eksekusi** (SCOPE). Wildcard memberinya semuanya. |
+| Wildcard `wo:*` atau bypass ADMIN | **Tidak** | Grant eksplisit `wo:*` per kode untuk ADMIN (full override), bukan wildcard dan bukan bypass role. |
 
 Catatan tentang rencana sebelumnya: rencana Asset, WR, Master Data, dan User Management mengasumsikan peta izin di kode (`lib/permissions.ts`). Repo Anda ternyata memakai izin dari DB. Bagian izin di keempat rencana itu perlu diterjemahkan dengan cara yang sama (kode di DB, migrasi data, uji matriks). Saya tidak mengubah file-file itu di sini. Pakai `hasPermission(auth, kode)` yang sudah ada di repo. Di dokumen ini `auth` setara dengan `actor` di rencana lain.
 
@@ -36,20 +36,20 @@ Ini adalah **acceptance criteria** untuk bagian izin. Setelah migrasi dan login 
 |---|---|---|---|---|---|---|
 | `wo:read` | ✅ | ✅ | ✅ | ✅ | ✅ | Lihat WO (isi data dibatasi scope) |
 | `wo:cost-read` | ✅ | ✅ | ✅ | ✅ | ❌ | Lihat kolom biaya dan persetujuan |
-| `wo:create` | ❌ | ✅ | ❌ | ✅ | ❌ | Buat manual atau dari WR |
-| `wo:update` | ❌ | ✅ | ❌ | ✅ | ❌ | Ubah rencana dan checklist (WO belum `DONE`) |
-| `wo:assign` | ❌ | ✅ | ❌ | ✅ | ❌ | Assign dan ganti petugas |
-| `wo:execute` | ❌ | ❌ | ❌ | ❌ | ✅ | Mulai, checklist, foto, submit selesai (hanya WO miliknya) |
-| `wo:verify` | ❌ | ✅ | ❌ | ✅ | ❌ | Verifikasi atau kembalikan ke pengerjaan |
-| `wo:close` | ❌ | ✅ | ❌ | ✅ | ❌ | Tutup WO normal |
-| `wo:close-any` | ❌ | ✅ | ❌ | ❌ | ❌ | Tutup WO yang butuh persetujuan |
-| `wo:cancel` | ❌ | ✅ | ❌ | ✅ | ❌ | Batalkan WO `OPEN`/`ASSIGNED` |
-| `wo:cancel-any` | ❌ | ✅ | ❌ | ❌ | ❌ | Batalkan WO yang sudah berjalan |
-| `wo:approve` | ❌ | ✅ | ✅ | ❌ | ❌ | Memutuskan persetujuan biaya/shutdown |
+| `wo:create` | ✅ | ✅ | ❌ | ✅ | ❌ | Buat manual atau dari WR |
+| `wo:update` | ✅ | ✅ | ❌ | ✅ | ❌ | Ubah rencana dan checklist (WO belum `DONE`) |
+| `wo:assign` | ✅ | ✅ | ❌ | ✅ | ❌ | Assign dan ganti petugas |
+| `wo:execute` | ✅ | ❌ | ❌ | ❌ | ✅ | Mulai, checklist, foto, submit selesai (ADMIN bypass assignee) |
+| `wo:verify` | ✅ | ✅ | ❌ | ✅ | ❌ | Verifikasi atau kembalikan ke pengerjaan |
+| `wo:close` | ✅ | ✅ | ❌ | ✅ | ❌ | Tutup WO normal |
+| `wo:close-any` | ✅ | ✅ | ❌ | ❌ | ❌ | Tutup WO yang butuh persetujuan |
+| `wo:cancel` | ✅ | ✅ | ❌ | ✅ | ❌ | Batalkan WO `OPEN`/`ASSIGNED` |
+| `wo:cancel-any` | ✅ | ✅ | ❌ | ❌ | ❌ | Batalkan WO yang sudah berjalan |
+| `wo:approve` | ✅ | ✅ | ✅ | ❌ | ❌ | Memutuskan persetujuan biaya/shutdown |
 | `wo:correct` | ✅ | ✅ | ❌ | ❌ | ❌ | Koreksi data dengan alasan, termasuk WO `CLOSED` |
 
 Kesesuaian dengan tabel scope Anda:
-- Admin: Lihat, koreksi (tanpa eksekusi) → `read`, `cost-read`, `correct`.
+- Admin: Full override operasional → semua 13 kode `wo:*` (eksplisit, tanpa wildcard).
 - Chief: Buat, ubah, approve, koreksi closed → `create`, `update`, `approve`, `correct`. **Saya tambahkan** `assign`, `verify`, `close`, `close-any`, `cancel`, `cancel-any`, supaya WO yang butuh persetujuan punya penutup dan tidak macet bila Supervisor tidak ada. Hapus baris yang tidak Anda inginkan.
 - BM: Lihat, approve biaya besar atau shutdown → `read`, `cost-read`, `approve`.
 - Supervisor: Buat, assign, verifikasi, close WO normal → `create`, `update`, `assign`, `verify`, `close`. **Saya tambahkan** `cancel` untuk WO yang belum berjalan.
@@ -310,7 +310,7 @@ app/work-order/**                           UI
 
 ### 6.1 Instruksi spesifik per file
 
-**Migrasi izin dan kode izin** — lihat bagian 1. Semua pengecekan di service memakai `hasPermission(auth, "wo:...")` yang sudah ada. **Dilarang** memeriksa `auth.role === "ADMIN"` sebagai pengganti izin. Dua pengecualian tertulis yang memang berbasis role: kecocokan `required_role` pada persetujuan, dan pengecekan penugasan (`assignee_id`).
+**Migrasi izin dan kode izin** — lihat bagian 1. Semua pengecekan di service memakai `hasPermission(auth, "wo:...")` yang sudah ada. **Dilarang** memeriksa `auth.role === "ADMIN"` sebagai pengganti izin. Pengecualian tertulis yang memang berbasis role: kecocokan `required_role` pada persetujuan, pengecekan penugasan (`assignee_id`), dan bypass eksplisit ADMIN untuk separation-of-duties (self-approval, assignee, verifier, uploader).
 
 **`lib/work-orders/rules.ts`**
 - `TRANSITIONS`: array `{ from, to, perm, actor, guards }` persis tabel bagian 4. Semua perpindahan status membaca tabel ini, tidak ada `if` per status tersebar.
@@ -568,7 +568,7 @@ Saat agent selesai, hal berikut harus ada dan terverifikasi:
 
 - Menginstal paket apa pun di luar yang diizinkan, termasuk library state machine, library uang, library antrean, dan SDK object storage.
 - Menghapus, mengubah, atau me-rename baris `work_order.*` di tabel izin. Menjalankan `DELETE` atau `UPDATE` pada tabel izin di luar `INSERT ... ON CONFLICT DO NOTHING` untuk kode `wo:*`.
-- Memperluas fallback `asset.*` ke `wo:*`, menambah wildcard (`wo:*`, `*`), atau membuat bypass role (mis. ADMIN selalu lolos). Memberi Admin izin eksekusi.
+- Memperluas fallback `asset.*` ke `wo:*`, menambah wildcard (`wo:*`, `*`), atau membuat bypass berbasis role tanpa grant eksplisit. Kebijakan saat ini: ADMIN memang mendapat semua `wo:*` lewat grant eksplisit + bypass SoD yang didokumentasikan.
 - Mengganti `hasPermission` dengan pengecekan `auth.role === ...` di service, kecuali dua pengecualian tertulis di bagian 6.1.
 - Memalsukan `ctx.permissions` atau `hasPermission` di tes izin matriks.
 - Menghapus sesi aktif atau mengubah cara `ctx.permissions` dibangun tanpa persetujuan user. Cukup dokumentasikan langkah deploy.

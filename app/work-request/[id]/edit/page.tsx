@@ -55,16 +55,19 @@ export default async function WrEditPage({ params }: WrEditPageProps) {
   }
 
   const wr = result.data;
-  const isCorrector = hasPermission(auth, "wr:correct");
-  const isOwnUpdater = hasPermission(auth, "wr:update-own") && wr.status === "NEW";
+  const isCorrector = hasPermission(auth, "wr:correct") && wr.status !== "CONVERTED";
+  const isOwnUpdater =
+    wr.requesterId === auth.userId &&
+    hasPermission(auth, "wr:update-own") &&
+    wr.status === "NEW";
 
   if (!isCorrector && !isOwnUpdater) {
     return (
       <AccessDenied
         title="Tidak dapat mengubah Work Request"
         message={
-          isCorrector
-            ? "Work Request tidak dapat dikoreksi (status terkunci)."
+          wr.status === "CONVERTED"
+            ? "Work Request yang sudah dikonversi tidak dapat diubah."
             : "Hanya pembuat yang dapat mengubah Work Request saat berstatus NEW."
         }
       />

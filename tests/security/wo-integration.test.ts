@@ -1323,8 +1323,13 @@ test("WO-28: attachment magic bytes, limits, window, scope, no storageKey leak",
   if (detail.ok) {
     assert.equal(detail.data.attachments[0]!.originalName, "evil.jpg");
     assert.ok(!JSON.stringify(detail.data).includes("storageKey"));
-    const row = await prisma.woAttachment.findUniqueOrThrow({ where: { id: attachmentId } });
-    assert.ok(!JSON.stringify(detail.data).includes(row.storageKey));
+    const row = await prisma.woAttachment.findUniqueOrThrow({
+      where: { id: attachmentId },
+      select: { data: true, mimeType: true, sizeBytes: true },
+    });
+    assert.equal(row.mimeType, "image/jpeg");
+    assert.equal(row.sizeBytes, jpeg().length);
+    assert.ok(Buffer.from(row.data).equals(jpeg()));
   }
 
   // PNG and WEBP accepted after start; BEFORE limit is 5.

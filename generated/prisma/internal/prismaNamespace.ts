@@ -4189,7 +4189,7 @@ export const WoAttachmentScalarFieldEnum = {
   id: 'id',
   woId: 'woId',
   kind: 'kind',
-  storageKey: 'storageKey',
+  data: 'data',
   originalName: 'originalName',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
@@ -4967,6 +4967,20 @@ export type EnumWoPhotoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'WoPhotoKind[]'
  */
 export type ListEnumWoPhotoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WoPhotoKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 

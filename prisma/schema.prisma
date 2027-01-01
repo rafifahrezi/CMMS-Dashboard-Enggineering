@@ -359,7 +359,7 @@ model WoAttachment {
   id           Int         @id @default(autoincrement())
   woId         Int         @map("wo_id")
   kind         WoPhotoKind
-  storageKey   String      @unique @map("storage_key")
+  data         Bytes
   originalName String      @map("original_name")
   mimeType     String      @map("mime_type")
   sizeBytes    Int         @map("size_bytes")

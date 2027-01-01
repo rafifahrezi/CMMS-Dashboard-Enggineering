@@ -338,6 +338,13 @@ export type EnumWoPhotoKindFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel> | $Enums.WoPhotoKind
 }
 
+export type BytesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesFilter<$PrismaModel> | runtime.Bytes
+}
+
 export type EnumWoPhotoKindWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.WoPhotoKind | Prisma.EnumWoPhotoKindFieldRefInput<$PrismaModel>
   in?: $Enums.WoPhotoKind[] | Prisma.ListEnumWoPhotoKindFieldRefInput<$PrismaModel>
@@ -346,6 +353,16 @@ export type EnumWoPhotoKindWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel>
   _max?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel>
+}
+
+export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesWithAggregatesFilter<$PrismaModel> | runtime.Bytes
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBytesFilter<$PrismaModel>
+  _max?: Prisma.NestedBytesFilter<$PrismaModel>
 }
 
 export type EnumWoStatusNullableFilter<$PrismaModel = never> = {
@@ -1069,6 +1086,13 @@ export type NestedEnumWoPhotoKindFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel> | $Enums.WoPhotoKind
 }
 
+export type NestedBytesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesFilter<$PrismaModel> | runtime.Bytes
+}
+
 export type NestedEnumWoPhotoKindWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.WoPhotoKind | Prisma.EnumWoPhotoKindFieldRefInput<$PrismaModel>
   in?: $Enums.WoPhotoKind[] | Prisma.ListEnumWoPhotoKindFieldRefInput<$PrismaModel>
@@ -1077,6 +1101,16 @@ export type NestedEnumWoPhotoKindWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel>
   _max?: Prisma.NestedEnumWoPhotoKindFilter<$PrismaModel>
+}
+
+export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesWithAggregatesFilter<$PrismaModel> | runtime.Bytes
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBytesFilter<$PrismaModel>
+  _max?: Prisma.NestedBytesFilter<$PrismaModel>
 }
 
 export type NestedEnumWoStatusNullableFilter<$PrismaModel = never> = {

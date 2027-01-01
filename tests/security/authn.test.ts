@@ -317,7 +317,7 @@ test("CSRF: same-origin accepted, cross-origin rejected", () => {
 test("AUTHZ-T23: proxy redirects missing-cookie page requests to /login", () => {
   const noCookie = proxy(new NextRequest("http://localhost:3000/"));
   assert.equal(noCookie.status, 307);
-  assert.equal(noCookie.headers.get("location"), "http://localhost:3000/login");
+  assert.equal(noCookie.headers.get("location"), "http://localhost:3000/login?next=%2F");
 
   const loginNoCookie = proxy(new NextRequest("http://localhost:3000/login"));
   assert.equal(loginNoCookie.status, 200);
@@ -328,9 +328,7 @@ test("AUTHZ-T23: proxy redirects missing-cookie page requests to /login", () => 
   const withCookieLogin = new NextRequest("http://localhost:3000/login", {
     headers: { cookie: `${authConfig.cookieName}=fake-token` },
   });
-  const redirected = proxy(withCookieLogin);
-  assert.equal(redirected.status, 307);
-  assert.equal(redirected.headers.get("location"), "http://localhost:3000/");
+  assert.equal(proxy(withCookieLogin).status, 200);
 
   const withCookieHome = new NextRequest("http://localhost:3000/", {
     headers: { cookie: `${authConfig.cookieName}=fake-token` },

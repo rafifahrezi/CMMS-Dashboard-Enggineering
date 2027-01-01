@@ -901,8 +901,25 @@ test("AUTHZ-T01/T09/T12/T13/T15/T24: DB asset queries apply building/family scop
 test("AUTHZ-T16/T18/T20/T23: role/permission checks deny by default for every role", async () => {
   const expected: Record<RoleCode, { allowed: string[]; denied: string[] }> = {
     ADMIN: {
-      allowed: ["user.create", "user.role.assign", "asset.export", "wo:correct"],
-      denied: ["wo:execute", "wo:verify", "wo:close", "wo:approve"],
+      allowed: [
+        "user.create",
+        "user.role.assign",
+        "asset.export",
+        "wo:read",
+        "wo:cost-read",
+        "wo:create",
+        "wo:update",
+        "wo:assign",
+        "wo:execute",
+        "wo:verify",
+        "wo:close",
+        "wo:close-any",
+        "wo:cancel",
+        "wo:cancel-any",
+        "wo:approve",
+        "wo:correct",
+      ],
+      denied: ["inventory.adjust-approve"],
     },
     CHIEF: {
       allowed: ["wo:approve", "wo:close", "wo:close-any", "asset.export", "inventory.adjust.approve"],

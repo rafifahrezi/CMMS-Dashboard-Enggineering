@@ -12,6 +12,7 @@ import {
   MAX_ATTACHMENTS_PER_WR,
   MAX_ATTACHMENT_SIZE_BYTES,
   NEXT_STATUS,
+  PRIORITY_LABELS,
   wrNumber,
   type WrPriority,
   type WrStatus,
@@ -485,17 +486,37 @@ export async function listWrs(
   };
 }
 
+function asPriority(value: unknown): WrPriority | null {
+  return typeof value === "string" && value in PRIORITY_LABELS
+    ? (value as WrPriority)
+    : null;
+}
+
 export async function getWr(
   actor: AuthContext,
   id: number,
-): Promise<WrResult<WrDetailDto>> {
+): Promise<WrResult<WrDetailDto & { requestedPriority: WrPriority }>> {
   if (!can(actor, "wr:read")) return fail("FORBIDDEN");
   const row = await prisma.workRequest.findFirst({
     where: { AND: [wrScope(actor), { id }] },
     select: detailSelect,
   });
   if (!row) return fail("NOT_FOUND", "Work Request tidak ditemukan");
-  return { ok: true, data: mapDetailRow(row, actor.role) };
+  // Prioritas awal tersimpan di oldValues audit WR_APPROVE (bukan halaman riwayat).
+  const approval = await prisma.auditLog.findFirst({
+    where: { entityType: "work_requests", entityId: String(row.id), action: "WR_APPROVE" },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    select: { oldValues: true },
+  });
+  const before = approval?.oldValues;
+  const requestedPriority =
+    before && typeof before === "object" && !Array.isArray(before)
+      ? (asPriority((before as Record<string, unknown>).priority) ?? row.priority)
+      : row.priority;
+  return {
+    ok: true,
+    data: { ...mapDetailRow(row, actor.role), requestedPriority },
+  };
 }
 
 export async function getWrHistory(
@@ -927,7 +948,7 @@ export async function approveWr(
       },
     });
     if (!existing) return fail("NOT_FOUND", "Work Request tidak ditemukan");
-    if (existing.requesterId === actor.userId) {
+    if (existing.requesterId === actor.userId && actor.role !== "ADMIN") {
       return fail("SELF_APPROVAL", "Pembuat tidak dapat menyetujui Work Request sendiri");
     }
     if (existing.status !== "NEW") {

@@ -325,7 +325,7 @@ export const WoAttachmentScalarFieldEnum = {
   id: 'id',
   woId: 'woId',
   kind: 'kind',
-  storageKey: 'storageKey',
+  data: 'data',
   originalName: 'originalName',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',

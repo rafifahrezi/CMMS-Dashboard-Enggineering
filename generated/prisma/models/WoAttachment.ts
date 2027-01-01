@@ -44,7 +44,7 @@ export type WoAttachmentMinAggregateOutputType = {
   id: number | null
   woId: number | null
   kind: $Enums.WoPhotoKind | null
-  storageKey: string | null
+  data: runtime.Bytes | null
   originalName: string | null
   mimeType: string | null
   sizeBytes: number | null
@@ -56,7 +56,7 @@ export type WoAttachmentMaxAggregateOutputType = {
   id: number | null
   woId: number | null
   kind: $Enums.WoPhotoKind | null
-  storageKey: string | null
+  data: runtime.Bytes | null
   originalName: string | null
   mimeType: string | null
   sizeBytes: number | null
@@ -68,7 +68,7 @@ export type WoAttachmentCountAggregateOutputType = {
   id: number
   woId: number
   kind: number
-  storageKey: number
+  data: number
   originalName: number
   mimeType: number
   sizeBytes: number
@@ -96,7 +96,7 @@ export type WoAttachmentMinAggregateInputType = {
   id?: true
   woId?: true
   kind?: true
-  storageKey?: true
+  data?: true
   originalName?: true
   mimeType?: true
   sizeBytes?: true
@@ -108,7 +108,7 @@ export type WoAttachmentMaxAggregateInputType = {
   id?: true
   woId?: true
   kind?: true
-  storageKey?: true
+  data?: true
   originalName?: true
   mimeType?: true
   sizeBytes?: true
@@ -120,7 +120,7 @@ export type WoAttachmentCountAggregateInputType = {
   id?: true
   woId?: true
   kind?: true
-  storageKey?: true
+  data?: true
   originalName?: true
   mimeType?: true
   sizeBytes?: true
@@ -219,7 +219,7 @@ export type WoAttachmentGroupByOutputType = {
   id: number
   woId: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -254,7 +254,7 @@ export type WoAttachmentWhereInput = {
   id?: Prisma.IntFilter<"WoAttachment"> | number
   woId?: Prisma.IntFilter<"WoAttachment"> | number
   kind?: Prisma.EnumWoPhotoKindFilter<"WoAttachment"> | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFilter<"WoAttachment"> | string
+  data?: Prisma.BytesFilter<"WoAttachment"> | runtime.Bytes
   originalName?: Prisma.StringFilter<"WoAttachment"> | string
   mimeType?: Prisma.StringFilter<"WoAttachment"> | string
   sizeBytes?: Prisma.IntFilter<"WoAttachment"> | number
@@ -268,7 +268,7 @@ export type WoAttachmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   woId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  data?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
@@ -280,12 +280,12 @@ export type WoAttachmentOrderByWithRelationInput = {
 
 export type WoAttachmentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  storageKey?: string
   AND?: Prisma.WoAttachmentWhereInput | Prisma.WoAttachmentWhereInput[]
   OR?: Prisma.WoAttachmentWhereInput[]
   NOT?: Prisma.WoAttachmentWhereInput | Prisma.WoAttachmentWhereInput[]
   woId?: Prisma.IntFilter<"WoAttachment"> | number
   kind?: Prisma.EnumWoPhotoKindFilter<"WoAttachment"> | $Enums.WoPhotoKind
+  data?: Prisma.BytesFilter<"WoAttachment"> | runtime.Bytes
   originalName?: Prisma.StringFilter<"WoAttachment"> | string
   mimeType?: Prisma.StringFilter<"WoAttachment"> | string
   sizeBytes?: Prisma.IntFilter<"WoAttachment"> | number
@@ -293,13 +293,13 @@ export type WoAttachmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"WoAttachment"> | Date | string
   wo?: Prisma.XOR<Prisma.WorkOrderScalarRelationFilter, Prisma.WorkOrderWhereInput>
   uploadedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "storageKey">
+}, "id">
 
 export type WoAttachmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   woId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  data?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
@@ -319,7 +319,7 @@ export type WoAttachmentScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"WoAttachment"> | number
   woId?: Prisma.IntWithAggregatesFilter<"WoAttachment"> | number
   kind?: Prisma.EnumWoPhotoKindWithAggregatesFilter<"WoAttachment"> | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringWithAggregatesFilter<"WoAttachment"> | string
+  data?: Prisma.BytesWithAggregatesFilter<"WoAttachment"> | runtime.Bytes
   originalName?: Prisma.StringWithAggregatesFilter<"WoAttachment"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"WoAttachment"> | string
   sizeBytes?: Prisma.IntWithAggregatesFilter<"WoAttachment"> | number
@@ -329,7 +329,7 @@ export type WoAttachmentScalarWhereWithAggregatesInput = {
 
 export type WoAttachmentCreateInput = {
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -342,7 +342,7 @@ export type WoAttachmentUncheckedCreateInput = {
   id?: number
   woId: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -352,7 +352,7 @@ export type WoAttachmentUncheckedCreateInput = {
 
 export type WoAttachmentUpdateInput = {
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -365,7 +365,7 @@ export type WoAttachmentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   woId?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -377,7 +377,7 @@ export type WoAttachmentCreateManyInput = {
   id?: number
   woId: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -387,7 +387,7 @@ export type WoAttachmentCreateManyInput = {
 
 export type WoAttachmentUpdateManyMutationInput = {
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -398,7 +398,7 @@ export type WoAttachmentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   woId?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -420,7 +420,7 @@ export type WoAttachmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   woId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  data?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
@@ -439,7 +439,7 @@ export type WoAttachmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   woId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  data?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
@@ -451,7 +451,7 @@ export type WoAttachmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   woId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  data?: Prisma.SortOrder
   originalName?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
@@ -512,6 +512,10 @@ export type EnumWoPhotoKindFieldUpdateOperationsInput = {
   set?: $Enums.WoPhotoKind
 }
 
+export type BytesFieldUpdateOperationsInput = {
+  set?: runtime.Bytes
+}
+
 export type WoAttachmentCreateNestedManyWithoutUploadedByInput = {
   create?: Prisma.XOR<Prisma.WoAttachmentCreateWithoutUploadedByInput, Prisma.WoAttachmentUncheckedCreateWithoutUploadedByInput> | Prisma.WoAttachmentCreateWithoutUploadedByInput[] | Prisma.WoAttachmentUncheckedCreateWithoutUploadedByInput[]
   connectOrCreate?: Prisma.WoAttachmentCreateOrConnectWithoutUploadedByInput | Prisma.WoAttachmentCreateOrConnectWithoutUploadedByInput[]
@@ -556,7 +560,7 @@ export type WoAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput = {
 
 export type WoAttachmentCreateWithoutWoInput = {
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -567,7 +571,7 @@ export type WoAttachmentCreateWithoutWoInput = {
 export type WoAttachmentUncheckedCreateWithoutWoInput = {
   id?: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -608,7 +612,7 @@ export type WoAttachmentScalarWhereInput = {
   id?: Prisma.IntFilter<"WoAttachment"> | number
   woId?: Prisma.IntFilter<"WoAttachment"> | number
   kind?: Prisma.EnumWoPhotoKindFilter<"WoAttachment"> | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFilter<"WoAttachment"> | string
+  data?: Prisma.BytesFilter<"WoAttachment"> | runtime.Bytes
   originalName?: Prisma.StringFilter<"WoAttachment"> | string
   mimeType?: Prisma.StringFilter<"WoAttachment"> | string
   sizeBytes?: Prisma.IntFilter<"WoAttachment"> | number
@@ -618,7 +622,7 @@ export type WoAttachmentScalarWhereInput = {
 
 export type WoAttachmentCreateWithoutUploadedByInput = {
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -630,7 +634,7 @@ export type WoAttachmentUncheckedCreateWithoutUploadedByInput = {
   id?: number
   woId: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -666,7 +670,7 @@ export type WoAttachmentUpdateManyWithWhereWithoutUploadedByInput = {
 export type WoAttachmentCreateManyWoInput = {
   id?: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -676,7 +680,7 @@ export type WoAttachmentCreateManyWoInput = {
 
 export type WoAttachmentUpdateWithoutWoInput = {
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -687,7 +691,7 @@ export type WoAttachmentUpdateWithoutWoInput = {
 export type WoAttachmentUncheckedUpdateWithoutWoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -698,7 +702,7 @@ export type WoAttachmentUncheckedUpdateWithoutWoInput = {
 export type WoAttachmentUncheckedUpdateManyWithoutWoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -710,7 +714,7 @@ export type WoAttachmentCreateManyUploadedByInput = {
   id?: number
   woId: number
   kind: $Enums.WoPhotoKind
-  storageKey: string
+  data: runtime.Bytes
   originalName: string
   mimeType: string
   sizeBytes: number
@@ -719,7 +723,7 @@ export type WoAttachmentCreateManyUploadedByInput = {
 
 export type WoAttachmentUpdateWithoutUploadedByInput = {
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -731,7 +735,7 @@ export type WoAttachmentUncheckedUpdateWithoutUploadedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   woId?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -742,7 +746,7 @@ export type WoAttachmentUncheckedUpdateManyWithoutUploadedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   woId?: Prisma.IntFieldUpdateOperationsInput | number
   kind?: Prisma.EnumWoPhotoKindFieldUpdateOperationsInput | $Enums.WoPhotoKind
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   originalName?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -755,7 +759,7 @@ export type WoAttachmentSelect<ExtArgs extends runtime.Types.Extensions.Internal
   id?: boolean
   woId?: boolean
   kind?: boolean
-  storageKey?: boolean
+  data?: boolean
   originalName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
@@ -769,7 +773,7 @@ export type WoAttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   woId?: boolean
   kind?: boolean
-  storageKey?: boolean
+  data?: boolean
   originalName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
@@ -783,7 +787,7 @@ export type WoAttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   woId?: boolean
   kind?: boolean
-  storageKey?: boolean
+  data?: boolean
   originalName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
@@ -797,7 +801,7 @@ export type WoAttachmentSelectScalar = {
   id?: boolean
   woId?: boolean
   kind?: boolean
-  storageKey?: boolean
+  data?: boolean
   originalName?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
@@ -805,7 +809,7 @@ export type WoAttachmentSelectScalar = {
   createdAt?: boolean
 }
 
-export type WoAttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "woId" | "kind" | "storageKey" | "originalName" | "mimeType" | "sizeBytes" | "uploadedById" | "createdAt", ExtArgs["result"]["woAttachment"]>
+export type WoAttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "woId" | "kind" | "data" | "originalName" | "mimeType" | "sizeBytes" | "uploadedById" | "createdAt", ExtArgs["result"]["woAttachment"]>
 export type WoAttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   wo?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -829,7 +833,7 @@ export type $WoAttachmentPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: number
     woId: number
     kind: $Enums.WoPhotoKind
-    storageKey: string
+    data: runtime.Bytes
     originalName: string
     mimeType: string
     sizeBytes: number
@@ -1263,7 +1267,7 @@ export interface WoAttachmentFieldRefs {
   readonly id: Prisma.FieldRef<"WoAttachment", 'Int'>
   readonly woId: Prisma.FieldRef<"WoAttachment", 'Int'>
   readonly kind: Prisma.FieldRef<"WoAttachment", 'WoPhotoKind'>
-  readonly storageKey: Prisma.FieldRef<"WoAttachment", 'String'>
+  readonly data: Prisma.FieldRef<"WoAttachment", 'Bytes'>
   readonly originalName: Prisma.FieldRef<"WoAttachment", 'String'>
   readonly mimeType: Prisma.FieldRef<"WoAttachment", 'String'>
   readonly sizeBytes: Prisma.FieldRef<"WoAttachment", 'Int'>
