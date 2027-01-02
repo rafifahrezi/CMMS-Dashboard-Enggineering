@@ -1,3 +1,8 @@
+/* Tailwind v4 utilities tanpa preflight (preflight me-reset style legacy) */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 :root {
   --navy: #0d1b2e;
   --blue: #1667df;

@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Asset Edit — scoped design tokens + component styles
+   Import from app/assets/[code]/edit/page.tsx:
+     import "./assets-edit.css";
+   Tokens live under .asset-edit-scope so they don't leak globally.
+   ========================================================================== */
+
+@layer base {
+  .asset-edit-scope {
+    /* Surfaces */
+    --ae-surface: 0 0% 100%;
+    --ae-surface-subtle: 220 14% 97%;
+    --ae-surface-raised: 0 0% 100%;
+
+    /* Borders */
+    --ae-border: 220 13% 91%;
+    --ae-border-strong: 220 9% 80%;
+
+    /* Content */
+    --ae-content: 224 15% 15%;
+    --ae-content-muted: 220 9% 46%;
+    --ae-content-subtle: 220 9% 62%;
+    --ae-content-inverse: 0 0% 100%;
+
+    /* Brand (single accent) */
+    --ae-brand: 221 83% 53%;
+    --ae-brand-hover: 221 83% 45%;
+    --ae-brand-soft: 221 100% 96%;
+
+    /* Status */
+    --ae-status-active: 142 71% 35%;
+    --ae-status-active-soft: 142 76% 94%;
+    --ae-status-warning: 32 95% 44%;
+    --ae-status-warning-soft: 48 100% 94%;
+    --ae-status-danger: 0 72% 51%;
+    --ae-status-danger-soft: 0 86% 95%;
+    --ae-status-neutral: 220 9% 46%;
+    --ae-status-neutral-soft: 220 14% 94%;
+
+    /* Radius (input 6 / card 10 / panel 14) */
+    --ae-radius-input: 6px;
+    --ae-radius-card: 10px;
+    --ae-radius-panel: 14px;
+
+    /* Spacing */
+    --ae-space-1: 0.25rem;
+    --ae-space-2: 0.5rem;
+    --ae-space-3: 0.75rem;
+    --ae-space-4: 1rem;
+    --ae-space-5: 1.25rem;
+    --ae-space-6: 1.5rem;
+    --ae-space-8: 2rem;
+
+    /* Layout */
+    --ae-content-max: 1440px;
+    --ae-gutter: 1.5rem;
+
+    /* Focus */
+    --ae-focus-ring: 0 0 0 2px hsl(var(--ae-surface)),
+      0 0 0 4px hsl(var(--ae-brand));
+  }
+
+  .asset-edit-scope :focus-visible {
+    outline: none;
+    box-shadow: var(--ae-focus-ring);
+  }
+}
+
+@layer components {
+  /* ====================== Page shell ====================== */
+  .ae-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ae-space-6);
+    width: 100%;
+    max-width: var(--ae-content-max);
+    margin-inline: auto;
+    padding: var(--ae-space-4);
+    color: hsl(var(--ae-content));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  @media (min-width: 640px) {
+    .ae-page { padding: var(--ae-space-6); }
+  }
+  @media (min-width: 1024px) {
+    .ae-page { padding: var(--ae-space-8); }
+  }
+
+  /* ====================== Breadcrumb ====================== */
+  .ae-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2);
+    font-size: 0.8125rem;
+    color: hsl(var(--ae-content-muted));
+  }
+  .ae-breadcrumb a {
+    color: hsl(var(--ae-content-muted));
+    text-decoration: none;
+    border-radius: var(--ae-radius-input);
+    padding: 0.125rem 0.25rem;
+    transition: color 0.15s ease;
+  }
+  .ae-breadcrumb a:hover { color: hsl(var(--ae-brand)); }
+  .ae-breadcrumb [aria-current="page"] {
+    color: hsl(var(--ae-content));
+    font-weight: 500;
+  }
+  .ae-breadcrumb-sep {
+    color: hsl(var(--ae-content-subtle));
+    user-select: none;
+  }
+
+  /* ====================== Header ====================== */
+  .ae-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ae-space-4);
+  }
+  @media (min-width: 1024px) {
+    .ae-header {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+  .ae-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ae-space-2);
+    min-width: 0;
+  }
+  .ae-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: hsl(var(--ae-content));
+  }
+  @media (min-width: 640px) {
+    .ae-title { font-size: 1.625rem; }
+  }
+  .ae-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2);
+    font-size: 0.8125rem;
+    color: hsl(var(--ae-content-muted));
+  }
+  .ae-meta-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: hsl(var(--ae-content));
+    padding: 0.125rem var(--ae-space-2);
+    background: hsl(var(--ae-surface-subtle));
+    border: 1px solid hsl(var(--ae-border));
+    border-radius: var(--ae-radius-input);
+  }
+  .ae-meta-sep {
+    color: hsl(var(--ae-content-subtle));
+  }
+
+  .ae-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ae-space-2);
+  }
+
+  /* ====================== Buttons ====================== */
+  .ae-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ae-space-2);
+    height: 2.25rem;
+    padding-inline: var(--ae-space-3);
+    border-radius: var(--ae-radius-input);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .ae-btn-secondary {
+    border-color: hsl(var(--ae-border));
+    background: hsl(var(--ae-surface-raised));
+    color: hsl(var(--ae-content));
+  }
+  .ae-btn-secondary:hover {
+    border-color: hsl(var(--ae-border-strong));
+    background: hsl(var(--ae-surface-subtle));
+  }
+  .ae-btn-primary {
+    background: hsl(var(--ae-brand));
+    border-color: hsl(var(--ae-brand));
+    color: hsl(var(--ae-content-inverse));
+  }
+  .ae-btn-primary:hover {
+    background: hsl(var(--ae-brand-hover));
+    border-color: hsl(var(--ae-brand-hover));
+  }
+  .ae-btn[disabled],
+  .ae-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* ====================== Panel & card ====================== */
+  .ae-panel {
+    border: 1px solid hsl(var(--ae-border));
+    border-radius: var(--ae-radius-panel);
+    background: hsl(var(--ae-surface-raised));
+  }
+  .ae-card {
+    border: 1px solid hsl(var(--ae-border));
+    border-radius: var(--ae-radius-card);
+    background: hsl(var(--ae-surface-raised));
+    overflow: hidden;
+  }
+  .ae-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ae-space-3);
+    padding: var(--ae-space-4) var(--ae-space-5);
+    border-bottom: 1px solid hsl(var(--ae-border));
+  }
+  .ae-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: hsl(var(--ae-content));
+    margin: 0;
+  }
+  .ae-card-subtitle {
+    font-size: 0.8125rem;
+    color: hsl(var(--ae-content-muted));
+    margin: 0.25rem 0 0;
+  }
+  .ae-card-body {
+    padding: var(--ae-space-5);
+  }
+
+  /* ====================== Banner ====================== */
+  .ae-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ae-space-3);
+    padding: var(--ae-space-4);
+    border-radius: var(--ae-radius-card);
+    border: 1px solid hsl(var(--ae-border));
+    background: hsl(var(--ae-surface-raised));
+  }
+  .ae-banner-neutral {
+    border-color: hsl(var(--ae-status-neutral) / 0.25);
+    background: hsl(var(--ae-status-neutral-soft));
+  }
+  .ae-banner-icon {
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: hsl(var(--ae-status-neutral));
+    margin-top: 0.125rem;
+  }
+  .ae-banner-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: hsl(var(--ae-content));
+    margin: 0;
+  }
+  .ae-banner-copy {
+    font-size: 0.8125rem;
+    color: hsl(var(--ae-content-muted));
+    margin: 0.25rem 0 0;
+  }
+
+  /* ====================== Empty / blocked state ====================== */
+  .ae-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ae-space-3);
+    padding: 3.5rem var(--ae-space-4);
+    text-align: center;
+  }
+  .ae-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: hsl(var(--ae-status-neutral-soft));
+    color: hsl(var(--ae-status-neutral));
+  }
+  .ae-empty-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: hsl(var(--ae-content));
+  }
+  .ae-empty-copy {
+    max-width: 28rem;
+    font-size: 0.8125rem;
+    color: hsl(var(--ae-content-muted));
+    margin: 0;
+  }
+  .ae-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ae-space-2);
+    justify-content: center;
+    margin-top: var(--ae-space-2);
+  }
+
+  /* ====================== Form slot ====================== */
+  /* AssetForm renders inside this slot. The slot enforces the
+     12-col grid rhythm and consistent panel look without
+     touching the form's internal DOM. */
+  .ae-form-slot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ae-gutter);
+  }
+
+  /* ====================== Utility ====================== */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

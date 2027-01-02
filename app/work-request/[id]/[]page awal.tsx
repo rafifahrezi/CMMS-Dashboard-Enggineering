@@ -404,8 +404,9 @@ export default async function WrDetailPage({ params }: WrDetailPageProps) {
             </dl>
             {wr.decisionNote ? (
               <div
-                className={`wrx-decision-note${wr.status === "REJECTED" ? " wrx-decision-rejected" : ""
-                  }`}
+                className={`wrx-decision-note${
+                  wr.status === "REJECTED" ? " wrx-decision-rejected" : ""
+                }`}
               >
                 <span className="wrx-meta-label">
                   {wr.status === "REJECTED" ? "Alasan penolakan" : "Catatan keputusan"}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Work Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-header: #f9fafb;
+      --bg-row-hover: #f8fafc;
+      --border-color: #e5e7eb;
+
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-link: #0284c7;
+      --text-danger: #dc2626;
+
+      /* Badge Colors */
+      --badge-blue-bg: #e0f2fe;
+      --badge-blue-text: #0369a1;
+
+      --badge-red-bg: #fee2e2;
+      --badge-red-text: #b91c1c;
+
+      --badge-amber-bg: #fef3c7;
+      --badge-amber-text: #b45309;
+
+      --badge-orange-bg: #ffedd5;
+      --badge-orange-text: #c2410c;
+
+      --badge-gray-bg: #f1f5f9;
+      --badge-gray-text: #475569;
+
+      --badge-green-bg: #d1fae5;
+      --badge-green-text: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-row-hover);
+    }
+
+    td {
+      padding: 16px 20px;
+      font-size: 14px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* Nomor WO */
+    .wo-link {
+      color: var(--text-link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .wo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Judul & Aset */
+    .asset-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .asset-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .asset-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .badge-blue {
+      background-color: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+    }
+
+    .badge-red {
+      background-color: var(--badge-red-bg);
+      color: var(--badge-red-text);
+    }
+
+    .badge-amber {
+      background-color: var(--badge-amber-bg);
+      color: var(--badge-amber-text);
+    }
+
+    .badge-orange {
+      background-color: var(--badge-orange-bg);
+      color: var(--badge-orange-text);
+    }
+
+    .badge-gray {
+      background-color: var(--badge-gray-bg);
+      color: var(--badge-gray-text);
+    }
+
+    .badge-green {
+      background-color: var(--badge-green-bg);
+      color: var(--badge-green-text);
+    }
+
+    /* Text Variants */
+    .text-staff {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .text-date {
+      color: var(--text-secondary);
+    }
+
+    .text-overdue {
+      color: var(--text-danger);
+      font-weight: 500;
+    }
+
+    .text-cost {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="table-card" aria-label="Tabel Daftar Work Order">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nomor WO</th>
+              <th scope="col">Judul &amp; Aset</th>
+              <th scope="col">Tipe</th>
+              <th scope="col">Prioritas</th>
+              <th scope="col">Status</th>
+              <th scope="col">Petugas</th>
+              <th scope="col">Jatuh Tempo</th>
+              <th scope="col">Estimasi Biaya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td>
+                <a href="#WO-000123" class="wo-link">WO-000123</a>
+              </td>
+              <td>
+                <div class="asset-cell">
+                  <span class="asset-title">Perbaikan AC Chiller Utama</span>
+                  <span class="asset-meta">AHU-01 &bull; Lt. 3 Gedung A</span>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">CM</span></td>
+              <td><span class="badge badge-red">CRITICAL</span></td>
+              <td><span class="badge badge-amber">IN PROGRESS</span></td>
+              <td class="text-staff">Budi Santoso</td>
+              <td class="text-date">28 Des 2026</td>
+              <td class="text-cost">Rp 3.500.000</td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td>
+                <a href="#WO-000124" class="wo-link">WO-000124</a>
+              </td>
+              <td>
+                <div class="asset-cell">
+                  <span class="asset-title">Inspeksi Panel Listrik Lt. 2</span>
+                  <span class="asset-meta">MDP-02 &bull; Lt. 2 Gedung A</span>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">PM</span></td>
+              <td><span class="badge badge-amber">HIGH</span></td>
+              <td><span class="badge badge-blue">ASSIGNED</span></td>
+              <td class="text-staff">Ahmad Teknisi</td>
+              <td class="text-date">30 Des 2026</td>
+              <td class="text-cost">Rp 500.000</td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td>
+                <a href="#WO-000125" class="wo-link">WO-000125</a>
+              </td>
+              <td>
+                <div class="asset-cell">
+                  <span class="asset-title">Kalibrasi Sensor Kebakaran</span>
+                  <span class="asset-meta">FDAS-01 &bull; Basement</span>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">INSPECTION</span></td>
+              <td><span class="badge badge-amber">MEDIUM</span></td>
+              <td><span class="badge badge-gray">OPEN</span></td>
+              <td class="text-staff">Belum Ditugaskan</td>
+              <td class="text-date">02 Jan 2027</td>
+              <td class="text-cost">Rp 1.200.000</td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr>
+              <td>
+                <a href="#WO-000126" class="wo-link">WO-000126</a>
+              </td>
+              <td>
+                <div class="asset-cell">
+                  <span class="asset-title">Penggantian Filter Pompa Air</span>
+                  <span class="asset-meta">PUMP-01 &bull; Rooftop</span>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">CM</span></td>
+              <td><span class="badge badge-amber">HIGH</span></td>
+              <td><span class="badge badge-orange">WAITING PART</span></td>
+              <td class="text-staff">Joko Widodo</td>
+              <td class="text-overdue">29 Des 2026 (Overdue)</td>
+              <td class="text-cost">Rp 2.100.000</td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr>
+              <td>
+                <a href="#WO-000127" class="wo-link">WO-000127</a>
+              </td>
+              <td>
+                <div class="asset-cell">
+                  <span class="asset-title">Servis Lift Penumpang #2</span>
+                  <span class="asset-meta">LIFT-02 &bull; Lobby Utama</span>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">PM</span></td>
+              <td><span class="badge badge-red">CRITICAL</span></td>
+              <td><span class="badge badge-green">VERIFIED</span></td>
+              <td class="text-staff">Budi Santoso</td>
+              <td class="text-date">27 Des 2026</td>
+              <td class="text-cost">Rp 7.500.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

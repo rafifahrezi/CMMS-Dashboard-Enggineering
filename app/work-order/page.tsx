@@ -39,6 +39,30 @@ const DEFAULT_FILTERS: WoListFilters = {
   pageSize: 20,
 };
 
+const BADGE_BASE =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.02em]";
+const TYPE_BADGE = "bg-[#e0f2fe] text-[#0369a1]";
+const PRIORITY_BADGE: Record<string, string> = {
+  LOW: "bg-[#f1f5f9] text-[#475569]",
+  MEDIUM: "bg-[#e0f2fe] text-[#0369a1]",
+  HIGH: "bg-[#fef3c7] text-[#b45309]",
+  CRITICAL: "bg-[#fee2e2] text-[#b91c1c]",
+};
+const STATUS_BADGE: Record<string, string> = {
+  OPEN: "bg-[#f1f5f9] text-[#475569]",
+  ASSIGNED: "bg-[#e0f2fe] text-[#0369a1]",
+  IN_PROGRESS: "bg-[#fef3c7] text-[#b45309]",
+  WAITING_PART: "bg-[#ffedd5] text-[#c2410c]",
+  DONE: "bg-[#e0f2fe] text-[#0369a1]",
+  VERIFIED: "bg-[#d1fae5] text-[#047857]",
+  CLOSED: "bg-[#f1f5f9] text-[#475569]",
+  CANCELLED: "bg-[#fee2e2] text-[#b91c1c]",
+};
+const TH_CLASS =
+  "whitespace-nowrap px-5 py-3.5 text-left text-[13px] font-semibold text-[#4b5563]";
+const TD_CLASS =
+  "whitespace-nowrap px-5 py-4 align-middle text-[14px] text-[#111827]";
+
 type WorkOrderPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
@@ -205,25 +229,28 @@ export default async function WorkOrderPage({ searchParams }: WorkOrderPageProps
 
   return (
     <main id="main-content" className="asset-page wr-page wo-page">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
+      <nav className="breadcrumb text-[13px]!" aria-label="Breadcrumb">
         <span>Maintenance</span> / <span>Work Orders</span>
       </nav>
 
-      <div className="page-heading asset-page-header">
+      <div className="page-heading asset-page-header [&_h1]:text-[22px]! max-md:[&_h1]:text-[20px]! [&_p]:text-[15px]!">
         <div>
           <h1>Work Orders</h1>
           <p>Kelola eksekusi, verifikasi, persetujuan, dan penutupan Work Order.</p>
         </div>
         <div className="asset-header-actions">
           {canCreate && (
-            <Link href="/work-order/new" className="primary-button">
+            <Link href="/work-order/new" className="primary-button text-[14px]!">
               + Work Order Baru
             </Link>
           )}
         </div>
       </div>
 
-      <div className="wo-kpi-grid" aria-label="Ringkasan Work Order dalam scope">
+      <div
+        className="wo-kpi-grid [&_span]:text-[12px]! [&_strong]:text-[22px]!"
+        aria-label="Ringkasan Work Order dalam scope"
+      >
         {stats ? (
           kpis.map((kpi) => (
             <Link
@@ -237,13 +264,17 @@ export default async function WorkOrderPage({ searchParams }: WorkOrderPageProps
             </Link>
           ))
         ) : (
-          <div className="alert alert-error" role="alert">
+          <div className="alert alert-error text-[13px]!" role="alert">
             Ringkasan Work Order belum dapat dimuat.
           </div>
         )}
       </div>
 
-      <div className="wr-view-tabs" role="navigation" aria-label="Antrean Work Order">
+      <div
+        className="wr-view-tabs [&_.wr-view-tab]:text-[13px]!"
+        role="navigation"
+        aria-label="Antrean Work Order"
+      >
         <Link href="/work-order" className={`wr-view-tab ${!filters.mine && !filters.awaitingMyApproval && !filters.overdue ? "active" : ""}`}>
           Semua
         </Link>
@@ -277,7 +308,11 @@ export default async function WorkOrderPage({ searchParams }: WorkOrderPageProps
         </Link>
       </div>
 
-      <form className="wr-filter-bar" action="/work-order" method="get">
+      <form
+        className="wr-filter-bar [&_label]:text-[12px]! [&_input]:text-[14px]! [&_select]:text-[14px]! [&_.primary-button]:text-[14px]! [&_.secondary-button]:text-[14px]!"
+        action="/work-order"
+        method="get"
+      >
         <div className="form-field">
           <label htmlFor="wo-q">Cari</label>
           <input
@@ -361,105 +396,183 @@ export default async function WorkOrderPage({ searchParams }: WorkOrderPageProps
       </form>
 
       {invalidQuery && (
-        <div className="alert alert-error" role="alert">
+        <div className="alert alert-error text-[13px]!" role="alert">
           Parameter filter tidak valid. Menampilkan tampilan default.
         </div>
       )}
 
-      <section className="asset-panel wr-panel" aria-labelledby="wo-list-heading">
-        <div className="asset-toolbar">
+      <section
+        className="md:overflow-hidden md:rounded-xl md:border md:border-[#e5e7eb] md:bg-white md:shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+        aria-labelledby="wo-list-heading"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-3 md:px-5 md:pt-4">
           <div>
-            <h2 id="wo-list-heading">Daftar Work Order</h2>
-            <p>
+            <h2 id="wo-list-heading" className="text-[16px] font-bold text-[#111827]">
+              Daftar Work Order
+            </h2>
+            <p className="mt-1 text-[12px] text-[#6b7280]">
               Menampilkan {from}–{to} dari {total} Work Order dalam scope akses Anda
             </p>
           </div>
         </div>
 
         {rows.length === 0 ? (
-          <div className="wr-empty">
-            <strong>
+          <div className="px-5 py-10 text-center">
+            <strong className="mb-1.5 block text-[16px] text-[#111827]">
               {hasFilters ? "Tidak ada hasil yang sesuai." : "Belum ada Work Order."}
             </strong>
-            <p>
+            <p className="text-[13px] text-[#6b7280]">
               {hasFilters
                 ? "Ubah atau hapus filter untuk melihat Work Order lain."
                 : "Belum ada Work Order dalam scope akses Anda."}
             </p>
-            <div className="wr-empty-actions">
+            <div className="mt-3.5 flex justify-center gap-2">
               {hasFilters && (
-                <Link href="/work-order" className="secondary-button">
+                <Link href="/work-order" className="secondary-button text-[14px]!">
                   Reset filter
                 </Link>
               )}
               {canCreate && (
-                <Link href="/work-order/new" className="primary-button">
+                <Link href="/work-order/new" className="primary-button text-[14px]!">
                   Buat Work Order
                 </Link>
               )}
             </div>
           </div>
         ) : (
-          <div className="table-wrap wr-table-wrap" role="region" aria-label="Daftar Work Order" tabIndex={0}>
-            <table className="data-table wr-table">
-              <thead>
+          <>
+            <ul className="flex flex-col gap-4 md:hidden" aria-label="Daftar Work Order">
+              {rows.map((row) => {
+                const overdue = isOverdue(row.dueAt, row.status);
+                return (
+                  <li key={row.id}>
+                    <Link
+                      href={`/work-order/${row.id}`}
+                      className="flex flex-col gap-2 rounded-2xl border border-[#e2e8f0] bg-white px-5 py-[18px] text-inherit no-underline shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition duration-150 hover:border-[#cbd5e1] hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)] active:scale-[0.99]"
+                    >
+                      <div className="mb-0.5 flex items-center justify-between gap-3">
+                        <span className="text-[14px] font-bold tracking-[-0.01em] text-[#0284c7]">
+                          {row.woNumber}
+                        </span>
+                        <span className={`${BADGE_BASE} ${STATUS_BADGE[row.status] ?? ""}`}>
+                          {STATUS_LABELS[row.status]}
+                        </span>
+                      </div>
+                      <h3 className="m-0! text-[18px]! leading-[1.35] font-bold tracking-[-0.015em] text-[#0f172a]">
+                        {row.title}
+                      </h3>
+                      <p className="m-0 text-[14px] leading-[1.4] text-[#64748b]">
+                        Lokasi: {row.asset.code} • {row.building.name} ·{" "}
+                        {row.asset.floor.name}
+                        {row.asset.room ? ` · ${row.asset.room.name}` : ""}
+                      </p>
+                      <p
+                        className={
+                          overdue
+                            ? "m-0 mt-0.5 text-[13.5px] leading-[1.4] font-medium text-[#dc2626]"
+                            : "m-0 mt-0.5 text-[13.5px] leading-[1.4] font-medium text-[#dc2626]"
+                        }
+                      >
+                        Tenggat: {formatDate(row.dueAt)}
+                        {overdue ? " • Terlambat" : ""}
+                      </p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div
+              className="hidden overflow-x-auto md:block"
+              role="region"
+              aria-label="Daftar Work Order"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[980px] border-collapse text-left">
+              <thead className="border-b border-[#e5e7eb] bg-[#f9fafb]">
                 <tr>
-                  <th scope="col">WO / Judul</th>
-                  <th scope="col">Aset / Lokasi</th>
-                  <th scope="col">Tipe</th>
-                  <th scope="col">Prioritas</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Petugas</th>
-                  <th scope="col">Tenggat</th>
-                  {canReadCost && <th scope="col">Estimasi</th>}
-                  <th scope="col">Aksi</th>
+                  <th scope="col" className={TH_CLASS}>Nomor WO</th>
+                  <th scope="col" className={TH_CLASS}>Judul &amp; Aset</th>
+                  <th scope="col" className={TH_CLASS}>Tipe</th>
+                  <th scope="col" className={TH_CLASS}>Prioritas</th>
+                  <th scope="col" className={TH_CLASS}>Status</th>
+                  <th scope="col" className={TH_CLASS}>Petugas</th>
+                  <th scope="col" className={TH_CLASS}>Jatuh Tempo</th>
+                  {canReadCost && <th scope="col" className={TH_CLASS}>Estimasi Biaya</th>}
+                  <th scope="col" className={TH_CLASS}>Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => {
                   const overdue = isOverdue(row.dueAt, row.status);
                   return (
-                    <tr key={row.id}>
-                      <td>
-                        <Link href={`/work-order/${row.id}`} className="wr-number">
+                    <tr
+                      key={row.id}
+                      className="border-b border-[#e5e7eb] transition-colors last:border-b-0 hover:bg-[#f8fafc]"
+                    >
+                      <td className={TD_CLASS}>
+                        <Link
+                          href={`/work-order/${row.id}`}
+                          className="font-semibold text-[#0284c7] hover:underline"
+                        >
                           {row.woNumber}
                         </Link>
-                        <div className="wr-desc-clamp">{row.title}</div>
-                        {row.wr && <small className="wr-requester">dari {row.wr.wrNumber}</small>}
                       </td>
-                      <td>
-                        <div>
-                          {row.asset.code} — {row.asset.name}
+                      <td className={TD_CLASS}>
+                        <div className="flex flex-col gap-[3px]">
+                          <span className="block max-w-[360px] truncate text-[14px] font-semibold text-[#111827]">
+                            {row.title}
+                          </span>
+                          <span className="text-[12px] text-[#6b7280]">
+                            {row.asset.code} — {row.asset.name}
+                          </span>
+                          <span className="text-[12px] text-[#6b7280]">
+                            {row.building.name} · {row.asset.floor.name}
+                            {row.asset.room ? ` · ${row.asset.room.name}` : ""}
+                            {row.wr ? ` · dari ${row.wr.wrNumber}` : ""}
+                          </span>
                         </div>
-                        <small>
-                          {row.building.name} · {row.asset.floor.name}
-                          {row.asset.room ? ` · ${row.asset.room.name}` : ""}
-                        </small>
                       </td>
-                      <td>{TYPE_LABELS[row.type]}</td>
-                      <td>
-                        <span className={`wr-badge wr-priority-${row.priority.toLowerCase()}`}>
+                      <td className={TD_CLASS}>
+                        <span className={`${BADGE_BASE} ${TYPE_BADGE}`}>
+                          {TYPE_LABELS[row.type]}
+                        </span>
+                      </td>
+                      <td className={TD_CLASS}>
+                        <span className={`${BADGE_BASE} ${PRIORITY_BADGE[row.priority] ?? ""}`}>
                           {row.priority === "CRITICAL" ? "⚠ " : ""}
                           {PRIORITY_LABELS[row.priority]}
                         </span>
                       </td>
-                      <td>
-                        <span className={`wr-badge wo-status-${row.status.toLowerCase()}`}>
+                      <td className={TD_CLASS}>
+                        <span className={`${BADGE_BASE} ${STATUS_BADGE[row.status] ?? ""}`}>
                           {STATUS_LABELS[row.status]}
                         </span>
-                        {overdue && <small className="wo-overdue">Terlambat</small>}
                       </td>
-                      <td>{row.assignee?.name ?? "Belum ditugaskan"}</td>
-                      <td>{formatDate(row.dueAt)}</td>
+                      <td className={`${TD_CLASS} font-medium text-[#4b5563]`}>
+                        {row.assignee?.name ?? "Belum ditugaskan"}
+                      </td>
+                      <td
+                        className={
+                          overdue
+                            ? `${TD_CLASS} font-medium text-[#dc2626]`
+                            : `${TD_CLASS} text-[#4b5563]`
+                        }
+                      >
+                        {formatDate(row.dueAt)}
+                        {overdue ? " (Terlambat)" : ""}
+                      </td>
                       {canReadCost && (
-                        <td>
+                        <td className={`${TD_CLASS} font-bold tabular-nums`}>
                           {"estimatedCost" in row && row.estimatedCost
                             ? `Rp ${row.estimatedCost}`
                             : "—"}
                         </td>
                       )}
-                      <td>
-                        <Link href={`/work-order/${row.id}`} className="secondary-button wr-detail-link">
+                      <td className={TD_CLASS}>
+                        <Link
+                          href={`/work-order/${row.id}`}
+                          className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#4b5563] transition-colors hover:bg-[#f8fafc]"
+                        >
                           Detail
                         </Link>
                       </td>
@@ -468,30 +581,37 @@ export default async function WorkOrderPage({ searchParams }: WorkOrderPageProps
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {totalPages > 1 && (
-          <div className="pagination-bar">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] px-0 py-3.5 text-[13px] text-[#6b7280] md:px-5">
             <span>
               Halaman {currentPage} dari {totalPages}
             </span>
-            <div className="pagination-actions">
+            <div className="flex flex-wrap items-center gap-2">
               {currentPage > 1 ? (
-                <Link href={pageHref(currentPage - 1)} className="secondary-button">
+                <Link href={pageHref(currentPage - 1)} className="secondary-button text-[14px]!">
                   Sebelumnya
                 </Link>
               ) : (
-                <span className="secondary-button pagination-disabled" aria-disabled="true">
+                <span
+                  className="secondary-button pagination-disabled text-[14px]!"
+                  aria-disabled="true"
+                >
                   Sebelumnya
                 </span>
               )}
               {currentPage < totalPages ? (
-                <Link href={pageHref(currentPage + 1)} className="secondary-button">
+                <Link href={pageHref(currentPage + 1)} className="secondary-button text-[14px]!">
                   Berikutnya
                 </Link>
               ) : (
-                <span className="secondary-button pagination-disabled" aria-disabled="true">
+                <span
+                  className="secondary-button pagination-disabled text-[14px]!"
+                  aria-disabled="true"
+                >
                   Berikutnya
                 </span>
               )}
